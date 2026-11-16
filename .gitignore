@@ -1,0 +1,63 @@
+# Local-only files and settings.
+/docs/private/
+/.agents/
+/.codex/
+/.aws/
+.env
+.env.*
+!.env.example
+*.local.json
+*.local.yaml
+*.local.yml
+
+# Downloaded data, weights, caches, and generated experiments.
+/data/
+/outputs/
+/logs/
+/checkpoints/
+/cache/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Separate upstream checkouts and data worktree.
+/PointWorld/
+/PointWorld-data/
+
+# Environments, Python caches, and build products.
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+build/
+dist/
+wandb/
+
+# Report build intermediates; keep source and selected final PDFs eligible.
+/report/**/*.aux
+/report/**/*.bbl
+/report/**/*.blg
+/report/**/*.fdb_latexmk
+/report/**/*.fls
+/report/**/*.log
+/report/**/*.out
+/report/**/*.synctex.gz
+/report/**/*.toc
+
+# Editor and operating-system files.
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
