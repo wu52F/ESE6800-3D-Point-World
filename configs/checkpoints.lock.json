@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "pointworld": {
+    "repo_id": "nvidia/PointWorld_models",
+    "revision": "b9e2e19a4f2bd65922e1f6d70aa953fe70aa9dba",
+    "filename": "small-droid/model-best.pt",
+    "local_directory": "checkpoints/pointworld",
+    "size_bytes": 1826853514,
+    "sha256": "ccb9ed93dff5eea976010c57dd0cb5634db61c68b732c4437cbf54c8da9de8fe",
+    "upstream_path": "PointWorld/pretrained_checkpoints/small-droid/model-best.pt"
+  },
+  "dinov3": {
+    "filename": "dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth",
+    "local_directory": "checkpoints/dinov3",
+    "upstream_path": "PointWorld/third_party/dinov3/checkpoints/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth",
+    "access_url": "https://ai.meta.com/resources/models-and-libraries/dinov3-downloads/",
+    "size_bytes": 1213050671,
+    "sha256": "8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035",
+    "checksum_source": "Computed from the user-provided native download; prefix matches the release filename.",
+    "acquisition": "User obtains native PyTorch weights through Meta's access process."
+  }
+}

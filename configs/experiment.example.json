@@ -5,8 +5,8 @@
   "upstream": {
     "model_checkout": "PointWorld",
     "data_checkout": "PointWorld-data",
-    "model_revision": null,
-    "data_revision": null
+    "model_revision": "05484826dfef74cbe278a3974179a5a16705d35d",
+    "data_revision": "3872ec6ee73146aa671192ef79b5dfbedc0246e3"
   },
   "paths": {
     "checkpoint": "checkpoints/pointworld/small-droid/model-best.pt",
@@ -56,7 +56,8 @@
   },
   "evaluation": {
     "include_no_motion_baseline": true,
-    "confidence_threshold": 0.8,
+    "upstream_confidence_keep_fraction": 0.8,
+    "shared_query_evaluation_mask": "released_expert_mask_and_valid_moving_targets",
     "error_unit": "cm",
     "aggregation_unit": "episode",
     "empty_mover_policy": "report_missing_and_count"

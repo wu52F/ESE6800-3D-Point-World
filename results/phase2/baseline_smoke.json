@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "run_name": "dev_smoke_01",
+  "started_at_utc": "2026-11-16T04:17:20.260135+00:00",
+  "scope": "Upstream inference and filtered-metric execution on development clips",
+  "dataset_role": "development_smoke_subset",
+  "formal_study_validated": false,
+  "visualization_requested": false,
+  "visualization_review": "not requested",
+  "upstream_revision": "05484826dfef74cbe278a3974179a5a16705d35d",
+  "data_directory": "${PROJECT_ROOT}/data/phase2/processed/wds_dev",
+  "requested_batches": 2,
+  "batch_size": 1,
+  "available_test_clips": 5,
+  "checkpoints": {
+    "pointworld": {
+      "path": "${PROJECT_ROOT}/checkpoints/pointworld/small-droid/model-best.pt",
+      "size_bytes": 1826853514,
+      "expected_sha256": "ccb9ed93dff5eea976010c57dd0cb5634db61c68b732c4437cbf54c8da9de8fe",
+      "mtime_ns": 1794801323310190828
+    },
+    "dinov3": {
+      "path": "${PROJECT_ROOT}/checkpoints/dinov3/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth",
+      "size_bytes": 1213050671,
+      "expected_sha256": "8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035",
+      "mtime_ns": 1794801673346528633
+    }
+  },
+  "checkpoint_integrity_check": "Pinned sizes and links checked; expected hashes recorded without rehashing",
+  "input_metadata": [
+    {
+      "path": "${PROJECT_ROOT}/data/phase2/processed/wds_dev/metadata_rank0.json",
+      "sha256": "fa86dc756ce68fc1edd5c3fc68e7363e4297c19970fbbf5f3f7dc0f420a0f1de"
+    }
+  ],
+  "input_shards": [
+    {
+      "path": "${PROJECT_ROOT}/data/phase2/processed/wds_dev/test/test-rank00-000000.tar",
+      "size_bytes": 27361280,
+      "mtime_ns": 1794802593295809302
+    }
+  ],
+  "checkpoint_lock_sha256": "e61b90db408a31168f902eafc366af191fc6e8f06fbedf76bf503550cd101ef2",
+  "configuration_hashes": {
+    "configs/droid_subset.lock.json": "c0d97b74d02426e771b2ff25ad543ae833e406fae84d9540309110a40bcd54da",
+    "configs/splits/dev_episodes.json": "c10f236a4bb60836dd00b2f5f871c4076befe373c2ef9487627381a024d28d2c"
+  },
+  "confidence_file": {
+    "path": "${PROJECT_ROOT}/data/phase2/processed/wds_dev/test/expert_confidence-seed=42.h5",
+    "size_bytes": 3477516504,
+    "mtime_ns": 1794802319111176568
+  },
+  "runner_sha256": "0cb08c764041c09a7dcc12d9c19dfc63a6fccd0545c7e37efa707ec552deff2e",
+  "cwd": "${PROJECT_ROOT}/outputs/phase2/baseline/dev_smoke_01",
+  "command": [
+    "${PROJECT_ROOT}/.venv/bin/python",
+    "${PROJECT_ROOT}/PointWorld/eval.py",
+    "--model_path",
+    "${PROJECT_ROOT}/checkpoints/pointworld/small-droid/model-best.pt",
+    "--domains=droid",
+    "--data_dirs",
+    "${PROJECT_ROOT}/data/phase2/processed/wds_dev",
+    "--batch_size=1",
+    "--eval_num_batches=2",
+    "--num_workers=0",
+    "--eval_num_workers=0",
+    "--seed=42",
+    "--disable_compile=true",
+    "--confidence_thres=0.8",
+    "--allow_missing_confidence_mask=false",
+    "--eval_skip_viz=true",
+    "--eval_viz_num=-1",
+    "--viewer_port=8080",
+    "--log_dir",
+    "${PROJECT_ROOT}/outputs/phase2/baseline/dev_smoke_01/train_logs"
+  ],
+  "console_mode": "captured",
+  "console_log": "console.log",
+  "exit_code": 0,
+  "metrics_path": "eval_logs/20261115_231734-None-split=test-seed=42/metrics.json",
+  "filtered_mover_l2_mean": 0.02462914865463972,
+  "filtered_mover_contributing_sequences": 2,
+  "metric_units": "meters (unchanged upstream coordinate units)",
+  "evaluation_metadata": {
+    "full_eval/test/_meta/confidence/keep_fraction": 0.7135204515217761,
+    "full_eval/test/_meta/confidence/kept_predictions": 121743,
+    "full_eval/test/_meta/confidence/total_predictions": 170623,
+    "full_eval/test/_meta/total_batches": 2,
+    "full_eval/test/_meta/total_frames": 22,
+    "full_eval/test/_meta/total_sequences": 2
+  },
+  "finished_at_utc": "2026-11-16T04:18:24.963674+00:00",
+  "elapsed_wall_seconds": 66.816,
+  "source_run_directory": "outputs/phase2/baseline/dev_smoke_01",
+  "interactive_visualization_reviewed": false
+}

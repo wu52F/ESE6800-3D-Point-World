@@ -1,0 +1,2 @@
+# The upstream README explicitly replaces urdfpy's obsolete networkx==2.2 pin.
+networkx==3.4.2

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "model": {
+    "path": "PointWorld",
+    "url": "https://github.com/NVlabs/PointWorld.git",
+    "revision": "05484826dfef74cbe278a3974179a5a16705d35d"
+  },
+  "data": {
+    "path": "PointWorld-data",
+    "revision": "3872ec6ee73146aa671192ef79b5dfbedc0246e3"
+  },
+  "submodules": [
+    {
+      "path": "third_party/dinov3",
+      "url": "https://github.com/facebookresearch/dinov3",
+      "revision": "54694f7627fd815f62a5dcc82944ffa6153bbb76"
+    }
+  ]
+}

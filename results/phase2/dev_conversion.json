@@ -1,0 +1,28 @@
+{
+  "confidence_link": "data/phase2/processed/wds_dev/test/expert_confidence-seed=42.h5",
+  "confidence_sha256": "e2f8f966d0674b20b93fd3e98079a61d9fec5e636056570980136742bf7f4999",
+  "confidence_source": "data/phase2/raw/restored/droid/confidence/expert_confidence-seed=42.h5",
+  "dataset_revision": "dd9aaeec94bb14e27ab6b16b6e4aa0dbcf3ef56f",
+  "evaluation_wds_converted": false,
+  "integrity_index": "data/phase2/manifests/dev_integrity_check.json",
+  "integrity_index_sha256": "ff26278caed91688dedc86cc3dbde057471a2e3d28c77621030886139e280e09",
+  "manifest": "configs/splits/droid_dev_conversion_manifest.json",
+  "manifest_sha256": "970a8d23bfd7f7633c65bf656adaba4049b9cffbe868a67f36fdd36c96bfb0b4",
+  "schema_version": 1,
+  "scope": "Development WDS conversion and exact-key audit",
+  "shards": [
+    {
+      "bytes": 27361280,
+      "path": "data/phase2/processed/wds_dev/test/test-rank00-000000.tar",
+      "sha256": "f2732288d2aa76241bbc14168170eecad0ce0a7696b8dcf514c4d570085f1b50"
+    },
+    {
+      "bytes": 7055360,
+      "path": "data/phase2/processed/wds_dev/train/train-rank00-000000.tar",
+      "sha256": "2c2a0ba3035900e37e980a8c8e04c669e796e1531015d9186bf761f7e38d801e"
+    }
+  ],
+  "test_clips": 5,
+  "train_scaffold_clips": 1,
+  "train_scaffold_used_for_training": false
+}

@@ -1,0 +1,90 @@
+{
+  "eligible_episode_count": 34,
+  "episodes": [
+    {
+      "clip_key": "115:126",
+      "confidence": {
+        "grid_size": 0.015,
+        "key": "IPRL+5085c3ce+2023-10-21-19h-23m-56s-115:126",
+        "mask_version": 3,
+        "num_timesteps": 11
+      },
+      "episode_id": "IPRL+5085c3ce+2023-10-21-19h-23m-56s",
+      "official_clip_id": "IPRL+5085c3ce+2023-10-21-19h-23m-56s-115:126",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+5085c3ce+2023-10-21-19h-23m-56s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+5085c3ce+2023-10-21-19h-23m-56s_flows-115:126"
+    },
+    {
+      "clip_key": "10:21",
+      "confidence": {
+        "grid_size": 0.015,
+        "key": "IPRL+edf28ef3+2024-01-01-10h-32m-06s-10:21",
+        "mask_version": 3,
+        "num_timesteps": 11
+      },
+      "episode_id": "IPRL+edf28ef3+2024-01-01-10h-32m-06s",
+      "official_clip_id": "IPRL+edf28ef3+2024-01-01-10h-32m-06s-10:21",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-10h-32m-06s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2024-01-01-10h-32m-06s_flows-10:21"
+    },
+    {
+      "clip_key": "25:36",
+      "confidence": {
+        "grid_size": 0.015,
+        "key": "IPRL+edf28ef3+2024-01-01-10h-34m-57s-25:36",
+        "mask_version": 3,
+        "num_timesteps": 11
+      },
+      "episode_id": "IPRL+edf28ef3+2024-01-01-10h-34m-57s",
+      "official_clip_id": "IPRL+edf28ef3+2024-01-01-10h-34m-57s-25:36",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-10h-34m-57s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2024-01-01-10h-34m-57s_flows-25:36"
+    },
+    {
+      "clip_key": "100:111",
+      "confidence": {
+        "grid_size": 0.015,
+        "key": "IPRL+89b42cd2+2023-11-24-21h-21m-26s-100:111",
+        "mask_version": 3,
+        "num_timesteps": 11
+      },
+      "episode_id": "IPRL+89b42cd2+2023-11-24-21h-21m-26s",
+      "official_clip_id": "IPRL+89b42cd2+2023-11-24-21h-21m-26s-100:111",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+89b42cd2+2023-11-24-21h-21m-26s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+89b42cd2+2023-11-24-21h-21m-26s_flows-100:111"
+    },
+    {
+      "clip_key": "40:51",
+      "confidence": {
+        "grid_size": 0.015,
+        "key": "IPRL+edf28ef3+2024-01-01-18h-06m-18s-40:51",
+        "mask_version": 3,
+        "num_timesteps": 11
+      },
+      "episode_id": "IPRL+edf28ef3+2024-01-01-18h-06m-18s",
+      "official_clip_id": "IPRL+edf28ef3+2024-01-01-18h-06m-18s-40:51",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-18h-06m-18s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2024-01-01-18h-06m-18s_flows-40:51"
+    }
+  ],
+  "integrity_scope": "upstream default integrity validation, including its episode-complete shortcuts",
+  "original_split": "test",
+  "paper_manifest_sha256": "24be6d7452119daa85a352b3bd61b95010ca241bd0e2b992a47f28c24ded4671",
+  "purpose": "development",
+  "repo_id": "nvidia/PointWorld-DROID",
+  "revision": "dd9aaeec94bb14e27ab6b16b6e4aa0dbcf3ef56f",
+  "schema_version": 1,
+  "selection": {
+    "clip_rule": "Earliest numeric clip start among locally valid official-test clips with released confidence coverage.",
+    "clips_per_episode": 1,
+    "development_episodes": 5,
+    "evaluation_episodes": 20,
+    "seed": 42,
+    "train_scaffold_clips": 1
+  }
+}

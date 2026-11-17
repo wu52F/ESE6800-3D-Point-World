@@ -1,0 +1,370 @@
+{
+  "checked_at_utc": "2026-11-16T04:15:09.286427+00:00",
+  "model_evaluation_validated": false,
+  "packages": {
+    "confidence": {
+      "path": "droid/confidence/package.tar.zst.part-0000",
+      "sha256": "34226cd523295c6d19e0df2c8fbdf35a0068b5061780b53f5b3804121b243799",
+      "size_bytes": 1643462998,
+      "status": "verified"
+    },
+    "flow": {
+      "path": "droid/flows-fs-optimized/shard-000282/package.tar.zst.part-0000",
+      "sha256": "3c6021869cb13573e5c1f3fa3d9dbe795dde51b840e8661d1d0e15f68b3157fd",
+      "size_bytes": 3155372940,
+      "status": "verified"
+    },
+    "index": {
+      "path": "droid/flows-fs-optimized/_shards_manifest.json",
+      "sha256": "aa812662af94cc8e6df7bea98839d328ff9ff41d3cfddd677863dcbdd28a858a",
+      "size_bytes": 3929206,
+      "status": "verified"
+    },
+    "restore_script": {
+      "path": "recover_dataset_from_parts.sh",
+      "sha256": "2390925857d9700e86c851dabcba2b82c88b37f07ad17dd881b44fc86d82ae8c",
+      "size_bytes": 4969,
+      "status": "verified"
+    }
+  },
+  "repo_id": "nvidia/PointWorld-DROID",
+  "restore": {
+    "dataset_revision": "dd9aaeec94bb14e27ab6b16b6e4aa0dbcf3ef56f",
+    "members": [
+      {
+        "path": "droid/confidence/expert_confidence-seed=42.h5",
+        "sha256": "e2f8f966d0674b20b93fd3e98079a61d9fec5e636056570980136742bf7f4999",
+        "size_bytes": 3477516504
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-02-09h-46m-13s_flows.h5",
+        "sha256": "260a9db56e718d61d01241698c17a408a3d7bfb35e41ac0f78066b8858454209",
+        "size_bytes": 373499902
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-10h-34m-57s_flows.h5",
+        "sha256": "e58bfc43915df96d6421e530e36c4874fb2d9b2f52783c5554f6c0d91cfcd02e",
+        "size_bytes": 40982763
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-02-12h-14m-54s_flows.h5",
+        "sha256": "5a5b403d3343ab57ad9b650507064aaaae973afbd8d81680a758b83791650a81",
+        "size_bytes": 55797661
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+7790ec0a+2023-05-05-16h-51m-39s_flows.h5",
+        "sha256": "89e8a91444210320864f4102654d11b7f5a09484aaeec2ea8f1d978d245a862c",
+        "size_bytes": 66224777
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-17h-06m-53s_flows.h5",
+        "sha256": "2fe9f6e8b9746f1ad87f8f0988c21b8a4f67098ef70701bb8d0d5bb137f3b37a",
+        "size_bytes": 49262874
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+41a1536a+2023-10-26-23h-57m-51s_flows.h5",
+        "sha256": "8a54d342d0a07d1f0ff1533980acb75cf989eaa9a1a76d9b2f69b495ee0240d8",
+        "size_bytes": 89053509
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-19-21h-14m-58s_flows.h5",
+        "sha256": "bc5d0cc4de10d660af2a2ab6c87ad2169f67741d55dd6b791b058ad91f751cd6",
+        "size_bytes": 31693794
+      },
+      {
+        "path": "droid/flows-fs-optimized/IRIS+7dfa2da3+2023-04-27-15h-40m-28s_flows.h5",
+        "sha256": "245830533403469a31ad3862791f80cdaf33d00a20a43145eb96c86f46c55355",
+        "size_bytes": 66346496
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+7790ec0a+2023-06-30-21h-23m-31s_flows.h5",
+        "sha256": "274a9e85c39772463284e23fd621891f62bf62e813a6c03eda01138277bb1770",
+        "size_bytes": 46238375
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-19h-06m-24s_flows.h5",
+        "sha256": "70543a24aea4aad7edb45cb84a0f0ba8ed894b7da8c65d34c9b6f3f697c01f60",
+        "size_bytes": 12518956
+      },
+      {
+        "path": "droid/flows-fs-optimized/IRIS+7dfa2da3+2023-05-18-15h-32m-12s_flows.h5",
+        "sha256": "d9bbc550d57848be1b30bc6086bc7301e24ec27948997ffcc65996489f34300c",
+        "size_bytes": 40371865
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+7790ec0a+2023-05-05-16h-55m-28s_flows.h5",
+        "sha256": "17f020f3fb2524612869548003693ae83fe0f4598955689f8c97350d8bf71b58",
+        "size_bytes": 30778663
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+5085c3ce+2023-10-22-13h-45m-36s_flows.h5",
+        "sha256": "b02030e2fe18749237b85b57cfb16c4b578e063c21d79dbe39cbf878a51dfbf4",
+        "size_bytes": 71945262
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+7790ec0a+2023-06-30-19h-31m-09s_flows.h5",
+        "sha256": "78fe9d1e73781a943e1823a55565d98c557f8fdbadaf1406f104698583e28162",
+        "size_bytes": 78825532
+      },
+      {
+        "path": "droid/flows-fs-optimized/IRIS+7dfa2da3+2023-04-19-10h-13m-12s_flows.h5",
+        "sha256": "103598cb013652a32117f7e26488cd85c3c58f6edf9c88b9c956f843a93a52d1",
+        "size_bytes": 42634663
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+5085c3ce+2023-10-11-02h-04m-51s_flows.h5",
+        "sha256": "ca7d618baab915bef3a50c79b31699efc516f32cbf44ad7b9954a6e1ff2cc847",
+        "size_bytes": 119996179
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-12h-23m-27s_flows.h5",
+        "sha256": "bbacd6f9c54ab0df056cb421afb0aeb77923aaa3c48eb3b1dcbeba12927cd84f",
+        "size_bytes": 38416848
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-19h-30m-19s_flows.h5",
+        "sha256": "b45cb164b1ad08af31a3ea5a5c00cf49d7b30abd20d2aeef38b42c67e3a9ec17",
+        "size_bytes": 16739498
+      },
+      {
+        "path": "droid/flows-fs-optimized/IRIS+938130c4+2023-07-14-17h-23m-08s_flows.h5",
+        "sha256": "956b89f6e7eca1f985bf3dc2ae44261646bd30a91aa3a73e8399de4d4ce38ed8",
+        "size_bytes": 39112046
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-18h-09m-36s_flows.h5",
+        "sha256": "53b7df1b5541d95b545ec5310c63334c28f0cc6ebc599df7e70287dde68e7699",
+        "size_bytes": 32808087
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+2fe9715d+2023-08-25-14h-16m-55s_flows.h5",
+        "sha256": "b6a8c4c76da7e9305bac0106198ce96c37d211c7b8e83dbdc44485f7741c1064",
+        "size_bytes": 86505012
+      },
+      {
+        "path": "droid/flows-fs-optimized/IRIS+85a5958f+2023-07-01-01h-30m-06s_flows.h5",
+        "sha256": "5030715313b2deb71750825aa787adc0030a1d09acbb6f85f6bc1dd22902afa3",
+        "size_bytes": 42101651
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-17h-38m-38s_flows.h5",
+        "sha256": "ec9f6c6bacbe555c4fd5eb7a8d26a53cb15e59b5fe84050d7ec867fb1f612fe0",
+        "size_bytes": 3744341
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-22h-51m-00s_flows.h5",
+        "sha256": "72f8d0c7bed5adcf97e989e1987d32a601344e17ea01aa45a3d1c868b077ab60",
+        "size_bytes": 78790089
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-17h-43m-10s_flows.h5",
+        "sha256": "8a8bbf6e1bd130311b30920376ff8628bc88e12d391a9d5a06d708c4b9ab7196",
+        "size_bytes": 10509560
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+7790ec0a+2023-06-30-21h-31m-27s_flows.h5",
+        "sha256": "bd3c3bfe18bad8bada1d177c7e664844201f50a68a3249042585620a26e84fc2",
+        "size_bytes": 52761130
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+7790ec0a+2023-06-26-23h-12m-44s_flows.h5",
+        "sha256": "fe29e53a188aae142d1f15de3609156d941f66acc6cedd9e1b7ec1af6c479131",
+        "size_bytes": 18671463
+      },
+      {
+        "path": "droid/flows-fs-optimized/IRIS+938130c4+2023-07-14-17h-39m-52s_flows.h5",
+        "sha256": "0952a63c3a3e83c2301712d8b3326484ae034c9adc2e2bed66e062ad0e8900d3",
+        "size_bytes": 16057993
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+7790ec0a+2023-06-30-21h-26m-13s_flows.h5",
+        "sha256": "913f366a10ddc84d9b84294ae68f6e2d79275896488d5aa06af1edc87f7259ae",
+        "size_bytes": 42189329
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+2fe9715d+2023-08-25-14h-21m-40s_flows.h5",
+        "sha256": "1a48ca02a060532248dbc73fceede1b3ce80e59b4ca0c905af7f59c785e79daa",
+        "size_bytes": 271645061
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-11h-06m-52s_flows.h5",
+        "sha256": "30293437a73235424ba72609b2539bb9308c0bdb7fc93482c05eace18d5a41c6",
+        "size_bytes": 86891154
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-16h-12m-22s_flows.h5",
+        "sha256": "599a0d40fd8a93ee7d95692e1379e4a082bd685f415fdaba5fcf115383127026",
+        "size_bytes": 20613610
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-17h-59m-35s_flows.h5",
+        "sha256": "7465075a5ef3196590235acc58ae7b8219188d2c3836bb2e7dabaaf8e6f85def",
+        "size_bytes": 34053402
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-17h-44m-14s_flows.h5",
+        "sha256": "f7013d3c0fad8520f93309afc67678daecefa9b134ef9c418648cb9cf915dc37",
+        "size_bytes": 43358923
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+41a1536a+2023-10-30-18h-34m-52s_flows.h5",
+        "sha256": "10003313474d87e080808ce209a3ac2a2205b1eb4c8f4baa3200de5a242c8bf5",
+        "size_bytes": 27308570
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-19-09h-19m-31s_flows.h5",
+        "sha256": "ae731407ad7130e1bd1c9bc33611ac42eba52628e7ebb41ff1df9b3863c1d7ec",
+        "size_bytes": 16447098
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+7790ec0a+2023-04-21-20h-47m-33s_flows.h5",
+        "sha256": "f137ddfa9807e79a2205f68f348ec512b678ee858502c475f91003bcbd55d457",
+        "size_bytes": 75086208
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+7790ec0a+2023-06-27-20h-57m-09s_flows.h5",
+        "sha256": "5702466f769cf1e5488d985f2286d42166762f68b4b1df1d96a59eebe2144646",
+        "size_bytes": 41369467
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+89b42cd2+2023-11-24-21h-21m-26s_flows.h5",
+        "sha256": "c492d8a683f7f11fbfcbb60b9ad241d6478f90ea84fa9ce0e2fe10d1163a1dac",
+        "size_bytes": 32969386
+      },
+      {
+        "path": "droid/flows-fs-optimized/IRIS+7dfa2da3+2023-05-22-15h-44m-35s_flows.h5",
+        "sha256": "56f4dac4165faad2b095bd10b388e6233760776c9bbbdc3d8a2d7923d20f1fb7",
+        "size_bytes": 64973633
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-16h-37m-51s_flows.h5",
+        "sha256": "13eef777ae1461940d0e0fe495f1ec597d068e030569e4bc2123bd70ed796009",
+        "size_bytes": 20277119
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-10h-32m-06s_flows.h5",
+        "sha256": "94d56638282ada64b6cd03f6899b90f306565b37ced5572394aea14d39ee01b1",
+        "size_bytes": 40190894
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+7790ec0a+2023-04-19-19h-28m-59s_flows.h5",
+        "sha256": "022ab41ef63bf7848b4693a61204742e00e307bf1696bcfc3bf73996c52877b8",
+        "size_bytes": 15284453
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-18h-45m-51s_flows.h5",
+        "sha256": "79e4c31e96fcda6d2813dc37bb73be46b007036863b0ced65fa76b47f8afa50e",
+        "size_bytes": 7890263
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+41a1536a+2023-10-30-18h-53m-48s_flows.h5",
+        "sha256": "fc00453f597826d7c353af1e3409bd9b80f1d9ca54378d0e5b854006e93709d1",
+        "size_bytes": 149033541
+      },
+      {
+        "path": "droid/flows-fs-optimized/IRIS+85a5958f+2023-07-01-14h-28m-58s_flows.h5",
+        "sha256": "0f64f8ef333d71d5dd9e27929fa9276df927839a97ae81450fe0c706c5070025",
+        "size_bytes": 32766443
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-11h-14m-54s_flows.h5",
+        "sha256": "84eaea92d6ca85494367f22d02a1a5950b4889853271a67faf01248e3c46f178",
+        "size_bytes": 40472744
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-19h-01m-22s_flows.h5",
+        "sha256": "80426a8c63c6d5e8aa29d59a3b4d3aca475d1f0c2d4f5e56b9cdcffe74cd2820",
+        "size_bytes": 3330748
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-17h-06m-09s_flows.h5",
+        "sha256": "54c719cb9e4b36093a6ed2c2aebac1dfd79ab9c7c6b7f50a282f80610d5ffd2b",
+        "size_bytes": 9650708
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+7790ec0a+2023-04-21-20h-44m-25s_flows.h5",
+        "sha256": "301fac9ee6ac86c45616fce23901e32966d5aee7b09e5bbf74b5939695b2db2e",
+        "size_bytes": 77624098
+      },
+      {
+        "path": "droid/flows-fs-optimized/IRIS+85a5958f+2023-07-04-16h-40m-45s_flows.h5",
+        "sha256": "4cd172935672dd529a4e16767cf47b4d2813f859d48ab26356137cd693d7e868",
+        "size_bytes": 131755786
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+41a1536a+2023-11-01-22h-56m-44s_flows.h5",
+        "sha256": "91caeb8a4014c458921be3472e65e0111fa97fa260aba214c5426844563c70c6",
+        "size_bytes": 127224988
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+5085c3ce+2023-10-21-19h-23m-56s_flows.h5",
+        "sha256": "fb1a9b040a25fe2042a7ef88f783564ac7ba1e3617468a6bb486da3bc17b677b",
+        "size_bytes": 197383869
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+7790ec0a+2023-06-30-17h-28m-48s_flows.h5",
+        "sha256": "9be10fa1662f49c04df740d81413cfb1fe7a8a27c0df2257036af664e68ca7ac",
+        "size_bytes": 84922187
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+7790ec0a+2023-07-01-19h-07m-09s_flows.h5",
+        "sha256": "522fef2bd5480b97095ec69939fe251c4c616175ed3b846a78af5071cecdbfcd",
+        "size_bytes": 54376522
+      },
+      {
+        "path": "droid/flows-fs-optimized/IRIS+7dfa2da3+2023-04-26-09h-30m-54s_flows.h5",
+        "sha256": "c0b2bf96cb617aee22be7eaeb3d6a2b1c9f5b2999eda8d7e29a45dfac2118dff",
+        "size_bytes": 52815364
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-19h-29m-56s_flows.h5",
+        "sha256": "5c6833991264cb035c564257ca6a1db18cb10c767eeb59b4fd9f848da875e575",
+        "size_bytes": 38065601
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-18h-06m-18s_flows.h5",
+        "sha256": "de7265d8d2d5e07b51c928bc56f2dcb0bc8b50af793f6f951d1148b6fe35876d",
+        "size_bytes": 37349583
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+89b42cd2+2023-11-27-17h-03m-43s_flows.h5",
+        "sha256": "1992b2443b7942a4e21326b86f7c05d632f32b961e7d0ef1bfc5fc8ecc57d698",
+        "size_bytes": 425749720
+      },
+      {
+        "path": "droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-02-22h-41m-39s_flows.h5",
+        "sha256": "bb8b05cbd961260603c66e83e4b31aff496943e5ddddf69be2aac06a93447a8d",
+        "size_bytes": 38739244
+      }
+    ]
+  },
+  "revision": "dd9aaeec94bb14e27ab6b16b6e4aa0dbcf3ef56f",
+  "selection": {
+    "artifacts": {
+      "dev_episodes.json": "c10f236a4bb60836dd00b2f5f871c4076befe373c2ef9487627381a024d28d2c",
+      "droid_dev_conversion_manifest.json": "970a8d23bfd7f7633c65bf656adaba4049b9cffbe868a67f36fdd36c96bfb0b4",
+      "droid_eval_conversion_manifest.json": "9ab5352dd8b80e61a0e4cdbe4c97a734da22120f87a52be006fead9e12883f98",
+      "eval_episodes.json": "76dacf14ea0809c5dca08c9aaeba3b7750117ff7fd08f80be5242c36691f4a03"
+    },
+    "coverage_counts": {
+      "covered": 76,
+      "original_train_clip": 808
+    },
+    "development_episodes": 5,
+    "eligible_episodes": 34,
+    "evaluation_episodes": 20,
+    "integrity_file": "data/phase2/manifests/integrity_check.json",
+    "integrity_scope": "upstream default integrity validation, including its episode-complete shortcuts",
+    "train_scaffold": {
+      "clip_key": "5:16",
+      "episode_id": "IPRL+2fe9715d+2023-08-25-14h-21m-40s",
+      "official_clip_id": "IPRL+2fe9715d+2023-08-25-14h-21m-40s-5:16",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+2fe9715d+2023-08-25-14h-21m-40s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+2fe9715d+2023-08-25-14h-21m-40s_flows-5:16"
+    }
+  },
+  "shard_id": "shard-000282",
+  "status": "passed",
+  "wds_conversion_validated": false
+}

@@ -1,6 +1,6 @@
 # Selected results
 
-This directory is versioned and currently contains no measured results. Save compact, reviewed artifacts here when experiments are complete:
+This directory is versioned. The [environment verification](setup/environment.json) records CUDA kernel checks and initial checkpoint integrity. The later [model verification](setup/model_check.json) records strict pretrained loading and a full synthetic forward. The [development baseline](phase2/baseline_smoke.json) and [upstream metrics](phase2/baseline_metrics.json) record successful evaluation on two real clips; formal prediction-quality and performance experiments remain pending. Save compact, reviewed experiment artifacts here as they become available:
 
 - `tables/`: per-episode metrics, aggregates, and profiling summaries in CSV or JSON.
 - `figures/`: selected plots and rendered comparisons used in the report.

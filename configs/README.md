@@ -2,6 +2,8 @@
 
 [`experiment.example.json`](experiment.example.json) records proposed study settings. It is a planning template, not an upstream PointWorld configuration or an executable experiment runner. Verify the model horizon, dataset fields, coordinate conventions, and dependency revisions during setup.
 
+Source revisions are pinned in [`upstream.lock.json`](upstream.lock.json), checkpoint provenance in [`checkpoints.lock.json`](checkpoints.lock.json), and the verified package snapshot in [`requirements-resolved-cu128.txt`](requirements-resolved-cu128.txt). Follow the [setup guide](../docs/setup.md) to use these with the environment recipe and its documented dependency override.
+
 Paths are relative to the project root. Store shareable settings as named JSON or YAML files here. Use `*.local.json`, `*.local.yaml`, or `*.local.yml` for machine-specific overrides; these are ignored. Keep credentials in the environment.
 
 Freeze development and evaluation episode/clip identities in [`splits/`](splits/README.md) once data availability is verified. Tune sampling parameters on the development subset, then save the chosen settings before final evaluation. Record random seeds and upstream revisions with every run.

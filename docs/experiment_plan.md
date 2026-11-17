@@ -11,6 +11,8 @@ checkpoint, and dataset. Record final choices in `configs/` before evaluation.
 
 ## Phase 1: Environment and model setup
 
+See the [setup checklist and commands](setup.md) for completed steps and pending prerequisites.
+
 - Keep upstream inference code in `PointWorld/` and its data tooling worktree in
   `PointWorld-data/`. Record exact revisions and preserve any required changes
   as reviewed files in `patches/`.
@@ -22,6 +24,9 @@ checkpoint, and dataset. Record final choices in `configs/` before evaluation.
   save versions, commands, and observed memory use in `logs/phase1/`.
 
 ## Phase 2: Data subset and official baseline
+
+The [data setup and review checklist](data_setup.md) records completed preparation
+and a two-clip development baseline. Interactive 3D review remains pending.
 
 - Inspect official split and confidence metadata before choosing downloads.
   Keep original assets, metadata, converted data, and local manifests under
@@ -60,8 +65,10 @@ checkpoint, and dataset. Record final choices in `configs/` before evaluation.
 ## Phase 4: Evaluation and systems profiling
 
 - Score the same queries and masks for every method, including a No-Motion
-  reference. Begin with a proposed ten-step horizon and confidence threshold
-  of 0.8, after checking their upstream meanings and coordinate conversions.
+  reference. The pinned model predicts ten future steps. Reuse the released
+  expert-confidence mask with valid moving targets for paired comparisons.
+  Upstream `confidence_thres=0.8` is a keep fraction for its uncertainty metrics,
+  not a fixed probability cutoff; avoid method-dependent masks in shared-query scoring.
 - Report mover L2 mean and final-step error in centimeters, paired differences
   from Full, eligible-query counts, and episodes with no eligible movers.
   Define temporal and episode aggregation explicitly; do not treat missing

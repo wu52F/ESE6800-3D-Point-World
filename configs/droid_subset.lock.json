@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "repo_id": "nvidia/PointWorld-DROID",
+  "revision": "dd9aaeec94bb14e27ab6b16b6e4aa0dbcf3ef56f",
+  "files": {
+    "index": {
+      "path": "droid/flows-fs-optimized/_shards_manifest.json",
+      "size_bytes": 3929206,
+      "git_blob_sha1": "33158e8f3c9a58d30670dce8735b74e38de40881"
+    },
+    "restore_script": {
+      "path": "recover_dataset_from_parts.sh",
+      "size_bytes": 4969,
+      "git_blob_sha1": "5be47f2e8ee24a659901c1742b8c1a6533c4f9cf"
+    },
+    "confidence": {
+      "path": "droid/confidence/package.tar.zst.part-0000",
+      "size_bytes": 1643462998,
+      "sha256": "34226cd523295c6d19e0df2c8fbdf35a0068b5061780b53f5b3804121b243799"
+    },
+    "flow": {
+      "path": "droid/flows-fs-optimized/shard-000282/package.tar.zst.part-0000",
+      "size_bytes": 3155372940,
+      "sha256": "3c6021869cb13573e5c1f3fa3d9dbe795dde51b840e8661d1d0e15f68b3157fd"
+    }
+  },
+  "shard_id": "shard-000282",
+  "flow_member_count": 60,
+  "flow_raw_member_bytes": 3994198705,
+  "confidence_member": "droid/confidence/expert_confidence-seed=42.h5",
+  "confidence_contract": {
+    "mask_version": 3,
+    "grid_size": 0.015,
+    "num_timesteps": 11
+  },
+  "paper_manifest": {
+    "path": "PointWorld-data/manifests/droid_paper_split_manifest.json",
+    "sha256": "24be6d7452119daa85a352b3bd61b95010ca241bd0e2b992a47f28c24ded4671"
+  },
+  "selection": {
+    "seed": 42,
+    "development_episodes": 5,
+    "evaluation_episodes": 20,
+    "clips_per_episode": 1,
+    "clip_rule": "Earliest numeric clip start among locally valid official-test clips with released confidence coverage.",
+    "train_scaffold_clips": 1
+  }
+}

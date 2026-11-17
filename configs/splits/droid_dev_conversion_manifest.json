@@ -1,0 +1,50 @@
+{
+  "domain": "droid",
+  "include_clip_keys": [
+    "IPRL+2fe9715d+2023-08-25-14h-21m-40s_flows-5:16",
+    "IPRL+5085c3ce+2023-10-21-19h-23m-56s_flows-115:126",
+    "IPRL+89b42cd2+2023-11-24-21h-21m-26s_flows-100:111",
+    "IPRL+edf28ef3+2024-01-01-10h-32m-06s_flows-10:21",
+    "IPRL+edf28ef3+2024-01-01-10h-34m-57s_flows-25:36",
+    "IPRL+edf28ef3+2024-01-01-18h-06m-18s_flows-40:51"
+  ],
+  "provenance": {
+    "eligible_episode_count": 34,
+    "integrity_scope": "upstream default integrity validation, including its episode-complete shortcuts",
+    "original_split": "test",
+    "paper_manifest_sha256": "24be6d7452119daa85a352b3bd61b95010ca241bd0e2b992a47f28c24ded4671",
+    "repo_id": "nvidia/PointWorld-DROID",
+    "revision": "dd9aaeec94bb14e27ab6b16b6e4aa0dbcf3ef56f",
+    "schema_version": 1,
+    "selection": {
+      "clip_rule": "Earliest numeric clip start among locally valid official-test clips with released confidence coverage.",
+      "clips_per_episode": 1,
+      "development_episodes": 5,
+      "evaluation_episodes": 20,
+      "seed": 42,
+      "train_scaffold_clips": 1
+    },
+    "train_scaffold": {
+      "clip_key": "5:16",
+      "episode_id": "IPRL+2fe9715d+2023-08-25-14h-21m-40s",
+      "official_clip_id": "IPRL+2fe9715d+2023-08-25-14h-21m-40s-5:16",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+2fe9715d+2023-08-25-14h-21m-40s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+2fe9715d+2023-08-25-14h-21m-40s_flows-5:16"
+    },
+    "train_usage": "One original train clip satisfies upstream conversion; never used for training."
+  },
+  "schema_version": "wds_manifest.v1",
+  "seed": 42,
+  "stats": {
+    "num_selected_test": 5,
+    "num_selected_total": 6
+  },
+  "test_clip_keys": [
+    "IPRL+5085c3ce+2023-10-21-19h-23m-56s_flows-115:126",
+    "IPRL+89b42cd2+2023-11-24-21h-21m-26s_flows-100:111",
+    "IPRL+edf28ef3+2024-01-01-10h-32m-06s_flows-10:21",
+    "IPRL+edf28ef3+2024-01-01-10h-34m-57s_flows-25:36",
+    "IPRL+edf28ef3+2024-01-01-18h-06m-18s_flows-40:51"
+  ]
+}

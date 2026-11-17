@@ -4,7 +4,7 @@ ESE 6800 course project investigating action-aware spatial point budgets and vis
 
 The research question is whether allocating more of a fixed point budget near a planned robot action can improve the prediction-quality versus latency tradeoff. Quality improvements, speedups, and changes in active voxel counts are hypotheses to measure.
 
-**Status:** repository scaffold. Model integration, environment validation, data preparation, and experiments are pending.
+**Status:** the pinned environment, both pretrained checkpoints, CUDA kernels, a complete synthetic forward, and the official real-data evaluator on two development clips are verified on the RTX 5090. See the [setup checklist](docs/setup.md) and [data setup and viewer review](docs/data_setup.md). Point-budget experiments remain pending.
 
 ## Start here
 
@@ -17,7 +17,7 @@ The research question is whether allocating more of a fixed point budget near a 
 
    The helper requires Bash and creates directories only. It can be run repeatedly from any working directory.
 
-2. Follow the five phases in the [experiment plan](docs/experiment_plan.md).
+2. Follow the [WSL setup checklist](docs/setup.md), [data and baseline procedure](docs/data_setup.md), and five-phase [experiment plan](docs/experiment_plan.md).
 3. Review the [configuration conventions](configs/README.md) and [proposed experiment settings](configs/experiment.example.json) before implementation.
 
 ## Repository layout
@@ -55,6 +55,6 @@ Promote selected small results and the settings needed to reproduce them into `r
 
 ## Upstream integration
 
-Reserve `PointWorld/` for the model checkout and `PointWorld-data/` for its data branch worktree. Before installing dependencies, record the exact upstream revisions and validate the GPU environment independently. Dependencies and model interfaces have not yet been pinned or verified.
+`PointWorld/` contains the model checkout and `PointWorld-data/` its data branch worktree. Recreate or verify their pinned revisions with `python3 scripts/bootstrap_pointworld.py`. The [setup guide](docs/setup.md) documents the isolated environment, weight preparation, and verification commands.
 
 Keep project code outside those ignored checkouts. Preserve any necessary upstream edits as reviewed patches with their base revision; see [patch conventions](patches/README.md).

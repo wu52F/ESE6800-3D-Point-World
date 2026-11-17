@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-11-15T22:55:59.356963-05:00",
+  "scope": "Environment imports and tiny forward CUDA kernels only",
+  "upstream": {
+    "schema_version": 1,
+    "model": {
+      "path": "PointWorld",
+      "url": "https://github.com/NVlabs/PointWorld.git",
+      "revision": "05484826dfef74cbe278a3974179a5a16705d35d"
+    },
+    "data": {
+      "path": "PointWorld-data",
+      "revision": "3872ec6ee73146aa671192ef79b5dfbedc0246e3"
+    },
+    "submodules": [
+      {
+        "path": "third_party/dinov3",
+        "url": "https://github.com/facebookresearch/dinov3",
+        "revision": "54694f7627fd815f62a5dcc82944ffa6153bbb76"
+      }
+    ]
+  },
+  "python": "3.10.22 (main, Oct  9 2026, 15:21:30) [Clang 22.1.3 ]",
+  "packages": {
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128",
+    "torch-scatter": "2.1.2+pt28cu128",
+    "spconv-cu126": "2.3.8",
+    "cumm-cu126": "0.7.11",
+    "flash-attn": "2.8.3.post2",
+    "timm": "1.0.19",
+    "numpy": "1.26.4",
+    "scipy": "1.11.2",
+    "huggingface-hub": "0.26.2",
+    "viser": "1.0.10"
+  },
+  "gpu": {
+    "torch_version": "2.8.0+cu128",
+    "torch_cuda_version": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU",
+    "capability": [
+      12,
+      0
+    ],
+    "memory_bytes": 25622740992,
+    "bf16_supported": true,
+    "cxx11_abi": true,
+    "compiled_architectures": [
+      "sm_70",
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ],
+    "matmul_max_abs_error": 0.0
+  },
+  "driver_version": "621.14",
+  "checks": {
+    "torch_cuda": {
+      "status": "passed",
+      "details": {
+        "torch_version": "2.8.0+cu128",
+        "torch_cuda_version": "12.8",
+        "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU",
+        "capability": [
+          12,
+          0
+        ],
+        "memory_bytes": 25622740992,
+        "bf16_supported": true,
+        "cxx11_abi": true,
+        "compiled_architectures": [
+          "sm_70",
+          "sm_75",
+          "sm_80",
+          "sm_86",
+          "sm_90",
+          "sm_100",
+          "sm_120"
+        ],
+        "matmul_max_abs_error": 0.0
+      }
+    },
+    "scatter_cuda": {
+      "status": "passed",
+      "details": {
+        "actual": [
+          4.0,
+          7.0,
+          10.0
+        ],
+        "expected": [
+          4.0,
+          7.0,
+          10.0
+        ]
+      }
+    },
+    "spconv_fp32": {
+      "status": "passed",
+      "details": {
+        "dtype": "torch.float32",
+        "reference": "CPU dense conv3d",
+        "layers": {
+          "SubMConv3d": {
+            "output_active_sites": 6,
+            "max_abs_error": 0.0
+          },
+          "SparseConv3d": {
+            "output_active_sites": 8,
+            "max_abs_error": 0.0
+          }
+        }
+      }
+    },
+    "spconv_fp16": {
+      "status": "passed",
+      "details": {
+        "dtype": "torch.float16",
+        "reference": "CPU dense conv3d",
+        "layers": {
+          "SubMConv3d": {
+            "output_active_sites": 6,
+            "max_abs_error": 0.0
+          },
+          "SparseConv3d": {
+            "output_active_sites": 8,
+            "max_abs_error": 0.0
+          }
+        }
+      }
+    },
+    "flash_attention_fp16": {
+      "status": "passed",
+      "details": {
+        "dtype": "torch.float16",
+        "sequence_lengths": [
+          256,
+          73
+        ],
+        "heads": 2,
+        "reference": "CPU FP32 scaled_dot_product_attention",
+        "head_dimensions": {
+          "16": {
+            "max_abs_error": 0.0002491474151611328,
+            "mean_abs_error": 2.4807975933072157e-05,
+            "atol": 0.005,
+            "rtol": 0.005
+          },
+          "32": {
+            "max_abs_error": 0.00028634071350097656,
+            "mean_abs_error": 2.546707219153177e-05,
+            "atol": 0.005,
+            "rtol": 0.005
+          },
+          "64": {
+            "max_abs_error": 0.0003199577331542969,
+            "mean_abs_error": 2.4032655346672982e-05,
+            "atol": 0.005,
+            "rtol": 0.005
+          }
+        }
+      }
+    },
+    "flash_attention_bf16": {
+      "status": "passed",
+      "details": {
+        "dtype": "torch.bfloat16",
+        "sequence_lengths": [
+          256,
+          73
+        ],
+        "heads": 2,
+        "reference": "CPU FP32 scaled_dot_product_attention",
+        "head_dimensions": {
+          "16": {
+            "max_abs_error": 0.0023830533027648926,
+            "mean_abs_error": 0.0001988480653380975,
+            "atol": 0.03,
+            "rtol": 0.02
+          },
+          "32": {
+            "max_abs_error": 0.0024771690368652344,
+            "mean_abs_error": 0.00020368093100842088,
+            "atol": 0.03,
+            "rtol": 0.02
+          },
+          "64": {
+            "max_abs_error": 0.002328634262084961,
+            "mean_abs_error": 0.00019439680909272283,
+            "atol": 0.03,
+            "rtol": 0.02
+          }
+        }
+      }
+    },
+    "upstream_import": {
+      "status": "passed",
+      "details": {
+        "module": "PointWorld/pointworld/base.py",
+        "model_instantiated": false
+      }
+    }
+  },
+  "pointworld_checkpoint": {
+    "status": "verified",
+    "path": "checkpoints/pointworld/small-droid/model-best.pt",
+    "upstream_path": "PointWorld/pretrained_checkpoints/small-droid/model-best.pt",
+    "provenance": {
+      "repo_id": "nvidia/PointWorld_models",
+      "revision": "b9e2e19a4f2bd65922e1f6d70aa953fe70aa9dba"
+    },
+    "size_bytes": 1826853514,
+    "sha256": "ccb9ed93dff5eea976010c57dd0cb5634db61c68b732c4437cbf54c8da9de8fe",
+    "link_status": "created_relative_symlink"
+  },
+  "dinov3_checkpoint_status": "pending_user_access",
+  "model_forward_validated": false,
+  "data_pipeline_validated": false,
+  "known_dependency_metadata_exception": "urdfpy 0.0.22 requires networkx 2.2; upstream instructs using networkx 3.4.2 on Python 3.10."
+}
