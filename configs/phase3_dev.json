@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status": "development_provisional",
+  "dataset_role": "five_frozen_development_episodes",
+  "preprocessing": "release_test_pipeline_with_initial_only_finite_and_bounds_filter",
+  "pool_cap": "checkpoint_max_scene_points",
+  "model_seed_per_forward": 42,
+  "query_seed": 42,
+  "sampling_seed": 0,
+  "queries": {"count": 256, "near_count": 192, "near_radius_m": 0.1},
+  "sampling": {"hard_radius_m": 0.1, "hard_near_fraction": 0.7, "soft_tau_m": 0.06, "soft_gamma": 0.85, "distance_chunk_size": 4096},
+  "methods": [
+    {"name": "full", "mode": "full", "ratio": 1.0},
+    {"name": "uniform50", "mode": "uniform", "ratio": 0.5},
+    {"name": "uniform25", "mode": "uniform", "ratio": 0.25},
+    {"name": "hard50", "mode": "action_hard", "ratio": 0.5},
+    {"name": "hard25", "mode": "action_hard", "ratio": 0.25},
+    {"name": "soft50", "mode": "action_soft_exp", "ratio": 0.5},
+    {"name": "soft25", "mode": "action_soft_exp", "ratio": 0.25}
+  ],
+  "score": "released_expert_mask_and_valid_moving_queries_steps_1_to_10",
+  "aggregation": "eligible_query_time_mean_per_clip_then_equal_episode_mean",
+  "empty_mover_policy": "null_and_report_eligible_counts",
+  "cache_check": {"prediction_atol_m": 0.00001, "prediction_rtol": 0.00001},
+  "formal_evaluation_frozen": false
+}

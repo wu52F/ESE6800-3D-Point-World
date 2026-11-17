@@ -34,7 +34,7 @@
     "near_radius_m": 0.1,
     "seed": 42,
     "stratum_shortfall_policy": "redistribute_without_replacement",
-    "insufficient_pool_or_budget_policy": "skip_and_report"
+    "insufficient_pool_or_budget_policy": "reject_and_report"
   },
   "sampling": {
     "seed": 0,

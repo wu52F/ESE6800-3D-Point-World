@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "clip_key": "IPRL+5085c3ce+2023-10-21-19h-23m-56s_flows-115:126",
+  "model_seed": 42,
+  "mode": "mean_coalesce_proposal",
+  "checks": [
+    {
+      "label": "uncached1",
+      "changed_inputs": [],
+      "max_diff_from_first_m": 0.0,
+      "mean_component_diff_from_first_m": 0.0,
+      "first_sparse_conv_max_diff": 0.0,
+      "cpu_rng_sha256": "5b1230c5ee303f1fd668e35020e2bfc509917c1b7cb7ba3f5f097a7125950d63",
+      "input_sparse_rows": 7734,
+      "input_unique_voxels": 5011
+    },
+    {
+      "label": "uncached2",
+      "changed_inputs": [],
+      "max_diff_from_first_m": 0.0,
+      "mean_component_diff_from_first_m": 0.0,
+      "first_sparse_conv_max_diff": 0.0,
+      "cpu_rng_sha256": "5b1230c5ee303f1fd668e35020e2bfc509917c1b7cb7ba3f5f097a7125950d63",
+      "input_sparse_rows": 7734,
+      "input_unique_voxels": 5011
+    },
+    {
+      "label": "encoded1",
+      "changed_inputs": [],
+      "max_diff_from_first_m": 0.0,
+      "mean_component_diff_from_first_m": 0.0,
+      "first_sparse_conv_max_diff": 0.0,
+      "cpu_rng_sha256": "5b1230c5ee303f1fd668e35020e2bfc509917c1b7cb7ba3f5f097a7125950d63",
+      "input_sparse_rows": 7734,
+      "input_unique_voxels": 5011
+    },
+    {
+      "label": "encoded2",
+      "changed_inputs": [],
+      "max_diff_from_first_m": 0.0,
+      "mean_component_diff_from_first_m": 0.0,
+      "first_sparse_conv_max_diff": 0.0,
+      "cpu_rng_sha256": "5b1230c5ee303f1fd668e35020e2bfc509917c1b7cb7ba3f5f097a7125950d63",
+      "input_sparse_rows": 7734,
+      "input_unique_voxels": 5011
+    },
+    {
+      "label": "cached1",
+      "changed_inputs": [],
+      "max_diff_from_first_m": 0.0,
+      "mean_component_diff_from_first_m": 0.0,
+      "first_sparse_conv_max_diff": 0.0,
+      "cpu_rng_sha256": "5b1230c5ee303f1fd668e35020e2bfc509917c1b7cb7ba3f5f097a7125950d63",
+      "input_sparse_rows": 7734,
+      "input_unique_voxels": 5011
+    },
+    {
+      "label": "cached2",
+      "changed_inputs": [],
+      "max_diff_from_first_m": 0.0,
+      "mean_component_diff_from_first_m": 0.0,
+      "first_sparse_conv_max_diff": 0.0,
+      "cpu_rng_sha256": "5b1230c5ee303f1fd668e35020e2bfc509917c1b7cb7ba3f5f097a7125950d63",
+      "input_sparse_rows": 7734,
+      "input_unique_voxels": 5011
+    }
+  ],
+  "runner_sha256": "0b08f34f85e36014c16024740209f43a8d950b7ab45423338b3d98bbd1b53430",
+  "upstream_revision": "05484826dfef74cbe278a3974179a5a16705d35d",
+  "torch_version": "2.8.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "dataset_role": "one_development_clip",
+  "source_hashes": {
+    "experiment/__init__.py": "f93bdaf1b64d959604a773c7222b7d2429bcd525717a85fa8a3b3f8447b1f9f5",
+    "experiment/evaluate.py": "27b7adc746323dab60a47bf6002fab9ef0bcdd3f56a54a175d4b2321bece6c67",
+    "experiment/feature_cache.py": "a45ad13a196ddc7687aa9e6f325995e6210ffde11ef5a83d4728b81e0b1c6570",
+    "experiment/instrumentation.py": "f6e4db778105735d05514e8531e32fcef0508133bb7a101d1d0ec652aacb0156",
+    "experiment/point_budget_allocator.py": "d2104a419e348cbf220f131efeb047cc96ddb33bcf6e634de9c31fe19f10ed6d",
+    "experiment/pointworld_adapter.py": "38979a6b6119f56594b75c54d3c1448b41afbbc7cf2c7a9e49ca654ac98733cd",
+    "experiment/query_points.py": "e11a0271d03d2ece1e7ab57065c826cc6e9d196c2f7f09c55e11d6d303397801",
+    "experiment/sparse_coalesce.py": "f89278c22660128963c85c53090f740f751d99c0b7611be07b4a06fe457b8413"
+  },
+  "encoded_repeated_max_diff_m": 0.0,
+  "cached_repeated_max_diff_m": 0.0,
+  "cache": {
+    "hits": 1,
+    "misses": 1,
+    "entries": 1,
+    "cached_bytes": 8591360
+  },
+  "all_outputs_exactly_equal": true,
+  "status": "repeatable",
+  "finished_at_utc": "2026-11-17T16:18:42.730654+00:00",
+  "raw_record": "logs/phase3/repeatability_coalesced.json",
+  "raw_record_sha256": "0e9b3d4ad6e298b01b12c78ae0d3336202bab1c42d0664b4ec143bb489bbc088"
+}

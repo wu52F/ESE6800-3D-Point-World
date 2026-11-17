@@ -1,18 +1,19 @@
 # Experiment code
 
-Place reusable project code here as each phase is implemented. The following are planned module responsibilities, not existing implementations:
+Project-owned implementations; setup, commands, measured results and the remaining protocol live in the [overview notebook](../docs/overview.ipynb).
 
 | Module | Responsibility |
 | --- | --- |
-| `point_pool.py` | Construct initial-observation point pools and stable point IDs |
 | `query_points.py` | Select and preserve the shared query set for each clip |
 | `point_budget_allocator.py` | Uniform, hard action-region, and soft exponential sampling |
-| `pointworld_adapter.py` | Connect project logic to a verified upstream model interface |
+| `pointworld_adapter.py` | Initial-only scene filtering, strict checkpoint loading and model input isolation |
 | `feature_cache.py` | Cache observation-dependent image features with explicit invalidation |
 | `evaluate.py` | Compute shared-query metrics and paired episode comparisons |
-| `profile_inference.py` | Measure stage latency, memory, and sparse geometry statistics |
-| `visualize.py` | Export comparable point clouds, flows, and figure inputs |
+| `instrumentation.py` | Diagnose actual sparse rows, unique voxels and attention windows |
+| `sparse_coalesce.py` | Optional mean-voxel convolution variant with original point-row expansion |
 
-Keep command-line wrappers in `scripts/`. Validate coordinate units and whether robot trajectories represent positions or displacements at the adapter boundary. Future ground-truth scene motion is for scoring only, never input selection.
+The development entry point is [run_budget_dev.py](../scripts/run_budget_dev.py). Future ground-truth scene motion is for scoring only, never input selection. Generated point identities, queries and outputs stay in the phase directories.
 
-Avoid naming the project package `pointworld`, which would conflict with the upstream package. Add packaging and dependency pins once the working upstream environment is established.
+The sparse variant is enabled only with `--coalesce-sparse`; it changes the model's spatial feature aggregation and is awaiting baseline review. The original path remains available. See the notebook for the repeatability finding and both validation records.
+
+Formal latency profiling, four distinct action candidates and matched-view exports remain subsequent work. Geometry instrumentation performs CPU transfers and must be disabled during timing.
