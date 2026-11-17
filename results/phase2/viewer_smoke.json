@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "finished_at_utc": "2026-11-17T15:45:35.893391+00:00",
+  "scope": "Viewer shutdown regression; not a human review of prediction quality",
+  "upstream_revision": "05484826dfef74cbe278a3974179a5a16705d35d",
+  "viser_version": "1.0.10",
+  "evaluator_adapter": {
+    "path": "scripts/eval_pointworld.py",
+    "sha256": "6751ccc3a4d72058e32f1502a9d74b82c9fdb81e982c1d5982e65d3ff0868b64",
+    "purpose": "Idempotent Viser 1.0.10 shutdown; evaluator and metrics unchanged"
+  },
+  "runner_sha256": "b07fc6778020034581624404b0b03b5d87502787b1c67b54de52852e741cad72",
+  "cpu_regression_tests": {
+    "passed": 3,
+    "command": ".venv/bin/python -m unittest discover -s tests -p 'test_viewer_shutdown.py' -v"
+  },
+  "interactive_check": {
+    "command": ".venv/bin/python scripts/run_baseline.py --visualize --viewer-port 18081 --run-name viewer_shutdown_fix_20261117",
+    "stdin": "PTY; Enter sent after viewer-ready prompt",
+    "http_status": 200,
+    "exit_code": 0,
+    "shutdown_traceback_observed": false,
+    "terminal_tail_log": "logs/phase2/viewer_shutdown_fix_terminal_tail.log",
+    "run_manifest": "outputs/phase2/baseline/viewer_shutdown_fix_20261117/run.json",
+    "metrics_path": "outputs/phase2/baseline/viewer_shutdown_fix_20261117/eval_logs/20261117_104422-None-split=test-seed=42/metrics.json",
+    "metrics_sha256": "1dbb8411acb3764c9f2b6a90ff79a84ee16228763f38a545156b4e1cf5eb1cdb",
+    "human_visual_quality_reviewed": false
+  },
+  "filtered_mover_l2_mean_m": 0.02463536337018013,
+  "filtered_mover_contributing_sequences": 2,
+  "evaluation_metadata": {
+    "full_eval/test/_meta/confidence/keep_fraction": 0.7135204515217761,
+    "full_eval/test/_meta/confidence/kept_predictions": 121743,
+    "full_eval/test/_meta/confidence/total_predictions": 170623,
+    "full_eval/test/_meta/total_batches": 2,
+    "full_eval/test/_meta/total_frames": 22,
+    "full_eval/test/_meta/total_sequences": 2
+  },
+  "metric_comparison_to_previous_visualized_run": {
+    "previous_mean_m": 0.024595643393695354,
+    "absolute_difference_m": 3.971997648477554e-05,
+    "all_metrics_exactly_equal": false
+  },
+  "known_benign_warnings_retained": [
+    "Pydantic W&B GraphQL repr/frozen metadata",
+    "WebDataset with_length metadata notice"
+  ]
+}

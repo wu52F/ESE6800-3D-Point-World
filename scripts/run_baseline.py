@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run unchanged PointWorld evaluation on a small development WDS subset."""
+"""Run PointWorld evaluation on a development WDS subset with safe viewer shutdown."""
 
 import argparse
 from datetime import datetime, timezone
@@ -82,7 +82,11 @@ def run(args):
                                                     ROOT / "configs/splits/dev_episodes.json") if path.is_file()},
               "confidence_file": {"path": str(confidence), "size_bytes": confidence.stat().st_size,
                                   "mtime_ns": confidence.stat().st_mtime_ns},
-              "runner_sha256": sha256_small(Path(__file__)), "cwd": str(directory)}
+              "runner_sha256": sha256_small(Path(__file__)),
+              "evaluator_adapter": {"path": "scripts/eval_pointworld.py",
+                                    "sha256": sha256_small(ROOT / "scripts/eval_pointworld.py"),
+                                    "purpose": "Idempotent Viser 1.0.10 shutdown; evaluator and metrics unchanged"},
+              "cwd": str(directory)}
     manifest = directory / "run.json"
     save_report(manifest, report)
     started = time.monotonic()
@@ -99,7 +103,7 @@ def run(args):
         environment.update(WANDB_MODE="disabled", PYTHONUNBUFFERED="1",
                            HF_HOME=str(ROOT / "cache/huggingface"),
                            MPLCONFIGDIR=str(ROOT / "cache/matplotlib"))
-        command = [sys.executable, str(upstream / "eval.py"),
+        command = [sys.executable, str(ROOT / "scripts/eval_pointworld.py"),
                    "--model_path", checkpoint_records["pointworld"]["path"],
                    "--domains=droid", "--data_dirs", str(data), "--batch_size=1",
                    f"--eval_num_batches={args.batches}", "--num_workers=0", "--eval_num_workers=0",

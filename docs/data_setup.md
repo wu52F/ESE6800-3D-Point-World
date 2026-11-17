@@ -86,10 +86,42 @@ cd ~/projects/ese6800-3DPointWorld
 When the terminal reports that the viewer is ready, open `http://localhost:8080`
 in the Windows browser. Inspect the scene geometry, robot
 trajectory, predicted motion, and ground-truth motion. Keep the terminal open;
-type `q` there when finished. Use `--viewer-port 8081` if port 8080 is occupied.
+press Enter or type `q` there when finished. This runner shows one sample, so
+either closes the viewer and proceeds to the two-batch metric evaluation;
+`q` exits visualization, not the whole evaluation. Use `--viewer-port 8081` if
+port 8080 is occupied.
 
 This review is the remaining Phase 2 checkpoint before implementing the sampling
 methods. No claim about action-aware sampling quality follows from this baseline.
+
+### Viewer shutdown and dependency warnings
+
+The runner uses [eval_pointworld.py](../scripts/eval_pointworld.py) to make
+Viser 1.0.10 shutdown safe when called more than once. PointWorld explicitly
+closes the viewer, then Python exit handlers stop it again. Without the adapter,
+those later calls can print `RuntimeError: Event loop is closed` after metrics
+have already been saved. The adapter preserves the first cleanup operation and
+skips duplicate calls for the same event loop. It leaves the upstream checkout,
+installed packages, inference, and metric calculation unchanged. Its hash is
+recorded in each new `run.json`. Run through `scripts/run_baseline.py` to use it.
+
+The [viewer smoke result](../results/phase2/viewer_smoke.json) records the
+2026-11-17 validation: three CPU lifecycle tests passed; the GPU viewer served
+HTTP 200, closed after Enter, and completed two sequences / 22 frames with no
+shutdown traceback. This verifies operation; prediction quality still needs
+human review.
+
+Two benign warnings remain visible with the pinned environment:
+
+- Pydantic's `UnsupportedFieldAttributeWarning` for `repr=False` and `frozen=True`
+  comes from W&B's optional GraphQL ID definitions. Those metadata attributes are
+  ignored; W&B logging is disabled in this runner.
+- WebDataset's `.with_length()` notice explains that the declared loader length
+  does not truncate iteration. PointWorld separately enforces `eval_num_batches`,
+  and this runner checks the actual scored batch, sequence, and frame counts.
+
+Neither warning requires a dependency change for this baseline. They are not
+suppressed, so unexpected warnings remain visible too.
 
 ## Metric interpretation
 
