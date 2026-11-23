@@ -1,17 +1,20 @@
 # Efficient PointWorld Inference
 
-ESE 6800 course project studying action-aware scene-point budgets and visual-feature reuse for pretrained PointWorld, without retraining. Quality improvements and speedups are hypotheses to measure.
+Research repository studying inference-time optimization for pretrained [**PointWorld**](https://github.com/NVlabs/PointWorld) without degrading manipulation contact dynamics.
 
-**Start with the [project overview notebook](docs/overview.ipynb).** It consolidates setup commands, saved verification outputs, the experiment protocol, and artifact links. It opens with recorded summaries; its executable cells only read small local JSON files and require no GPU or downloads.
+**Start with the [project overview notebook](docs/overview.ipynb).** It presents the system comparison and module topology diagrams, summarizes verified baselines and hardware roofline findings, and links to stage-by-stage execution notebooks under [`notebooks/`](notebooks/). All notebook code cells are read-only and rely solely on the Python standard library to display saved records from [`configs/`](configs/) and [`results/`](results/).
 
-The RTX 5090 setup, official development baseline, and viewer lifecycle are verified. Point-budget code passes 43 CPU checks and a five-clip GPU run using an optional mean-coalesced sparse variant. That baseline change requires review before formal evaluation; all twenty held-out episodes remain unused. See the notebook's [status and evidence](docs/overview.ipynb#status).
+## Project Structure
 
 | Location | Purpose |
 | --- | --- |
-| [Overview notebook](docs/overview.ipynb) | Setup record, workflow, results collection, and phase plan |
-| [Configurations](configs/) · [splits](configs/splits/) | Source/weight/package pins, experiment settings, frozen episode identities |
-| [Experiment code](experiment/) · [scripts](scripts/) · [tests](tests/) | Methods, entry points, and focused validation |
-| [Results](results/) · [report](report/) | Selected evidence, figures, tables, and report source |
-| [Patches](patches/) | Reviewed changes required in upstream code |
+| [Overview notebook](docs/overview.ipynb) | System topology, verified evidence summary, and stage navigation hub |
+| [Stage notebooks](notebooks/) | Detailed per-stage guides, implementation checklists, and outcome tables (`00`–`04`) |
+| [Experiment code](experiment/) · [scripts](scripts/) · [tests](tests/) | Core Python modules, CLI runners, plotting tools, and validation tests |
+| [Configurations](configs/) · [splits](configs/splits/) | Pinned upstream revisions, checkpoint hashes, DROID subset lock, and disjoint episode splits |
+| [Results](results/) · [report](report/) | Promoted JSON summaries, figures, tables, and technical writeup assets |
+| [Patches](patches/) | Reviewed patches if upstream checkout edits are ever required |
 
-`PointWorld/`, `PointWorld-data/`, environments, datasets, weights, caches, logs, and generated runs are local and ignored. `bash scripts/init_workspace.sh` recreates runtime directories. The notebook's [artifact index](docs/overview.ipynb#artifacts) documents their locations and reproducibility conventions.
+## Local Runtime Directories
+
+`PointWorld/`, `PointWorld-data/`, `.venv/`, `checkpoints/`, `data/`, `outputs/`, `logs/`, and `cache/` are local and git-ignored. Run `bash scripts/init_workspace.sh` to recreate empty runtime directories, and follow [Setup](docs/overview.ipynb#setup) in the overview notebook to populate upstream checkouts and verified weights.

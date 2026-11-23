@@ -1,19 +1,22 @@
 # Experiment code
 
-Project-owned implementations; setup, commands, measured results and the remaining protocol live in the [overview notebook](../docs/overview.ipynb).
+Project-owned Python implementations; high-level architecture lives in [`../docs/overview.ipynb`](../docs/overview.ipynb), and per-stage guides live in [`../notebooks/`](../notebooks/).
+
+## Current Modules (Foundation & Heuristic Baselines)
 
 | Module | Responsibility |
 | --- | --- |
-| `query_points.py` | Select and preserve the shared query set for each clip |
-| `point_budget_allocator.py` | Uniform, hard action-region, and soft exponential sampling |
-| `pointworld_adapter.py` | Initial-only scene filtering, strict checkpoint loading and model input isolation |
-| `feature_cache.py` | Cache observation-dependent image features with explicit invalidation |
-| `evaluate.py` | Compute shared-query metrics and paired episode comparisons |
-| `instrumentation.py` | Diagnose actual sparse rows, unique voxels and attention windows |
-| `sparse_coalesce.py` | Optional mean-voxel convolution variant with original point-row expansion |
+| `pointworld_adapter.py` | Leak-free $t=0$ scene filtering, strict checkpoint loading, and isolated model inputs |
+| `query_points.py` | Select and preserve the 256-point shared evaluation query set $\mathcal{Q}$ per clip |
+| `point_budget_allocator.py` | Heuristic point-dropping baselines (`uniform`, `action_hard`, `action_soft_exp`) |
+| `sparse_coalesce.py` | Mean-coalesced `SubMConv3d` wrapper eliminating duplicate-voxel GPU hash races |
+| `feature_cache.py` | Diagnostic observation-level DINOv3 intermediate token cache |
+| `evaluate.py` | Shared-query L2 error metrics and paired episode summaries |
+| `instrumentation.py` | Separate diagnostic hooks for sparse rows, unique voxels, and PTv3 windows (never enable during latency timing) |
 
-The development entry point is [run_budget_dev.py](../scripts/run_budget_dev.py). Future ground-truth scene motion is for scoring only, never input selection. Generated point identities, queries and outputs stay in the phase directories.
+## Planned Modules (Stages A–D)
 
-The sparse variant is enabled only with `--coalesce-sparse`; it changes the model's spatial feature aggregation and is awaiting baseline review. The original path remains available. See the notebook for the repeatability finding and both validation records.
-
-Formal latency profiling, four distinct action candidates and matched-view exports remain subsequent work. Geometry instrumentation performs CPU transfers and must be disabled during timing.
+- `factorized_inference.py` (Stage A): One-time visual/static encoding cache + BF16 batched $K$-action rollout.
+- `token_merger.py` (Stage B): Multi-resolution foreground preservation + coarse background Super-Token pooling and unpooling.
+- `salience_router.py` (Stage C): Lightweight point MLP scorer $g_\phi(\mathbf{h}_i)$ + 1-hop DINOv3 cosine affinity propagation.
+- `distillation.py` (Stage D): Teacher–student mixed-resolution PTv3 adaptation on the local training split.
