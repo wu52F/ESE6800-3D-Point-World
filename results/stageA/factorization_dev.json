@@ -1,0 +1,423 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "stage": "stageA_system_factorization",
+  "finished_at_utc": "2026-11-23T20:56:46.524887+00:00",
+  "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "torch_version": "2.8.0+cu128",
+  "upstream_revision": "05484826dfef74cbe278a3974179a5a16705d35d",
+  "configuration": {
+    "schema_version": 1,
+    "stage": "stageA_system_factorization",
+    "dataset_split": "configs/splits/dev_episodes.json",
+    "k_candidates_list": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "equivalence_check_k": 4,
+    "profile_clip_index": 1,
+    "coalesce_sparse": true,
+    "align_per_candidate_grid": true,
+    "use_bf16": true,
+    "warmup_iters": 5,
+    "timed_iters": 30,
+    "model_seed": 42,
+    "query_config": {
+      "count": 256,
+      "near_count": 192,
+      "near_radius_m": 0.1,
+      "query_seed": 42,
+      "distance_chunk_size": 4096
+    },
+    "candidate_perturbation": {
+      "seed": 42,
+      "max_yaw_deg": 18.0,
+      "translation_scale_range": [
+        0.7,
+        1.3
+      ],
+      "gripper_toggle_prob": 0.35
+    },
+    "tolerances": {
+      "fp32_max_abs_diff_m": 0.005,
+      "fp32_mean_abs_diff_m": 0.0001,
+      "bf16_mover_l2_delta_tol_cm": 0.05
+    }
+  },
+  "config_sha256": "eeff960841bf7f5a18b2f2ddbf254d2508554394bd73befcc2364fe9d3b3b15e",
+  "module_sha256": "fb5c5520322ea30cf8306e00e8eeb417cd09b8caefeba4860dec3316038aa003",
+  "runner_sha256": "4964bcf7b23d9a30ab4070b2ff59fd0e3f06740fd62750fbcbd0b05173f2b4dd",
+  "equivalence": {
+    "k_candidates": 4,
+    "clips": [
+      {
+        "clip_index": 1,
+        "key": "IPRL+5085c3ce+2023-10-21-19h-23m-56s_flows-115:126",
+        "episode_id": "IPRL+5085c3ce+2023-10-21-19h-23m-56s",
+        "scene_points": 5611,
+        "robot_points_per_action": 2123,
+        "fp32_max_abs_coord_diff_m": 0.0009228140115737915,
+        "fp32_p99_abs_coord_diff_m": 0.00015098601579666138,
+        "fp32_mean_abs_coord_diff_m": 1.4222632671589963e-05,
+        "bf16_max_abs_coord_diff_m": 0.0059939175844192505,
+        "eager_fp32_mover_l2_mean_cm": 3.219371795654297,
+        "eager_fp32_mover_l2_final_cm": 6.011712551116943,
+        "stageA_bf16_mover_l2_mean_cm": 3.225163698196411,
+        "stageA_bf16_mover_l2_final_cm": 6.016778945922852,
+        "eligible_unique_queries": 81
+      },
+      {
+        "clip_index": 2,
+        "key": "IPRL+89b42cd2+2023-11-24-21h-21m-26s_flows-100:111",
+        "episode_id": "IPRL+89b42cd2+2023-11-24-21h-21m-26s",
+        "scene_points": 12000,
+        "robot_points_per_action": 2090,
+        "fp32_max_abs_coord_diff_m": 0.0008736252784729004,
+        "fp32_p99_abs_coord_diff_m": 7.88569450378418e-05,
+        "fp32_mean_abs_coord_diff_m": 6.748493433406111e-06,
+        "bf16_max_abs_coord_diff_m": 0.0037093162536621094,
+        "eager_fp32_mover_l2_mean_cm": 1.001418948173523,
+        "eager_fp32_mover_l2_final_cm": 1.2674009799957275,
+        "stageA_bf16_mover_l2_mean_cm": 1.0023387670516968,
+        "stageA_bf16_mover_l2_final_cm": 1.2722910642623901,
+        "eligible_unique_queries": 111
+      },
+      {
+        "clip_index": 3,
+        "key": "IPRL+edf28ef3+2024-01-01-10h-32m-06s_flows-10:21",
+        "episode_id": "IPRL+edf28ef3+2024-01-01-10h-32m-06s",
+        "scene_points": 6447,
+        "robot_points_per_action": 2189,
+        "fp32_max_abs_coord_diff_m": 0.0016175061464309692,
+        "fp32_p99_abs_coord_diff_m": 0.000125199556350708,
+        "fp32_mean_abs_coord_diff_m": 9.641743417887483e-06,
+        "bf16_max_abs_coord_diff_m": 0.012508094310760498,
+        "eager_fp32_mover_l2_mean_cm": 6.287832260131836,
+        "eager_fp32_mover_l2_final_cm": 14.763359069824219,
+        "stageA_bf16_mover_l2_mean_cm": 6.295184135437012,
+        "stageA_bf16_mover_l2_final_cm": 14.781274795532227,
+        "eligible_unique_queries": 11
+      },
+      {
+        "clip_index": 4,
+        "key": "IPRL+edf28ef3+2024-01-01-10h-34m-57s_flows-25:36",
+        "episode_id": "IPRL+edf28ef3+2024-01-01-10h-34m-57s",
+        "scene_points": 6384,
+        "robot_points_per_action": 2123,
+        "fp32_max_abs_coord_diff_m": 0.0010050535202026367,
+        "fp32_p99_abs_coord_diff_m": 0.00014087557792663574,
+        "fp32_mean_abs_coord_diff_m": 1.1909170098078903e-05,
+        "bf16_max_abs_coord_diff_m": 0.008628994226455688,
+        "eager_fp32_mover_l2_mean_cm": 7.290829658508301,
+        "eager_fp32_mover_l2_final_cm": 10.612701416015625,
+        "stageA_bf16_mover_l2_mean_cm": 7.2951340675354,
+        "stageA_bf16_mover_l2_final_cm": 10.632038116455078,
+        "eligible_unique_queries": 27
+      },
+      {
+        "clip_index": 5,
+        "key": "IPRL+edf28ef3+2024-01-01-18h-06m-18s_flows-40:51",
+        "episode_id": "IPRL+edf28ef3+2024-01-01-18h-06m-18s",
+        "scene_points": 10318,
+        "robot_points_per_action": 2101,
+        "fp32_max_abs_coord_diff_m": 0.0019152909517288208,
+        "fp32_p99_abs_coord_diff_m": 0.00013828277587890625,
+        "fp32_mean_abs_coord_diff_m": 1.114181213779375e-05,
+        "bf16_max_abs_coord_diff_m": 0.005991801619529724,
+        "eager_fp32_mover_l2_mean_cm": 4.640137195587158,
+        "eager_fp32_mover_l2_final_cm": 7.759357452392578,
+        "stageA_bf16_mover_l2_mean_cm": 4.624608516693115,
+        "stageA_bf16_mover_l2_final_cm": 7.7312397956848145,
+        "eligible_unique_queries": 88
+      }
+    ],
+    "summary": {
+      "fp32_max_abs_coord_diff_m": 0.0019152909517288208,
+      "fp32_p99_abs_coord_diff_m": 0.00015098601579666138,
+      "fp32_mean_abs_coord_diff_m": 1.0732770351751243e-05,
+      "bf16_max_abs_coord_diff_m": 0.012508094310760498,
+      "eager_fp32_mover_l2_mean_cm": 4.487917971611023,
+      "stageA_bf16_mover_l2_mean_cm": 4.488485836982727,
+      "eager_fp32_mover_l2_final_cm": 8.08290629386902,
+      "stageA_bf16_mover_l2_final_cm": 8.086724543571473,
+      "mover_l2_mean_delta_cm": 0.0005678653717042792
+    }
+  },
+  "profiling": {
+    "clip_key": "IPRL+89b42cd2+2023-11-24-21h-21m-26s_flows-100:111",
+    "clip_index": 2,
+    "scene_points": 12000,
+    "robot_points_per_action": 2090,
+    "warmup_iters": 5,
+    "timed_iters": 30,
+    "geometry_recorder_enabled": false,
+    "scaling": [
+      {
+        "k": 1,
+        "modes": {
+          "fp32_seq": {
+            "median_ms": 121.56120300292969,
+            "p95_ms": 178.2875518798826,
+            "min_ms": 105.45110321044922,
+            "peak_allocated_mb": 2610.919921875,
+            "peak_reserved_mb": 2782.0,
+            "ms_per_action": 121.56120300292969,
+            "actions_per_sec": 8.226308849344798,
+            "speedup_vs_fp32_seq": 1.0,
+            "breakdown_ms": {
+              "obs_vision_ms": 26.417343139648438,
+              "kinematics_ms": 0.8973119854927063,
+              "ptv3_backbone_ms": 94.24654787778854
+            }
+          },
+          "bf16_seq": {
+            "median_ms": 123.61521530151367,
+            "p95_ms": 297.6228912353516,
+            "min_ms": 110.46466827392578,
+            "peak_allocated_mb": 2703.9384765625,
+            "peak_reserved_mb": 2898.0,
+            "ms_per_action": 123.61521530151367,
+            "actions_per_sec": 8.089619045364838,
+            "speedup_vs_fp32_seq": 0.9833838229899614,
+            "breakdown_ms": {
+              "obs_vision_ms": 30.032512664794922,
+              "kinematics_ms": 0.8973119854927063,
+              "ptv3_backbone_ms": 92.68539065122604
+            }
+          },
+          "bf16_vis_cache_seq": {
+            "median_ms": 124.29585647583008,
+            "p95_ms": 273.23842010498043,
+            "min_ms": 109.07695770263672,
+            "peak_allocated_mb": 2699.318359375,
+            "peak_reserved_mb": 2898.0,
+            "ms_per_action": 124.29585647583008,
+            "actions_per_sec": 8.045320482541225,
+            "speedup_vs_fp32_seq": 0.977998836401822,
+            "breakdown_ms": {
+              "obs_vision_ms": 29.78987216949463,
+              "kinematics_ms": 0.8973119854927063,
+              "ptv3_backbone_ms": 93.60867232084274
+            }
+          },
+          "stageA_bf16_batched": {
+            "median_ms": 119.21382141113281,
+            "p95_ms": 278.6313873291015,
+            "min_ms": 105.44163513183594,
+            "peak_allocated_mb": 2699.318359375,
+            "peak_reserved_mb": 2898.0,
+            "ms_per_action": 119.21382141113281,
+            "actions_per_sec": 8.388289110801164,
+            "speedup_vs_fp32_seq": 1.0196905154453648,
+            "breakdown_ms": {
+              "obs_vision_ms": 29.78987216949463,
+              "kinematics_ms": 1.2292159795761108,
+              "ptv3_backbone_ms": 89.40711975097656
+            }
+          }
+        }
+      },
+      {
+        "k": 4,
+        "modes": {
+          "fp32_seq": {
+            "median_ms": 531.4045715332031,
+            "p95_ms": 754.5330261230466,
+            "min_ms": 436.8554992675781,
+            "peak_allocated_mb": 2637.033203125,
+            "peak_reserved_mb": 2980.0,
+            "ms_per_action": 132.85114288330078,
+            "actions_per_sec": 7.52722165799071,
+            "speedup_vs_fp32_seq": 1.0,
+            "breakdown_ms": {
+              "obs_vision_ms": 121.17798614501953,
+              "kinematics_ms": 11.576704025268555,
+              "ptv3_backbone_ms": 398.64988136291504
+            }
+          },
+          "bf16_seq": {
+            "median_ms": 496.71470642089844,
+            "p95_ms": 807.779180908203,
+            "min_ms": 437.4114685058594,
+            "peak_allocated_mb": 2760.52587890625,
+            "peak_reserved_mb": 3002.0,
+            "ms_per_action": 124.17867660522461,
+            "actions_per_sec": 8.052912362555542,
+            "speedup_vs_fp32_seq": 1.0698386109045657,
+            "breakdown_ms": {
+              "obs_vision_ms": 119.32774353027344,
+              "kinematics_ms": 11.576704025268555,
+              "ptv3_backbone_ms": 365.81025886535645
+            }
+          },
+          "bf16_vis_cache_seq": {
+            "median_ms": 406.26649475097656,
+            "p95_ms": 734.5222442626952,
+            "min_ms": 358.4639892578125,
+            "peak_allocated_mb": 2718.70849609375,
+            "peak_reserved_mb": 3002.0,
+            "ms_per_action": 101.56662368774414,
+            "actions_per_sec": 9.845754084278655,
+            "speedup_vs_fp32_seq": 1.3080196826443458,
+            "breakdown_ms": {
+              "obs_vision_ms": 36.2780647277832,
+              "kinematics_ms": 11.576704025268555,
+              "ptv3_backbone_ms": 358.4117259979248
+            }
+          },
+          "stageA_bf16_batched": {
+            "median_ms": 169.8889617919922,
+            "p95_ms": 296.91199340820305,
+            "min_ms": 143.06988525390625,
+            "peak_allocated_mb": 2718.70849609375,
+            "peak_reserved_mb": 3006.0,
+            "ms_per_action": 42.47224044799805,
+            "actions_per_sec": 23.544790419624203,
+            "speedup_vs_fp32_seq": 3.1279523161948664,
+            "breakdown_ms": {
+              "obs_vision_ms": 36.2780647277832,
+              "kinematics_ms": 5.455376148223877,
+              "ptv3_backbone_ms": 132.95999908447266
+            }
+          }
+        }
+      },
+      {
+        "k": 8,
+        "modes": {
+          "fp32_seq": {
+            "median_ms": 1138.2266235351562,
+            "p95_ms": 1537.9119628906249,
+            "min_ms": 973.5737915039062,
+            "peak_allocated_mb": 2668.60107421875,
+            "peak_reserved_mb": 2962.0,
+            "ms_per_action": 142.27832794189453,
+            "actions_per_sec": 7.0284773124997155,
+            "speedup_vs_fp32_seq": 1.0,
+            "breakdown_ms": {
+              "obs_vision_ms": 257.1732482910156,
+              "kinematics_ms": 8.131584167480469,
+              "ptv3_backbone_ms": 872.9217910766602
+            }
+          },
+          "bf16_seq": {
+            "median_ms": 1184.0463256835938,
+            "p95_ms": 1542.2373779296875,
+            "min_ms": 961.334716796875,
+            "peak_allocated_mb": 2794.8642578125,
+            "peak_reserved_mb": 3078.0,
+            "ms_per_action": 148.00579071044922,
+            "actions_per_sec": 6.756492399384208,
+            "speedup_vs_fp32_seq": 0.9613024413365042,
+            "breakdown_ms": {
+              "obs_vision_ms": 278.8643798828125,
+              "kinematics_ms": 8.131584167480469,
+              "ptv3_backbone_ms": 897.0503616333008
+            }
+          },
+          "bf16_vis_cache_seq": {
+            "median_ms": 1142.65771484375,
+            "p95_ms": 1328.8602416992187,
+            "min_ms": 982.1879272460938,
+            "peak_allocated_mb": 2746.49560546875,
+            "peak_reserved_mb": 3078.0,
+            "ms_per_action": 142.83221435546875,
+            "actions_per_sec": 7.00122170976979,
+            "speedup_vs_fp32_seq": 0.9961221184165376,
+            "breakdown_ms": {
+              "obs_vision_ms": 38.85019111633301,
+              "kinematics_ms": 8.131584167480469,
+              "ptv3_backbone_ms": 1095.6759395599365
+            }
+          },
+          "stageA_bf16_batched": {
+            "median_ms": 269.1220703125,
+            "p95_ms": 317.65962982177734,
+            "min_ms": 241.96397399902344,
+            "peak_allocated_mb": 2746.49560546875,
+            "peak_reserved_mb": 3082.0,
+            "ms_per_action": 33.6402587890625,
+            "actions_per_sec": 29.726287371045174,
+            "speedup_vs_fp32_seq": 4.229406463072563,
+            "breakdown_ms": {
+              "obs_vision_ms": 38.85019111633301,
+              "kinematics_ms": 11.198559761047363,
+              "ptv3_backbone_ms": 218.8450927734375
+            }
+          }
+        }
+      },
+      {
+        "k": 16,
+        "modes": {
+          "fp32_seq": {
+            "median_ms": 2586.424560546875,
+            "p95_ms": 2925.6610839843747,
+            "min_ms": 2347.982666015625,
+            "peak_allocated_mb": 2720.41845703125,
+            "peak_reserved_mb": 3294.0,
+            "ms_per_action": 161.6515350341797,
+            "actions_per_sec": 6.186146019513885,
+            "speedup_vs_fp32_seq": 1.0,
+            "breakdown_ms": {
+              "obs_vision_ms": 494.1055908203125,
+              "kinematics_ms": 50.211326599121094,
+              "ptv3_backbone_ms": 2042.1076431274414
+            }
+          },
+          "bf16_seq": {
+            "median_ms": 2232.285400390625,
+            "p95_ms": 2767.3658081054687,
+            "min_ms": 1899.9578857421875,
+            "peak_allocated_mb": 2843.28125,
+            "peak_reserved_mb": 3316.0,
+            "ms_per_action": 139.51783752441406,
+            "actions_per_sec": 7.167542285229379,
+            "speedup_vs_fp32_seq": 1.1586442128297214,
+            "breakdown_ms": {
+              "obs_vision_ms": 592.4981689453125,
+              "kinematics_ms": 50.211326599121094,
+              "ptv3_backbone_ms": 1589.5759048461914
+            }
+          },
+          "bf16_vis_cache_seq": {
+            "median_ms": 1726.6383056640625,
+            "p95_ms": 2310.103002929687,
+            "min_ms": 1412.2130126953125,
+            "peak_allocated_mb": 2782.5673828125,
+            "peak_reserved_mb": 3316.0,
+            "ms_per_action": 107.9148941040039,
+            "actions_per_sec": 9.266561472378793,
+            "speedup_vs_fp32_seq": 1.4979538864986202,
+            "breakdown_ms": {
+              "obs_vision_ms": 30.247983932495117,
+              "kinematics_ms": 50.211326599121094,
+              "ptv3_backbone_ms": 1646.1789951324463
+            }
+          },
+          "stageA_bf16_batched": {
+            "median_ms": 302.2478790283203,
+            "p95_ms": 394.3538528442383,
+            "min_ms": 276.9427795410156,
+            "peak_allocated_mb": 2801.205078125,
+            "peak_reserved_mb": 4364.0,
+            "ms_per_action": 18.89049243927002,
+            "actions_per_sec": 52.936682472140085,
+            "speedup_vs_fp32_seq": 8.557295981238399,
+            "breakdown_ms": {
+              "obs_vision_ms": 30.247983932495117,
+              "kinematics_ms": 15.849536418914795,
+              "ptv3_backbone_ms": 258.3710632324219
+            }
+          }
+        }
+      }
+    ]
+  },
+  "figures": [
+    "results/figures/stageA_latency_scaling.png",
+    "results/figures/stageA_breakdown_and_equivalence.png"
+  ]
+}

@@ -11,6 +11,7 @@ The [overview notebook](../docs/overview.ipynb#artifacts) and [stage notebooks](
 | [Development candidate](phase3/dev_smoke.json) | Five-clip heuristic drop baselines with mean-coalesced sparse convolution |
 | [Original repeatability](phase3/repeatability_original.json) · [coalesced repeatability](phase3/repeatability_coalesced.json) | One-clip original-path hash race diagnosis vs. deterministic coalesced outputs |
 | [Roofline diagnosis](phase3/roofline_diagnosis.json) | RTX 5090 stage/operator timing breakdown, $K$-action batching scaling, and mover distance stats |
+| [Stage A factorization](stageA/factorization_dev.json) | 5-clip numerical equivalence (`1.07e-5 m` FP32 mean diff, `+0.0006 cm` BF16 L2 delta) and $K \in \{1, 4, 8, 16\}$ profiling (`8.56x` speedup at $K=16$) |
 | [Figures](figures/) · [tables](tables/) | Selected experiment plots and summary tables |
 
 Keep heavy prediction arrays, intermediate renders, and raw logs under `outputs/` and `logs/`. Promote compact, traceable JSON summaries (with seeds, revisions, hashes, and explicit timing boundaries) into `results/`.

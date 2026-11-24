@@ -1,13 +1,13 @@
 # Stage Notebooks
 
-Stage-by-stage guidelines, implementation checklists, CLI commands, and recorded outcomes. Keep reusable Python modules in [`../experiment/`](../experiment/) and CLI scripts in [`../scripts/`](../scripts/).
+Interactive stage-by-stage workbooks pairing method summaries, post-implementation engineering notes, self-explanatory control panels (`Config`, `Train` where applicable, `Evaluation`), quantitative tables, and visual comparison charts. Reusable Python modules live in [`../experiment/`](../experiment/) and CLI scripts live in [`../scripts/`](../scripts/).
 
-| Notebook | Stage | Scope |
+| Notebook | Stage | Status |
 | --- | --- | --- |
-| [`00_foundation_and_baselines.ipynb`](00_foundation_and_baselines.ipynb) | Foundation & Baselines | Verified RTX 5090 setup, frozen 5-dev / 20-eval split, official baseline, `--coalesce-sparse` determinism, heuristic drop baselines, and hardware roofline diagnosis |
-| [`01_stageA_system_factorization.ipynb`](01_stageA_system_factorization.ipynb) | Stage A | Observation–action algebraic factorization ($O(1)$ visual cache), BF16 mixed precision, and batched $K$-action rollout |
-| [`02_stageB_multires_merging.ipynb`](02_stageB_multires_merging.ipynb) | Stage B | Zero-shot multi-resolution Super-Token background merging (eliminating blind vacuum holes) + unpooling |
-| [`03_stageC_learnable_router.ipynb`](03_stageC_learnable_router.ipynb) | Stage C | Lightweight learnable salience router $g_\phi$ on $\mathbf{h}_i$ + 1-hop DINOv3 cosine affinity propagation across rigid objects and tools |
-| [`04_stageD_distillation_and_eval.ipynb`](04_stageD_distillation_and_eval.ipynb) | Stage D | Teacher–student mixed-resolution PTv3 self-distillation, progressive ablation comparison, final 20-episode evaluation, and 3D visualizations |
+| [`00_foundation_and_baselines.ipynb`](00_foundation_and_baselines.ipynb) | Stage 0: Foundation, Baselines & Roofline | **Verified** |
+| [`01_stageA_system_factorization.ipynb`](01_stageA_system_factorization.ipynb) | Stage A: Observation–Action Factorization & $K$-Batching | **Completed** (`8.56x` at $K=16$, `+0.0006 cm` L2 delta) |
+| [`02_stageB_multires_merging.ipynb`](02_stageB_multires_merging.ipynb) | Stage B: Zero-Shot Multi-Resolution Super-Token Merging | **Completed** (`4.51–4.77 cm`, `9.40x–9.87x` at $K=16$) |
+| [`03_stageC_learnable_router.ipynb`](03_stageC_learnable_router.ipynb) | Stage C: Learnable Salience Router $g_\phi$ + DINO Affinity | Next Up |
+| [`04_stageD_distillation_and_eval.ipynb`](04_stageD_distillation_and_eval.ipynb) | Stage D: Mixed-Res Self-Distillation & 20-Ep Eval | Planned |
 
-All notebook code cells read compact JSON records from [`../configs/`](../configs/) and [`../results/`](../results/) using the Python standard library only.
+Each stage notebook (`01`–`04`) starts with a compact 6-line setup import from [`../experiment/notebook_utils.py`](../experiment/notebook_utils.py) and uses safe boolean switches (`SAVE_CONFIG = False`, `RUN_TRAIN = False`, `RUN_STAGE_EVAL = False`) so `Run All` safely renders saved outcomes without triggering accidental training or GPU runs. Zero-training stages omit unnecessary training code cells and move directly to evaluation.
