@@ -31,6 +31,127 @@ class ObservationCache:
     sigma_act: torch.Tensor          # (1, 1, 22)
     domain: str
     use_bf16: bool
+    vis_norm: torch.Tensor | None = None             # (1, Ns, C)
+    dino_semantic_norm: torch.Tensor | None = None   # (1, Ns, D_dino) silhouette-imputed L2-norm
+    scene_static_raw: torch.Tensor | None = None     # (1, Ns, 9)
+    affinity_nbr_idx: torch.Tensor | None = None     # (Ns, K_aff) int64 precomputed hubs
+    affinity_nbr_weight: torch.Tensor | None = None  # (Ns, K_aff) float/bf16 affinity weights
+    anchor_vox_inv: torch.Tensor | None = None       # (Ns,) int64 coarse 8.5 cm cell IDs
+    anchor_num_cells: int = 0
+    scene_valid_count: int = 0
+
+
+@torch.no_grad()
+def _impute_missing_dino_features(
+    scene_coord0: torch.Tensor,
+    dino_norm: torch.Tensor,
+    scene_exists0: torch.Tensor,
+    impute_radius_m: float = 0.08,
+    chunk_size: int = 4096,
+) -> torch.Tensor:
+    """Fill silhouette points with zero DINOv3 vectors from nearest valid neighbor <= 8 cm."""
+    sc0 = (scene_coord0[0] if scene_coord0.ndim == 3 else scene_coord0).float()
+    ex0 = scene_exists0.view(sc0.shape[0]).to(dtype=torch.bool)
+    dn = (dino_norm[0] if dino_norm.ndim == 3 else dino_norm).float().clone()
+
+    has_d = ex0 & (dn.norm(dim=-1) > 0.5)
+    miss = ex0 & (~has_d)
+    if bool(has_d.any().item()) and bool(miss.any().item()):
+        valid_pts = sc0[has_d]
+        valid_feat = dn[has_d]
+        miss_idx = miss.nonzero(as_tuple=True)[0]
+        miss_pts = sc0[miss_idx]
+        for start in range(0, miss_idx.numel(), chunk_size):
+            end = min(start + chunk_size, miss_idx.numel())
+            d_blk = torch.cdist(miss_pts[start:end], valid_pts, p=2.0, compute_mode="use_mm_for_euclid_dist")
+            nn_d, nn_i = d_blk.min(dim=-1)
+            fill = torch.where(
+                (nn_d <= float(impute_radius_m)).unsqueeze(-1),
+                valid_feat[nn_i],
+                torch.zeros_like(valid_feat[nn_i]),
+            )
+            dn[miss_idx[start:end]] = fill
+    dn = torch.where(ex0.unsqueeze(-1), dn, torch.zeros_like(dn))
+    return dn.unsqueeze(0) if dino_norm.ndim == 3 else dn
+
+
+@torch.no_grad()
+def build_observation_affinity_graph(
+    scene_coord0: torch.Tensor,
+    dino_semantic_norm: torch.Tensor,
+    scene_exists0: torch.Tensor | None = None,
+    hub_voxel_m: float = 0.035,
+    affinity_radius_m: float = 0.26,
+    distance_decay_m: float = 0.45,
+    cosine_threshold: float = 0.80,
+    cosine_midpoint: float = 0.82,
+    cosine_temp: float = 0.035,
+    k_aff: int = 12,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Build sparse O(1) t=0 semantic-spatial hub neighbor table (Ns, K_aff)."""
+    sc0 = (scene_coord0[0] if scene_coord0.ndim == 3 else scene_coord0).float()
+    dino = (dino_semantic_norm[0] if dino_semantic_norm.ndim == 3 else dino_semantic_norm).float()
+    Ns = sc0.shape[0]
+    device = sc0.device
+
+    ex0 = scene_exists0.view(Ns).to(device=device, dtype=torch.bool) if scene_exists0 is not None else torch.ones(Ns, device=device, dtype=torch.bool)
+    has_d = ex0 & (dino.norm(dim=-1) > 0.5)
+    valid_idx = has_d.nonzero(as_tuple=True)[0]
+    if valid_idx.numel() <= 1:
+        return torch.zeros((Ns, 0), dtype=torch.long, device=device), torch.zeros((Ns, 0), dtype=torch.float32, device=device)
+
+    if Ns <= 512 or float(hub_voxel_m) <= 0:
+        hub_idx = valid_idx
+    else:
+        origin = sc0[valid_idx].amin(dim=0, keepdim=True)
+        vc = torch.div((sc0[valid_idx] - origin).clamp_min(0.0), float(hub_voxel_m), rounding_mode="trunc").long().clamp(0, 65535)
+        keys = (vc[:, 0] << 32) | (vc[:, 1] << 16) | vc[:, 2]
+        _, inv, _ = torch.unique(keys, sorted=True, return_inverse=True, return_counts=True)
+        num_vox = int(inv.max().item()) + 1
+        hub_pos = torch.zeros(num_vox, dtype=torch.long, device=device)
+        hub_pos.scatter_(0, inv, torch.arange(valid_idx.numel(), device=device, dtype=torch.long))
+        hub_idx = valid_idx[hub_pos]
+
+    dists = torch.cdist(sc0, sc0[hub_idx], p=2.0, compute_mode="use_mm_for_euclid_dist")  # (Ns, M_hub)
+    if dino.is_cuda:
+        dino_bf16 = dino.to(torch.bfloat16)
+        cos_sim = torch.matmul(dino_bf16, dino_bf16[hub_idx].T).float()
+    else:
+        cos_sim = torch.matmul(dino, dino[hub_idx].T)  # (Ns, M_hub)
+    edge_mask = (
+        (dists > 1e-6)
+        & (dists <= float(affinity_radius_m))
+        & (cos_sim >= float(cosine_threshold))
+        & has_d.unsqueeze(-1)
+    )
+    cos_w = torch.sigmoid((cos_sim - float(cosine_midpoint)) / float(cosine_temp))
+    weights = torch.where(
+        edge_mask,
+        cos_w * torch.exp(-dists / float(distance_decay_m)),
+        torch.zeros_like(cos_sim),
+    )
+
+    k_keep = min(int(k_aff), int(hub_idx.numel()))
+    top_w, top_pos = torch.topk(weights, k=k_keep, dim=1, largest=True, sorted=False)
+    nbr_idx = hub_idx[top_pos]
+    return nbr_idx, top_w
+
+
+@torch.no_grad()
+def build_anchor_voxel_map(
+    scene_coord0: torch.Tensor,
+    anchor_voxel_m: float = 0.085,
+) -> tuple[torch.Tensor, int]:
+    """Precompute coarse 3D cell indices (Ns,) once at t=0 for sync-free stratified anchors."""
+    sc0 = (scene_coord0[0] if scene_coord0.ndim == 3 else scene_coord0).float()
+    if sc0.numel() == 0 or float(anchor_voxel_m) <= 0:
+        return torch.zeros(sc0.shape[0], dtype=torch.long, device=sc0.device), 0
+    origin = sc0.amin(dim=0, keepdim=True)
+    vc = torch.div((sc0 - origin).clamp_min(0.0), float(anchor_voxel_m), rounding_mode="trunc").long().clamp(0, 65535)
+    vox_keys = (vc[:, 0] << 32) | (vc[:, 1] << 16) | vc[:, 2]
+    _, vox_inv, _ = torch.unique(vox_keys, sorted=True, return_inverse=True, return_counts=True)
+    num_cells = int(vox_inv.max().item()) + 1 if vox_inv.numel() > 0 else 0
+    return vox_inv, num_cells
 
 
 def _sync_domain_indices(model, domains: list[str]) -> torch.Tensor:
@@ -201,8 +322,21 @@ def build_candidate_action_batch(
 
 
 @torch.no_grad()
-def encode_observation_once(model, obs_inputs: dict, use_bf16: bool = True) -> ObservationCache:
-    """Compute and cache action-invariant t=0 visual & static geometry projections once."""
+def encode_observation_once(
+    model,
+    obs_inputs: dict,
+    use_bf16: bool = True,
+    cache_router_features: bool = False,
+    affinity_cfg: dict | None = None,
+    anchor_voxel_m: float = 0.085,
+) -> ObservationCache:
+    """Compute and cache action-invariant t=0 visual & static geometry projections once.
+
+    When ``cache_router_features=True``, also captures the frozen final-layer
+    DINOv3 semantic patch embeddings via a temporary forward pre-hook on
+    ``scene_encoder.feat_proj`` (zero extra DINOv3 passes, zero upstream edits),
+    imputes boundary points within 8 cm, and builds the O(1) sparse t=0 affinity graph.
+    """
     if obs_inputs["scene_flows"].shape[0] != 1:
         raise ValueError("ObservationCache requires batch size 1 at observation encoding")
     domains = list(obs_inputs["__domain__"])
@@ -217,23 +351,80 @@ def encode_observation_once(model, obs_inputs: dict, use_bf16: bool = True) -> O
     mean_all = model.scene_norm_mean[dom_idx].unsqueeze(1)  # (1, 1, 31)
     sigma_all = model.scene_norm_var[dom_idx].sqrt().unsqueeze(1)
 
-    with _autocast_ctx(scene_coord0.device, use_bf16):
-        camera_data = se2d._extract_camera_data(obs_inputs)
-        vis_feat = se2d(scene_coord0, scene_exists0, camera_data)  # (1, Ns, C)
-        vis_norm = se.scene_encoder_norm(vis_feat.to(scene_feat_stat.dtype))
-        channels = model.channels
-        vis_proj = F.linear(
-            vis_norm,
-            se.scene_proj.weight[:, :channels],
-            se.scene_proj.bias,
-        )
+    captured: list[torch.Tensor] = []
+    hook_handle = None
+    if cache_router_features and hasattr(se2d, "feat_proj"):
+        def _capture_dino_hook(_module, hook_inputs):
+            agg = hook_inputs[0]
+            feat_last = agg[..., -1024:] if agg.shape[-1] >= 1024 else agg
+            captured.append(feat_last.detach())
 
-        stat_norm = (scene_feat_stat - mean_all[:, :, :STATIC_SCENE_DIM]) / sigma_all[:, :, :STATIC_SCENE_DIM]
-        raw_proj_stat = F.linear(
-            stat_norm,
-            se.scene_raw_feat_proj.weight[:, :STATIC_SCENE_DIM],
-            se.scene_raw_feat_proj.bias,
+        hook_handle = se2d.feat_proj.register_forward_pre_hook(_capture_dino_hook)
+
+    try:
+        with _autocast_ctx(scene_coord0.device, use_bf16):
+            camera_data = se2d._extract_camera_data(obs_inputs)
+            vis_feat = se2d(scene_coord0, scene_exists0, camera_data)  # (1, Ns, C)
+            vis_norm = se.scene_encoder_norm(vis_feat.to(scene_feat_stat.dtype))
+            channels = model.channels
+            vis_proj = F.linear(
+                vis_norm,
+                se.scene_proj.weight[:, :channels],
+                se.scene_proj.bias,
+            )
+
+            stat_norm = (scene_feat_stat - mean_all[:, :, :STATIC_SCENE_DIM]) / sigma_all[:, :, :STATIC_SCENE_DIM]
+            raw_proj_stat = F.linear(
+                stat_norm,
+                se.scene_raw_feat_proj.weight[:, :STATIC_SCENE_DIM],
+                se.scene_raw_feat_proj.bias,
+            )
+    finally:
+        if hook_handle is not None:
+            hook_handle.remove()
+
+    dino_semantic_norm = None
+    cached_vis_norm = None
+    cached_static = None
+    affinity_nbr_idx = None
+    affinity_nbr_weight = None
+    anchor_vox_inv = None
+    anchor_num_cells = 0
+    scene_valid_count = 0
+    if cache_router_features:
+        cached_vis_norm = vis_norm
+        cached_static = scene_feat_stat
+        scene_valid_count = int(scene_exists0[0].sum().item())
+        if captured:
+            raw_dino = captured[0].float()
+            raw_mag = raw_dino.norm(dim=-1, keepdim=True)
+            dino_norm = torch.where(raw_mag > 1e-6, raw_dino / raw_mag.clamp_min(1e-6), torch.zeros_like(raw_dino))
+        else:
+            raw_vis = vis_norm.float()
+            vis_mag = raw_vis.norm(dim=-1, keepdim=True)
+            dino_norm = torch.where(vis_mag > 1e-6, raw_vis / vis_mag.clamp_min(1e-6), torch.zeros_like(raw_vis))
+        dino_norm = _impute_missing_dino_features(scene_coord0, dino_norm, scene_exists0)
+
+        acfg = affinity_cfg or {}
+        affinity_nbr_idx, aff_w = build_observation_affinity_graph(
+            scene_coord0=scene_coord0,
+            dino_semantic_norm=dino_norm,
+            scene_exists0=scene_exists0,
+            hub_voxel_m=float(acfg.get("hub_voxel_m", 0.035)),
+            affinity_radius_m=float(acfg.get("affinity_radius_m", 0.26)),
+            distance_decay_m=float(acfg.get("distance_decay_m", 0.45)),
+            cosine_threshold=float(acfg.get("cosine_threshold", 0.80)),
+            cosine_midpoint=float(acfg.get("cosine_midpoint", 0.82)),
+            cosine_temp=float(acfg.get("cosine_temp", 0.035)),
+            k_aff=int(acfg.get("k_aff", 12)),
         )
+        anchor_vox_inv, anchor_num_cells = build_anchor_voxel_map(scene_coord0, anchor_voxel_m=anchor_voxel_m)
+        if use_bf16 and scene_coord0.device.type == "cuda":
+            dino_semantic_norm = dino_norm.to(torch.bfloat16)
+            affinity_nbr_weight = aff_w.to(torch.bfloat16)
+        else:
+            dino_semantic_norm = dino_norm
+            affinity_nbr_weight = aff_w
 
     return ObservationCache(
         scene_coord0=scene_coord0,
@@ -244,6 +435,14 @@ def encode_observation_once(model, obs_inputs: dict, use_bf16: bool = True) -> O
         sigma_act=sigma_all[:, :, STATIC_SCENE_DIM:],
         domain=domains[0],
         use_bf16=use_bf16,
+        vis_norm=cached_vis_norm,
+        dino_semantic_norm=dino_semantic_norm,
+        scene_static_raw=cached_static,
+        affinity_nbr_idx=affinity_nbr_idx,
+        affinity_nbr_weight=affinity_nbr_weight,
+        anchor_vox_inv=anchor_vox_inv,
+        anchor_num_cells=anchor_num_cells,
+        scene_valid_count=scene_valid_count,
     )
 
 

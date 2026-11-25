@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "stage": "stageC_train_split",
+  "generated_at_utc": "2026-11-25T19:29:10.692482+00:00",
+  "disjointness_verified": true,
+  "overlap_with_dev_episodes": 0,
+  "overlap_with_eval_episodes": 0,
+  "excluded_official_test_clips": 76,
+  "excluded_same_episode_non_test_clips": 423,
+  "total_disjoint_episodes_available": 35,
+  "total_disjoint_clips_available": 385,
+  "train_episode_count": 30,
+  "val_episode_count": 5,
+  "train_clip_count": 153,
+  "val_clip_count": 24,
+  "wds_dir": "data/phase4/processed/wds_router_train",
+  "shards_count": 2
+}

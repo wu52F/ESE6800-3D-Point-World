@@ -14,10 +14,10 @@ Project-owned Python implementations; high-level architecture lives in [`../docs
 | `evaluate.py` | Stage 0 | Shared-query L2 error metrics and paired episode summaries |
 | `instrumentation.py` | Stage 0 | Separate diagnostic hooks for sparse rows, unique voxels, and PTv3 windows (disable during timing) |
 | `notebook_utils.py` | Shared | Stdlib-only root discovery, formatted tables, timestamp formatting, config sync summary, and `.venv` CLI runner for notebooks |
-| `factorized_inference.py` | **Stage A** | One-time visual/static projection cache (`ObservationCache`) + `BF16` batched $K$-action rollout with aligned per-candidate voxel grids |
+| `factorized_inference.py` | **Stage A / C** | One-time visual/static projection cache (`ObservationCache`, plus silhouette-imputed $O(1)$ `DINOv3` affinity graph & stratified voxel map) and `BF16` batched $K$-action rollout with aligned per-candidate voxel grids |
 | `token_merger.py` | **Stage B** | Zero-shot multi-resolution foreground retention + coarse background Super-Token pooling/unpooling with origin-locked `grid_coord` |
+| `salience_router.py` | **Stage C** | Calibrated `14.3K`-param bottlenecked residual scorer `SalienceRouterMLP` + parameter-free `DINOv3` cosine affinity propagation + `8.5 cm` voxel-stratified foreground allocation |
 
-## Planned Modules (Stages C–D)
+## Planned Modules (Stage D)
 
-- `salience_router.py` (Stage C): Lightweight point MLP scorer $g_\phi(\mathbf{h}_i)$ + 1-hop DINOv3 cosine affinity propagation.
-- `distillation.py` (Stage D): Teacher–student mixed-resolution PTv3 adaptation on the local training split.
+- `distillation.py` (Stage D): Teacher–student mixed-resolution PTv3 adaptation on the episode-disjoint training split.

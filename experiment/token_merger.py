@@ -374,6 +374,7 @@ def batched_merged_rollout(
     coarse_voxel_size: float | None = 0.06,
     sampling_seed: int = 0,
     action_scene_features_k: torch.Tensor | None = None,
+    scene_feat0: torch.Tensor | None = None,
     preserve_full_origin: bool = True,
     drop_unpool: str = "zero",
     model_seed: int | None = 42,
@@ -401,21 +402,24 @@ def batched_merged_rollout(
     Ns = sc0.shape[0]
 
     precomputed_min_dists = None
-    if action_scene_features_k is None:
-        dists = compute_per_step_dist2robot(sc0, robot_flows_k)  # (K, Ns, T)
-        precomputed_min_dists = dists.amin(dim=-1)
-        g_exp = gripper_open_k.unsqueeze(1).expand(-1, Ns, -1)
-        action_scene_features_k = torch.cat((g_exp, dists), dim=-1)
-    elif fg_mask is None and selector in ("action_near", "action_soft_exp"):
-        precomputed_min_dists = action_scene_features_k[:, :, T:].amin(dim=-1)
+    if scene_feat0 is None:
+        if action_scene_features_k is None:
+            dists = compute_per_step_dist2robot(sc0, robot_flows_k)  # (K, Ns, T)
+            precomputed_min_dists = dists.amin(dim=-1)
+            g_exp = gripper_open_k.unsqueeze(1).expand(-1, Ns, -1)
+            action_scene_features_k = torch.cat((g_exp, dists), dim=-1)
+        elif fg_mask is None and selector in ("action_near", "action_soft_exp"):
+            precomputed_min_dists = action_scene_features_k[:, :, T:].amin(dim=-1)
 
-    scene_feat0 = fuse_action_scene_features(
-        model,
-        obs_cache,
-        robot_flows_k,
-        gripper_open_k,
-        action_scene_features_k=action_scene_features_k,
-    )  # (K, Ns, C)
+        scene_feat0 = fuse_action_scene_features(
+            model,
+            obs_cache,
+            robot_flows_k,
+            gripper_open_k,
+            action_scene_features_k=action_scene_features_k,
+        )  # (K, Ns, C)
+    elif fg_mask is None and selector in ("action_near", "action_soft_exp") and action_scene_features_k is not None:
+        precomputed_min_dists = action_scene_features_k[:, :, T:].amin(dim=-1)
 
     if ev_fused is not None:
         ev_fused.record()

@@ -1,0 +1,1479 @@
+{
+  "disjointness_verified": true,
+  "excluded_official_test_clips": 76,
+  "excluded_same_episode_non_test_clips": 423,
+  "generated_at_utc": "2026-11-25T19:29:10.692482+00:00",
+  "max_clips_per_episode": 6,
+  "overlap_with_dev_episodes": 0,
+  "overlap_with_eval_episodes": 0,
+  "purpose": "stageC_router_disjoint_train_val",
+  "repo_id": "nvidia/PointWorld-DROID",
+  "revision": "dd9aaeec94bb14e27ab6b16b6e4aa0dbcf3ef56f",
+  "schema_version": 1,
+  "seed": 42,
+  "total_disjoint_clips_available": 385,
+  "total_disjoint_episodes_available": 35,
+  "train_clip_count": 153,
+  "train_clips": [
+    {
+      "clip_key": "5:16",
+      "episode_id": "IPRL+2fe9715d+2023-08-25-14h-21m-40s",
+      "official_clip_id": "IPRL+2fe9715d+2023-08-25-14h-21m-40s-5:16",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+2fe9715d+2023-08-25-14h-21m-40s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+2fe9715d+2023-08-25-14h-21m-40s_flows-5:16"
+    },
+    {
+      "clip_key": "70:81",
+      "episode_id": "IPRL+2fe9715d+2023-08-25-14h-21m-40s",
+      "official_clip_id": "IPRL+2fe9715d+2023-08-25-14h-21m-40s-70:81",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+2fe9715d+2023-08-25-14h-21m-40s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+2fe9715d+2023-08-25-14h-21m-40s_flows-70:81"
+    },
+    {
+      "clip_key": "135:146",
+      "episode_id": "IPRL+2fe9715d+2023-08-25-14h-21m-40s",
+      "official_clip_id": "IPRL+2fe9715d+2023-08-25-14h-21m-40s-135:146",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+2fe9715d+2023-08-25-14h-21m-40s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+2fe9715d+2023-08-25-14h-21m-40s_flows-135:146"
+    },
+    {
+      "clip_key": "190:201",
+      "episode_id": "IPRL+2fe9715d+2023-08-25-14h-21m-40s",
+      "official_clip_id": "IPRL+2fe9715d+2023-08-25-14h-21m-40s-190:201",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+2fe9715d+2023-08-25-14h-21m-40s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+2fe9715d+2023-08-25-14h-21m-40s_flows-190:201"
+    },
+    {
+      "clip_key": "260:271",
+      "episode_id": "IPRL+2fe9715d+2023-08-25-14h-21m-40s",
+      "official_clip_id": "IPRL+2fe9715d+2023-08-25-14h-21m-40s-260:271",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+2fe9715d+2023-08-25-14h-21m-40s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+2fe9715d+2023-08-25-14h-21m-40s_flows-260:271"
+    },
+    {
+      "clip_key": "315:326",
+      "episode_id": "IPRL+2fe9715d+2023-08-25-14h-21m-40s",
+      "official_clip_id": "IPRL+2fe9715d+2023-08-25-14h-21m-40s-315:326",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+2fe9715d+2023-08-25-14h-21m-40s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+2fe9715d+2023-08-25-14h-21m-40s_flows-315:326"
+    },
+    {
+      "clip_key": "40:51",
+      "episode_id": "IPRL+41a1536a+2023-10-30-18h-34m-52s",
+      "official_clip_id": "IPRL+41a1536a+2023-10-30-18h-34m-52s-40:51",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+41a1536a+2023-10-30-18h-34m-52s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+41a1536a+2023-10-30-18h-34m-52s_flows-40:51"
+    },
+    {
+      "clip_key": "45:56",
+      "episode_id": "IPRL+41a1536a+2023-10-30-18h-34m-52s",
+      "official_clip_id": "IPRL+41a1536a+2023-10-30-18h-34m-52s-45:56",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+41a1536a+2023-10-30-18h-34m-52s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+41a1536a+2023-10-30-18h-34m-52s_flows-45:56"
+    },
+    {
+      "clip_key": "75:86",
+      "episode_id": "IPRL+41a1536a+2023-10-30-18h-34m-52s",
+      "official_clip_id": "IPRL+41a1536a+2023-10-30-18h-34m-52s-75:86",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+41a1536a+2023-10-30-18h-34m-52s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+41a1536a+2023-10-30-18h-34m-52s_flows-75:86"
+    },
+    {
+      "clip_key": "125:136",
+      "episode_id": "IPRL+41a1536a+2023-10-30-18h-34m-52s",
+      "official_clip_id": "IPRL+41a1536a+2023-10-30-18h-34m-52s-125:136",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+41a1536a+2023-10-30-18h-34m-52s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+41a1536a+2023-10-30-18h-34m-52s_flows-125:136"
+    },
+    {
+      "clip_key": "130:141",
+      "episode_id": "IPRL+41a1536a+2023-10-30-18h-34m-52s",
+      "official_clip_id": "IPRL+41a1536a+2023-10-30-18h-34m-52s-130:141",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+41a1536a+2023-10-30-18h-34m-52s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+41a1536a+2023-10-30-18h-34m-52s_flows-130:141"
+    },
+    {
+      "clip_key": "5:16",
+      "episode_id": "IPRL+41a1536a+2023-10-30-18h-53m-48s",
+      "official_clip_id": "IPRL+41a1536a+2023-10-30-18h-53m-48s-5:16",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+41a1536a+2023-10-30-18h-53m-48s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+41a1536a+2023-10-30-18h-53m-48s_flows-5:16"
+    },
+    {
+      "clip_key": "30:41",
+      "episode_id": "IPRL+41a1536a+2023-10-30-18h-53m-48s",
+      "official_clip_id": "IPRL+41a1536a+2023-10-30-18h-53m-48s-30:41",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+41a1536a+2023-10-30-18h-53m-48s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+41a1536a+2023-10-30-18h-53m-48s_flows-30:41"
+    },
+    {
+      "clip_key": "65:76",
+      "episode_id": "IPRL+41a1536a+2023-10-30-18h-53m-48s",
+      "official_clip_id": "IPRL+41a1536a+2023-10-30-18h-53m-48s-65:76",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+41a1536a+2023-10-30-18h-53m-48s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+41a1536a+2023-10-30-18h-53m-48s_flows-65:76"
+    },
+    {
+      "clip_key": "90:101",
+      "episode_id": "IPRL+41a1536a+2023-10-30-18h-53m-48s",
+      "official_clip_id": "IPRL+41a1536a+2023-10-30-18h-53m-48s-90:101",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+41a1536a+2023-10-30-18h-53m-48s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+41a1536a+2023-10-30-18h-53m-48s_flows-90:101"
+    },
+    {
+      "clip_key": "140:151",
+      "episode_id": "IPRL+41a1536a+2023-10-30-18h-53m-48s",
+      "official_clip_id": "IPRL+41a1536a+2023-10-30-18h-53m-48s-140:151",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+41a1536a+2023-10-30-18h-53m-48s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+41a1536a+2023-10-30-18h-53m-48s_flows-140:151"
+    },
+    {
+      "clip_key": "200:211",
+      "episode_id": "IPRL+41a1536a+2023-10-30-18h-53m-48s",
+      "official_clip_id": "IPRL+41a1536a+2023-10-30-18h-53m-48s-200:211",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+41a1536a+2023-10-30-18h-53m-48s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+41a1536a+2023-10-30-18h-53m-48s_flows-200:211"
+    },
+    {
+      "clip_key": "20:31",
+      "episode_id": "IPRL+41a1536a+2023-11-01-22h-56m-44s",
+      "official_clip_id": "IPRL+41a1536a+2023-11-01-22h-56m-44s-20:31",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+41a1536a+2023-11-01-22h-56m-44s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+41a1536a+2023-11-01-22h-56m-44s_flows-20:31"
+    },
+    {
+      "clip_key": "50:61",
+      "episode_id": "IPRL+41a1536a+2023-11-01-22h-56m-44s",
+      "official_clip_id": "IPRL+41a1536a+2023-11-01-22h-56m-44s-50:61",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+41a1536a+2023-11-01-22h-56m-44s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+41a1536a+2023-11-01-22h-56m-44s_flows-50:61"
+    },
+    {
+      "clip_key": "65:76",
+      "episode_id": "IPRL+41a1536a+2023-11-01-22h-56m-44s",
+      "official_clip_id": "IPRL+41a1536a+2023-11-01-22h-56m-44s-65:76",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+41a1536a+2023-11-01-22h-56m-44s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+41a1536a+2023-11-01-22h-56m-44s_flows-65:76"
+    },
+    {
+      "clip_key": "85:96",
+      "episode_id": "IPRL+41a1536a+2023-11-01-22h-56m-44s",
+      "official_clip_id": "IPRL+41a1536a+2023-11-01-22h-56m-44s-85:96",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+41a1536a+2023-11-01-22h-56m-44s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+41a1536a+2023-11-01-22h-56m-44s_flows-85:96"
+    },
+    {
+      "clip_key": "100:111",
+      "episode_id": "IPRL+41a1536a+2023-11-01-22h-56m-44s",
+      "official_clip_id": "IPRL+41a1536a+2023-11-01-22h-56m-44s-100:111",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+41a1536a+2023-11-01-22h-56m-44s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+41a1536a+2023-11-01-22h-56m-44s_flows-100:111"
+    },
+    {
+      "clip_key": "130:141",
+      "episode_id": "IPRL+41a1536a+2023-11-01-22h-56m-44s",
+      "official_clip_id": "IPRL+41a1536a+2023-11-01-22h-56m-44s-130:141",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+41a1536a+2023-11-01-22h-56m-44s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+41a1536a+2023-11-01-22h-56m-44s_flows-130:141"
+    },
+    {
+      "clip_key": "15:26",
+      "episode_id": "IPRL+5085c3ce+2023-10-11-02h-04m-51s",
+      "official_clip_id": "IPRL+5085c3ce+2023-10-11-02h-04m-51s-15:26",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+5085c3ce+2023-10-11-02h-04m-51s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+5085c3ce+2023-10-11-02h-04m-51s_flows-15:26"
+    },
+    {
+      "clip_key": "55:66",
+      "episode_id": "IPRL+5085c3ce+2023-10-11-02h-04m-51s",
+      "official_clip_id": "IPRL+5085c3ce+2023-10-11-02h-04m-51s-55:66",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+5085c3ce+2023-10-11-02h-04m-51s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+5085c3ce+2023-10-11-02h-04m-51s_flows-55:66"
+    },
+    {
+      "clip_key": "90:101",
+      "episode_id": "IPRL+5085c3ce+2023-10-11-02h-04m-51s",
+      "official_clip_id": "IPRL+5085c3ce+2023-10-11-02h-04m-51s-90:101",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+5085c3ce+2023-10-11-02h-04m-51s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+5085c3ce+2023-10-11-02h-04m-51s_flows-90:101"
+    },
+    {
+      "clip_key": "125:136",
+      "episode_id": "IPRL+5085c3ce+2023-10-11-02h-04m-51s",
+      "official_clip_id": "IPRL+5085c3ce+2023-10-11-02h-04m-51s-125:136",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+5085c3ce+2023-10-11-02h-04m-51s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+5085c3ce+2023-10-11-02h-04m-51s_flows-125:136"
+    },
+    {
+      "clip_key": "155:166",
+      "episode_id": "IPRL+5085c3ce+2023-10-11-02h-04m-51s",
+      "official_clip_id": "IPRL+5085c3ce+2023-10-11-02h-04m-51s-155:166",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+5085c3ce+2023-10-11-02h-04m-51s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+5085c3ce+2023-10-11-02h-04m-51s_flows-155:166"
+    },
+    {
+      "clip_key": "210:221",
+      "episode_id": "IPRL+5085c3ce+2023-10-11-02h-04m-51s",
+      "official_clip_id": "IPRL+5085c3ce+2023-10-11-02h-04m-51s-210:221",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+5085c3ce+2023-10-11-02h-04m-51s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+5085c3ce+2023-10-11-02h-04m-51s_flows-210:221"
+    },
+    {
+      "clip_key": "25:36",
+      "episode_id": "IPRL+7790ec0a+2023-04-21-20h-44m-25s",
+      "official_clip_id": "IPRL+7790ec0a+2023-04-21-20h-44m-25s-25:36",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-04-21-20h-44m-25s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-04-21-20h-44m-25s_flows-25:36"
+    },
+    {
+      "clip_key": "45:56",
+      "episode_id": "IPRL+7790ec0a+2023-04-21-20h-44m-25s",
+      "official_clip_id": "IPRL+7790ec0a+2023-04-21-20h-44m-25s-45:56",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-04-21-20h-44m-25s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-04-21-20h-44m-25s_flows-45:56"
+    },
+    {
+      "clip_key": "55:66",
+      "episode_id": "IPRL+7790ec0a+2023-04-21-20h-44m-25s",
+      "official_clip_id": "IPRL+7790ec0a+2023-04-21-20h-44m-25s-55:66",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-04-21-20h-44m-25s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-04-21-20h-44m-25s_flows-55:66"
+    },
+    {
+      "clip_key": "70:81",
+      "episode_id": "IPRL+7790ec0a+2023-04-21-20h-44m-25s",
+      "official_clip_id": "IPRL+7790ec0a+2023-04-21-20h-44m-25s-70:81",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-04-21-20h-44m-25s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-04-21-20h-44m-25s_flows-70:81"
+    },
+    {
+      "clip_key": "80:91",
+      "episode_id": "IPRL+7790ec0a+2023-04-21-20h-44m-25s",
+      "official_clip_id": "IPRL+7790ec0a+2023-04-21-20h-44m-25s-80:91",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-04-21-20h-44m-25s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-04-21-20h-44m-25s_flows-80:91"
+    },
+    {
+      "clip_key": "100:111",
+      "episode_id": "IPRL+7790ec0a+2023-04-21-20h-44m-25s",
+      "official_clip_id": "IPRL+7790ec0a+2023-04-21-20h-44m-25s-100:111",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-04-21-20h-44m-25s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-04-21-20h-44m-25s_flows-100:111"
+    },
+    {
+      "clip_key": "25:36",
+      "episode_id": "IPRL+7790ec0a+2023-04-21-20h-47m-33s",
+      "official_clip_id": "IPRL+7790ec0a+2023-04-21-20h-47m-33s-25:36",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-04-21-20h-47m-33s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-04-21-20h-47m-33s_flows-25:36"
+    },
+    {
+      "clip_key": "30:41",
+      "episode_id": "IPRL+7790ec0a+2023-04-21-20h-47m-33s",
+      "official_clip_id": "IPRL+7790ec0a+2023-04-21-20h-47m-33s-30:41",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-04-21-20h-47m-33s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-04-21-20h-47m-33s_flows-30:41"
+    },
+    {
+      "clip_key": "130:141",
+      "episode_id": "IPRL+7790ec0a+2023-04-21-20h-47m-33s",
+      "official_clip_id": "IPRL+7790ec0a+2023-04-21-20h-47m-33s-130:141",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-04-21-20h-47m-33s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-04-21-20h-47m-33s_flows-130:141"
+    },
+    {
+      "clip_key": "140:151",
+      "episode_id": "IPRL+7790ec0a+2023-04-21-20h-47m-33s",
+      "official_clip_id": "IPRL+7790ec0a+2023-04-21-20h-47m-33s-140:151",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-04-21-20h-47m-33s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-04-21-20h-47m-33s_flows-140:151"
+    },
+    {
+      "clip_key": "150:161",
+      "episode_id": "IPRL+7790ec0a+2023-04-21-20h-47m-33s",
+      "official_clip_id": "IPRL+7790ec0a+2023-04-21-20h-47m-33s-150:161",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-04-21-20h-47m-33s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-04-21-20h-47m-33s_flows-150:161"
+    },
+    {
+      "clip_key": "160:171",
+      "episode_id": "IPRL+7790ec0a+2023-04-21-20h-47m-33s",
+      "official_clip_id": "IPRL+7790ec0a+2023-04-21-20h-47m-33s-160:171",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-04-21-20h-47m-33s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-04-21-20h-47m-33s_flows-160:171"
+    },
+    {
+      "clip_key": "5:16",
+      "episode_id": "IPRL+7790ec0a+2023-05-05-16h-51m-39s",
+      "official_clip_id": "IPRL+7790ec0a+2023-05-05-16h-51m-39s-5:16",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-05-05-16h-51m-39s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-05-05-16h-51m-39s_flows-5:16"
+    },
+    {
+      "clip_key": "15:26",
+      "episode_id": "IPRL+7790ec0a+2023-05-05-16h-51m-39s",
+      "official_clip_id": "IPRL+7790ec0a+2023-05-05-16h-51m-39s-15:26",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-05-05-16h-51m-39s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-05-05-16h-51m-39s_flows-15:26"
+    },
+    {
+      "clip_key": "45:56",
+      "episode_id": "IPRL+7790ec0a+2023-05-05-16h-51m-39s",
+      "official_clip_id": "IPRL+7790ec0a+2023-05-05-16h-51m-39s-45:56",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-05-05-16h-51m-39s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-05-05-16h-51m-39s_flows-45:56"
+    },
+    {
+      "clip_key": "60:71",
+      "episode_id": "IPRL+7790ec0a+2023-05-05-16h-51m-39s",
+      "official_clip_id": "IPRL+7790ec0a+2023-05-05-16h-51m-39s-60:71",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-05-05-16h-51m-39s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-05-05-16h-51m-39s_flows-60:71"
+    },
+    {
+      "clip_key": "70:81",
+      "episode_id": "IPRL+7790ec0a+2023-05-05-16h-51m-39s",
+      "official_clip_id": "IPRL+7790ec0a+2023-05-05-16h-51m-39s-70:81",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-05-05-16h-51m-39s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-05-05-16h-51m-39s_flows-70:81"
+    },
+    {
+      "clip_key": "85:96",
+      "episode_id": "IPRL+7790ec0a+2023-05-05-16h-51m-39s",
+      "official_clip_id": "IPRL+7790ec0a+2023-05-05-16h-51m-39s-85:96",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-05-05-16h-51m-39s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-05-05-16h-51m-39s_flows-85:96"
+    },
+    {
+      "clip_key": "10:21",
+      "episode_id": "IPRL+7790ec0a+2023-06-30-17h-28m-48s",
+      "official_clip_id": "IPRL+7790ec0a+2023-06-30-17h-28m-48s-10:21",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-06-30-17h-28m-48s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-06-30-17h-28m-48s_flows-10:21"
+    },
+    {
+      "clip_key": "30:41",
+      "episode_id": "IPRL+7790ec0a+2023-06-30-17h-28m-48s",
+      "official_clip_id": "IPRL+7790ec0a+2023-06-30-17h-28m-48s-30:41",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-06-30-17h-28m-48s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-06-30-17h-28m-48s_flows-30:41"
+    },
+    {
+      "clip_key": "55:66",
+      "episode_id": "IPRL+7790ec0a+2023-06-30-17h-28m-48s",
+      "official_clip_id": "IPRL+7790ec0a+2023-06-30-17h-28m-48s-55:66",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-06-30-17h-28m-48s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-06-30-17h-28m-48s_flows-55:66"
+    },
+    {
+      "clip_key": "70:81",
+      "episode_id": "IPRL+7790ec0a+2023-06-30-17h-28m-48s",
+      "official_clip_id": "IPRL+7790ec0a+2023-06-30-17h-28m-48s-70:81",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-06-30-17h-28m-48s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-06-30-17h-28m-48s_flows-70:81"
+    },
+    {
+      "clip_key": "85:96",
+      "episode_id": "IPRL+7790ec0a+2023-06-30-17h-28m-48s",
+      "official_clip_id": "IPRL+7790ec0a+2023-06-30-17h-28m-48s-85:96",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-06-30-17h-28m-48s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-06-30-17h-28m-48s_flows-85:96"
+    },
+    {
+      "clip_key": "100:111",
+      "episode_id": "IPRL+7790ec0a+2023-06-30-17h-28m-48s",
+      "official_clip_id": "IPRL+7790ec0a+2023-06-30-17h-28m-48s-100:111",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-06-30-17h-28m-48s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-06-30-17h-28m-48s_flows-100:111"
+    },
+    {
+      "clip_key": "15:26",
+      "episode_id": "IPRL+7790ec0a+2023-06-30-21h-23m-31s",
+      "official_clip_id": "IPRL+7790ec0a+2023-06-30-21h-23m-31s-15:26",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-06-30-21h-23m-31s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-06-30-21h-23m-31s_flows-15:26"
+    },
+    {
+      "clip_key": "20:31",
+      "episode_id": "IPRL+7790ec0a+2023-06-30-21h-23m-31s",
+      "official_clip_id": "IPRL+7790ec0a+2023-06-30-21h-23m-31s-20:31",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-06-30-21h-23m-31s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-06-30-21h-23m-31s_flows-20:31"
+    },
+    {
+      "clip_key": "30:41",
+      "episode_id": "IPRL+7790ec0a+2023-06-30-21h-23m-31s",
+      "official_clip_id": "IPRL+7790ec0a+2023-06-30-21h-23m-31s-30:41",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-06-30-21h-23m-31s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-06-30-21h-23m-31s_flows-30:41"
+    },
+    {
+      "clip_key": "40:51",
+      "episode_id": "IPRL+7790ec0a+2023-06-30-21h-23m-31s",
+      "official_clip_id": "IPRL+7790ec0a+2023-06-30-21h-23m-31s-40:51",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-06-30-21h-23m-31s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-06-30-21h-23m-31s_flows-40:51"
+    },
+    {
+      "clip_key": "50:61",
+      "episode_id": "IPRL+7790ec0a+2023-06-30-21h-23m-31s",
+      "official_clip_id": "IPRL+7790ec0a+2023-06-30-21h-23m-31s-50:61",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-06-30-21h-23m-31s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-06-30-21h-23m-31s_flows-50:61"
+    },
+    {
+      "clip_key": "70:81",
+      "episode_id": "IPRL+7790ec0a+2023-06-30-21h-23m-31s",
+      "official_clip_id": "IPRL+7790ec0a+2023-06-30-21h-23m-31s-70:81",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-06-30-21h-23m-31s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-06-30-21h-23m-31s_flows-70:81"
+    },
+    {
+      "clip_key": "30:41",
+      "episode_id": "IPRL+7790ec0a+2023-07-01-19h-07m-09s",
+      "official_clip_id": "IPRL+7790ec0a+2023-07-01-19h-07m-09s-30:41",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-07-01-19h-07m-09s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-07-01-19h-07m-09s_flows-30:41"
+    },
+    {
+      "clip_key": "35:46",
+      "episode_id": "IPRL+7790ec0a+2023-07-01-19h-07m-09s",
+      "official_clip_id": "IPRL+7790ec0a+2023-07-01-19h-07m-09s-35:46",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-07-01-19h-07m-09s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-07-01-19h-07m-09s_flows-35:46"
+    },
+    {
+      "clip_key": "50:61",
+      "episode_id": "IPRL+7790ec0a+2023-07-01-19h-07m-09s",
+      "official_clip_id": "IPRL+7790ec0a+2023-07-01-19h-07m-09s-50:61",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-07-01-19h-07m-09s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-07-01-19h-07m-09s_flows-50:61"
+    },
+    {
+      "clip_key": "55:66",
+      "episode_id": "IPRL+7790ec0a+2023-07-01-19h-07m-09s",
+      "official_clip_id": "IPRL+7790ec0a+2023-07-01-19h-07m-09s-55:66",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-07-01-19h-07m-09s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-07-01-19h-07m-09s_flows-55:66"
+    },
+    {
+      "clip_key": "75:86",
+      "episode_id": "IPRL+7790ec0a+2023-07-01-19h-07m-09s",
+      "official_clip_id": "IPRL+7790ec0a+2023-07-01-19h-07m-09s-75:86",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-07-01-19h-07m-09s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-07-01-19h-07m-09s_flows-75:86"
+    },
+    {
+      "clip_key": "90:101",
+      "episode_id": "IPRL+7790ec0a+2023-07-01-19h-07m-09s",
+      "official_clip_id": "IPRL+7790ec0a+2023-07-01-19h-07m-09s-90:101",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-07-01-19h-07m-09s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-07-01-19h-07m-09s_flows-90:101"
+    },
+    {
+      "clip_key": "0:11",
+      "episode_id": "IPRL+edf28ef3+2023-12-18-16h-37m-51s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-18-16h-37m-51s-0:11",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-16h-37m-51s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-18-16h-37m-51s_flows-0:11"
+    },
+    {
+      "clip_key": "5:16",
+      "episode_id": "IPRL+edf28ef3+2023-12-18-16h-37m-51s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-18-16h-37m-51s-5:16",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-16h-37m-51s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-18-16h-37m-51s_flows-5:16"
+    },
+    {
+      "clip_key": "10:21",
+      "episode_id": "IPRL+edf28ef3+2023-12-18-16h-37m-51s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-18-16h-37m-51s-10:21",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-16h-37m-51s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-18-16h-37m-51s_flows-10:21"
+    },
+    {
+      "clip_key": "15:26",
+      "episode_id": "IPRL+edf28ef3+2023-12-18-16h-37m-51s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-18-16h-37m-51s-15:26",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-16h-37m-51s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-18-16h-37m-51s_flows-15:26"
+    },
+    {
+      "clip_key": "25:36",
+      "episode_id": "IPRL+edf28ef3+2023-12-18-17h-06m-09s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-18-17h-06m-09s-25:36",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-17h-06m-09s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-18-17h-06m-09s_flows-25:36"
+    },
+    {
+      "clip_key": "30:41",
+      "episode_id": "IPRL+edf28ef3+2023-12-18-17h-06m-09s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-18-17h-06m-09s-30:41",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-17h-06m-09s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-18-17h-06m-09s_flows-30:41"
+    },
+    {
+      "clip_key": "15:26",
+      "episode_id": "IPRL+edf28ef3+2023-12-18-17h-38m-38s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-18-17h-38m-38s-15:26",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-17h-38m-38s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-18-17h-38m-38s_flows-15:26"
+    },
+    {
+      "clip_key": "5:16",
+      "episode_id": "IPRL+edf28ef3+2023-12-18-17h-59m-35s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-18-17h-59m-35s-5:16",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-17h-59m-35s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-18-17h-59m-35s_flows-5:16"
+    },
+    {
+      "clip_key": "10:21",
+      "episode_id": "IPRL+edf28ef3+2023-12-18-17h-59m-35s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-18-17h-59m-35s-10:21",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-17h-59m-35s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-18-17h-59m-35s_flows-10:21"
+    },
+    {
+      "clip_key": "20:31",
+      "episode_id": "IPRL+edf28ef3+2023-12-18-17h-59m-35s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-18-17h-59m-35s-20:31",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-17h-59m-35s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-18-17h-59m-35s_flows-20:31"
+    },
+    {
+      "clip_key": "25:36",
+      "episode_id": "IPRL+edf28ef3+2023-12-18-17h-59m-35s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-18-17h-59m-35s-25:36",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-17h-59m-35s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-18-17h-59m-35s_flows-25:36"
+    },
+    {
+      "clip_key": "40:51",
+      "episode_id": "IPRL+edf28ef3+2023-12-18-17h-59m-35s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-18-17h-59m-35s-40:51",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-17h-59m-35s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-18-17h-59m-35s_flows-40:51"
+    },
+    {
+      "clip_key": "55:66",
+      "episode_id": "IPRL+edf28ef3+2023-12-18-17h-59m-35s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-18-17h-59m-35s-55:66",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-17h-59m-35s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-18-17h-59m-35s_flows-55:66"
+    },
+    {
+      "clip_key": "20:31",
+      "episode_id": "IPRL+edf28ef3+2023-12-18-18h-45m-51s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-18-18h-45m-51s-20:31",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-18h-45m-51s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-18-18h-45m-51s_flows-20:31"
+    },
+    {
+      "clip_key": "25:36",
+      "episode_id": "IPRL+edf28ef3+2023-12-18-18h-45m-51s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-18-18h-45m-51s-25:36",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-18h-45m-51s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-18-18h-45m-51s_flows-25:36"
+    },
+    {
+      "clip_key": "170:181",
+      "episode_id": "IPRL+edf28ef3+2023-12-18-19h-01m-22s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-18-19h-01m-22s-170:181",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-19h-01m-22s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-18-19h-01m-22s_flows-170:181"
+    },
+    {
+      "clip_key": "5:16",
+      "episode_id": "IPRL+edf28ef3+2023-12-18-19h-29m-56s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-18-19h-29m-56s-5:16",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-19h-29m-56s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-18-19h-29m-56s_flows-5:16"
+    },
+    {
+      "clip_key": "10:21",
+      "episode_id": "IPRL+edf28ef3+2023-12-18-19h-29m-56s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-18-19h-29m-56s-10:21",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-19h-29m-56s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-18-19h-29m-56s_flows-10:21"
+    },
+    {
+      "clip_key": "15:26",
+      "episode_id": "IPRL+edf28ef3+2023-12-18-19h-29m-56s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-18-19h-29m-56s-15:26",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-19h-29m-56s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-18-19h-29m-56s_flows-15:26"
+    },
+    {
+      "clip_key": "20:31",
+      "episode_id": "IPRL+edf28ef3+2023-12-18-19h-29m-56s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-18-19h-29m-56s-20:31",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-19h-29m-56s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-18-19h-29m-56s_flows-20:31"
+    },
+    {
+      "clip_key": "80:91",
+      "episode_id": "IPRL+edf28ef3+2023-12-18-19h-29m-56s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-18-19h-29m-56s-80:91",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-19h-29m-56s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-18-19h-29m-56s_flows-80:91"
+    },
+    {
+      "clip_key": "90:101",
+      "episode_id": "IPRL+edf28ef3+2023-12-18-19h-29m-56s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-18-19h-29m-56s-90:101",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-19h-29m-56s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-18-19h-29m-56s_flows-90:101"
+    },
+    {
+      "clip_key": "10:21",
+      "episode_id": "IPRL+edf28ef3+2023-12-18-19h-30m-19s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-18-19h-30m-19s-10:21",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-19h-30m-19s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-18-19h-30m-19s_flows-10:21"
+    },
+    {
+      "clip_key": "15:26",
+      "episode_id": "IPRL+edf28ef3+2023-12-18-19h-30m-19s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-18-19h-30m-19s-15:26",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-19h-30m-19s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-18-19h-30m-19s_flows-15:26"
+    },
+    {
+      "clip_key": "20:31",
+      "episode_id": "IPRL+edf28ef3+2023-12-18-19h-30m-19s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-18-19h-30m-19s-20:31",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-19h-30m-19s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-18-19h-30m-19s_flows-20:31"
+    },
+    {
+      "clip_key": "15:26",
+      "episode_id": "IPRL+edf28ef3+2023-12-19-09h-19m-31s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-19-09h-19m-31s-15:26",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-19-09h-19m-31s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-19-09h-19m-31s_flows-15:26"
+    },
+    {
+      "clip_key": "20:31",
+      "episode_id": "IPRL+edf28ef3+2023-12-19-09h-19m-31s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-19-09h-19m-31s-20:31",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-19-09h-19m-31s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-19-09h-19m-31s_flows-20:31"
+    },
+    {
+      "clip_key": "25:36",
+      "episode_id": "IPRL+edf28ef3+2023-12-19-09h-19m-31s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-19-09h-19m-31s-25:36",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-19-09h-19m-31s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-19-09h-19m-31s_flows-25:36"
+    },
+    {
+      "clip_key": "30:41",
+      "episode_id": "IPRL+edf28ef3+2023-12-19-09h-19m-31s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-19-09h-19m-31s-30:41",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-19-09h-19m-31s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-19-09h-19m-31s_flows-30:41"
+    },
+    {
+      "clip_key": "5:16",
+      "episode_id": "IPRL+edf28ef3+2023-12-19-21h-14m-58s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-19-21h-14m-58s-5:16",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-19-21h-14m-58s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-19-21h-14m-58s_flows-5:16"
+    },
+    {
+      "clip_key": "20:31",
+      "episode_id": "IPRL+edf28ef3+2023-12-19-21h-14m-58s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-19-21h-14m-58s-20:31",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-19-21h-14m-58s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-19-21h-14m-58s_flows-20:31"
+    },
+    {
+      "clip_key": "50:61",
+      "episode_id": "IPRL+edf28ef3+2023-12-19-21h-14m-58s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-19-21h-14m-58s-50:61",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-19-21h-14m-58s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-19-21h-14m-58s_flows-50:61"
+    },
+    {
+      "clip_key": "55:66",
+      "episode_id": "IPRL+edf28ef3+2023-12-19-21h-14m-58s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-19-21h-14m-58s-55:66",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-19-21h-14m-58s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-19-21h-14m-58s_flows-55:66"
+    },
+    {
+      "clip_key": "65:76",
+      "episode_id": "IPRL+edf28ef3+2023-12-19-21h-14m-58s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-19-21h-14m-58s-65:76",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-19-21h-14m-58s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-19-21h-14m-58s_flows-65:76"
+    },
+    {
+      "clip_key": "75:86",
+      "episode_id": "IPRL+edf28ef3+2023-12-19-21h-14m-58s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-19-21h-14m-58s-75:86",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-19-21h-14m-58s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-19-21h-14m-58s_flows-75:86"
+    },
+    {
+      "clip_key": "5:16",
+      "episode_id": "IPRL+edf28ef3+2024-01-01-11h-06m-52s",
+      "official_clip_id": "IPRL+edf28ef3+2024-01-01-11h-06m-52s-5:16",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-11h-06m-52s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2024-01-01-11h-06m-52s_flows-5:16"
+    },
+    {
+      "clip_key": "25:36",
+      "episode_id": "IPRL+edf28ef3+2024-01-01-11h-06m-52s",
+      "official_clip_id": "IPRL+edf28ef3+2024-01-01-11h-06m-52s-25:36",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-11h-06m-52s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2024-01-01-11h-06m-52s_flows-25:36"
+    },
+    {
+      "clip_key": "45:56",
+      "episode_id": "IPRL+edf28ef3+2024-01-01-11h-06m-52s",
+      "official_clip_id": "IPRL+edf28ef3+2024-01-01-11h-06m-52s-45:56",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-11h-06m-52s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2024-01-01-11h-06m-52s_flows-45:56"
+    },
+    {
+      "clip_key": "70:81",
+      "episode_id": "IPRL+edf28ef3+2024-01-01-11h-06m-52s",
+      "official_clip_id": "IPRL+edf28ef3+2024-01-01-11h-06m-52s-70:81",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-11h-06m-52s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2024-01-01-11h-06m-52s_flows-70:81"
+    },
+    {
+      "clip_key": "90:101",
+      "episode_id": "IPRL+edf28ef3+2024-01-01-11h-06m-52s",
+      "official_clip_id": "IPRL+edf28ef3+2024-01-01-11h-06m-52s-90:101",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-11h-06m-52s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2024-01-01-11h-06m-52s_flows-90:101"
+    },
+    {
+      "clip_key": "115:126",
+      "episode_id": "IPRL+edf28ef3+2024-01-01-11h-06m-52s",
+      "official_clip_id": "IPRL+edf28ef3+2024-01-01-11h-06m-52s-115:126",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-11h-06m-52s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2024-01-01-11h-06m-52s_flows-115:126"
+    },
+    {
+      "clip_key": "0:11",
+      "episode_id": "IPRL+edf28ef3+2024-01-01-11h-14m-54s",
+      "official_clip_id": "IPRL+edf28ef3+2024-01-01-11h-14m-54s-0:11",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-11h-14m-54s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2024-01-01-11h-14m-54s_flows-0:11"
+    },
+    {
+      "clip_key": "25:36",
+      "episode_id": "IPRL+edf28ef3+2024-01-01-11h-14m-54s",
+      "official_clip_id": "IPRL+edf28ef3+2024-01-01-11h-14m-54s-25:36",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-11h-14m-54s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2024-01-01-11h-14m-54s_flows-25:36"
+    },
+    {
+      "clip_key": "40:51",
+      "episode_id": "IPRL+edf28ef3+2024-01-01-11h-14m-54s",
+      "official_clip_id": "IPRL+edf28ef3+2024-01-01-11h-14m-54s-40:51",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-11h-14m-54s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2024-01-01-11h-14m-54s_flows-40:51"
+    },
+    {
+      "clip_key": "45:56",
+      "episode_id": "IPRL+edf28ef3+2024-01-01-11h-14m-54s",
+      "official_clip_id": "IPRL+edf28ef3+2024-01-01-11h-14m-54s-45:56",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-11h-14m-54s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2024-01-01-11h-14m-54s_flows-45:56"
+    },
+    {
+      "clip_key": "130:141",
+      "episode_id": "IPRL+edf28ef3+2024-01-01-11h-14m-54s",
+      "official_clip_id": "IPRL+edf28ef3+2024-01-01-11h-14m-54s-130:141",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-11h-14m-54s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2024-01-01-11h-14m-54s_flows-130:141"
+    },
+    {
+      "clip_key": "150:161",
+      "episode_id": "IPRL+edf28ef3+2024-01-01-11h-14m-54s",
+      "official_clip_id": "IPRL+edf28ef3+2024-01-01-11h-14m-54s-150:161",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-11h-14m-54s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2024-01-01-11h-14m-54s_flows-150:161"
+    },
+    {
+      "clip_key": "5:16",
+      "episode_id": "IPRL+edf28ef3+2024-01-01-17h-44m-14s",
+      "official_clip_id": "IPRL+edf28ef3+2024-01-01-17h-44m-14s-5:16",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-17h-44m-14s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2024-01-01-17h-44m-14s_flows-5:16"
+    },
+    {
+      "clip_key": "20:31",
+      "episode_id": "IPRL+edf28ef3+2024-01-01-17h-44m-14s",
+      "official_clip_id": "IPRL+edf28ef3+2024-01-01-17h-44m-14s-20:31",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-17h-44m-14s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2024-01-01-17h-44m-14s_flows-20:31"
+    },
+    {
+      "clip_key": "65:76",
+      "episode_id": "IPRL+edf28ef3+2024-01-01-17h-44m-14s",
+      "official_clip_id": "IPRL+edf28ef3+2024-01-01-17h-44m-14s-65:76",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-17h-44m-14s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2024-01-01-17h-44m-14s_flows-65:76"
+    },
+    {
+      "clip_key": "80:91",
+      "episode_id": "IPRL+edf28ef3+2024-01-01-17h-44m-14s",
+      "official_clip_id": "IPRL+edf28ef3+2024-01-01-17h-44m-14s-80:91",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-17h-44m-14s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2024-01-01-17h-44m-14s_flows-80:91"
+    },
+    {
+      "clip_key": "90:101",
+      "episode_id": "IPRL+edf28ef3+2024-01-01-17h-44m-14s",
+      "official_clip_id": "IPRL+edf28ef3+2024-01-01-17h-44m-14s-90:101",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-17h-44m-14s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2024-01-01-17h-44m-14s_flows-90:101"
+    },
+    {
+      "clip_key": "100:111",
+      "episode_id": "IPRL+edf28ef3+2024-01-01-17h-44m-14s",
+      "official_clip_id": "IPRL+edf28ef3+2024-01-01-17h-44m-14s-100:111",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-17h-44m-14s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2024-01-01-17h-44m-14s_flows-100:111"
+    },
+    {
+      "clip_key": "0:11",
+      "episode_id": "IPRL+edf28ef3+2024-01-02-12h-14m-54s",
+      "official_clip_id": "IPRL+edf28ef3+2024-01-02-12h-14m-54s-0:11",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-02-12h-14m-54s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2024-01-02-12h-14m-54s_flows-0:11"
+    },
+    {
+      "clip_key": "5:16",
+      "episode_id": "IPRL+edf28ef3+2024-01-02-12h-14m-54s",
+      "official_clip_id": "IPRL+edf28ef3+2024-01-02-12h-14m-54s-5:16",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-02-12h-14m-54s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2024-01-02-12h-14m-54s_flows-5:16"
+    },
+    {
+      "clip_key": "10:21",
+      "episode_id": "IPRL+edf28ef3+2024-01-02-12h-14m-54s",
+      "official_clip_id": "IPRL+edf28ef3+2024-01-02-12h-14m-54s-10:21",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-02-12h-14m-54s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2024-01-02-12h-14m-54s_flows-10:21"
+    },
+    {
+      "clip_key": "20:31",
+      "episode_id": "IPRL+edf28ef3+2024-01-02-12h-14m-54s",
+      "official_clip_id": "IPRL+edf28ef3+2024-01-02-12h-14m-54s-20:31",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-02-12h-14m-54s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2024-01-02-12h-14m-54s_flows-20:31"
+    },
+    {
+      "clip_key": "25:36",
+      "episode_id": "IPRL+edf28ef3+2024-01-02-12h-14m-54s",
+      "official_clip_id": "IPRL+edf28ef3+2024-01-02-12h-14m-54s-25:36",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-02-12h-14m-54s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2024-01-02-12h-14m-54s_flows-25:36"
+    },
+    {
+      "clip_key": "35:46",
+      "episode_id": "IPRL+edf28ef3+2024-01-02-12h-14m-54s",
+      "official_clip_id": "IPRL+edf28ef3+2024-01-02-12h-14m-54s-35:46",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-02-12h-14m-54s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2024-01-02-12h-14m-54s_flows-35:46"
+    },
+    {
+      "clip_key": "40:51",
+      "episode_id": "IRIS+7dfa2da3+2023-04-19-10h-13m-12s",
+      "official_clip_id": "IRIS+7dfa2da3+2023-04-19-10h-13m-12s-40:51",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+7dfa2da3+2023-04-19-10h-13m-12s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+7dfa2da3+2023-04-19-10h-13m-12s_flows-40:51"
+    },
+    {
+      "clip_key": "45:56",
+      "episode_id": "IRIS+7dfa2da3+2023-04-19-10h-13m-12s",
+      "official_clip_id": "IRIS+7dfa2da3+2023-04-19-10h-13m-12s-45:56",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+7dfa2da3+2023-04-19-10h-13m-12s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+7dfa2da3+2023-04-19-10h-13m-12s_flows-45:56"
+    },
+    {
+      "clip_key": "60:71",
+      "episode_id": "IRIS+7dfa2da3+2023-04-19-10h-13m-12s",
+      "official_clip_id": "IRIS+7dfa2da3+2023-04-19-10h-13m-12s-60:71",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+7dfa2da3+2023-04-19-10h-13m-12s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+7dfa2da3+2023-04-19-10h-13m-12s_flows-60:71"
+    },
+    {
+      "clip_key": "65:76",
+      "episode_id": "IRIS+7dfa2da3+2023-04-19-10h-13m-12s",
+      "official_clip_id": "IRIS+7dfa2da3+2023-04-19-10h-13m-12s-65:76",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+7dfa2da3+2023-04-19-10h-13m-12s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+7dfa2da3+2023-04-19-10h-13m-12s_flows-65:76"
+    },
+    {
+      "clip_key": "75:86",
+      "episode_id": "IRIS+7dfa2da3+2023-04-19-10h-13m-12s",
+      "official_clip_id": "IRIS+7dfa2da3+2023-04-19-10h-13m-12s-75:86",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+7dfa2da3+2023-04-19-10h-13m-12s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+7dfa2da3+2023-04-19-10h-13m-12s_flows-75:86"
+    },
+    {
+      "clip_key": "105:116",
+      "episode_id": "IRIS+7dfa2da3+2023-04-19-10h-13m-12s",
+      "official_clip_id": "IRIS+7dfa2da3+2023-04-19-10h-13m-12s-105:116",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+7dfa2da3+2023-04-19-10h-13m-12s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+7dfa2da3+2023-04-19-10h-13m-12s_flows-105:116"
+    },
+    {
+      "clip_key": "5:16",
+      "episode_id": "IRIS+7dfa2da3+2023-05-18-15h-32m-12s",
+      "official_clip_id": "IRIS+7dfa2da3+2023-05-18-15h-32m-12s-5:16",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+7dfa2da3+2023-05-18-15h-32m-12s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+7dfa2da3+2023-05-18-15h-32m-12s_flows-5:16"
+    },
+    {
+      "clip_key": "25:36",
+      "episode_id": "IRIS+7dfa2da3+2023-05-18-15h-32m-12s",
+      "official_clip_id": "IRIS+7dfa2da3+2023-05-18-15h-32m-12s-25:36",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+7dfa2da3+2023-05-18-15h-32m-12s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+7dfa2da3+2023-05-18-15h-32m-12s_flows-25:36"
+    },
+    {
+      "clip_key": "30:41",
+      "episode_id": "IRIS+7dfa2da3+2023-05-18-15h-32m-12s",
+      "official_clip_id": "IRIS+7dfa2da3+2023-05-18-15h-32m-12s-30:41",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+7dfa2da3+2023-05-18-15h-32m-12s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+7dfa2da3+2023-05-18-15h-32m-12s_flows-30:41"
+    },
+    {
+      "clip_key": "35:46",
+      "episode_id": "IRIS+7dfa2da3+2023-05-18-15h-32m-12s",
+      "official_clip_id": "IRIS+7dfa2da3+2023-05-18-15h-32m-12s-35:46",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+7dfa2da3+2023-05-18-15h-32m-12s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+7dfa2da3+2023-05-18-15h-32m-12s_flows-35:46"
+    },
+    {
+      "clip_key": "40:51",
+      "episode_id": "IRIS+7dfa2da3+2023-05-18-15h-32m-12s",
+      "official_clip_id": "IRIS+7dfa2da3+2023-05-18-15h-32m-12s-40:51",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+7dfa2da3+2023-05-18-15h-32m-12s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+7dfa2da3+2023-05-18-15h-32m-12s_flows-40:51"
+    },
+    {
+      "clip_key": "50:61",
+      "episode_id": "IRIS+7dfa2da3+2023-05-18-15h-32m-12s",
+      "official_clip_id": "IRIS+7dfa2da3+2023-05-18-15h-32m-12s-50:61",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+7dfa2da3+2023-05-18-15h-32m-12s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+7dfa2da3+2023-05-18-15h-32m-12s_flows-50:61"
+    },
+    {
+      "clip_key": "5:16",
+      "episode_id": "IRIS+85a5958f+2023-07-04-16h-40m-45s",
+      "official_clip_id": "IRIS+85a5958f+2023-07-04-16h-40m-45s-5:16",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+85a5958f+2023-07-04-16h-40m-45s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+85a5958f+2023-07-04-16h-40m-45s_flows-5:16"
+    },
+    {
+      "clip_key": "40:51",
+      "episode_id": "IRIS+85a5958f+2023-07-04-16h-40m-45s",
+      "official_clip_id": "IRIS+85a5958f+2023-07-04-16h-40m-45s-40:51",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+85a5958f+2023-07-04-16h-40m-45s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+85a5958f+2023-07-04-16h-40m-45s_flows-40:51"
+    },
+    {
+      "clip_key": "85:96",
+      "episode_id": "IRIS+85a5958f+2023-07-04-16h-40m-45s",
+      "official_clip_id": "IRIS+85a5958f+2023-07-04-16h-40m-45s-85:96",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+85a5958f+2023-07-04-16h-40m-45s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+85a5958f+2023-07-04-16h-40m-45s_flows-85:96"
+    },
+    {
+      "clip_key": "145:156",
+      "episode_id": "IRIS+85a5958f+2023-07-04-16h-40m-45s",
+      "official_clip_id": "IRIS+85a5958f+2023-07-04-16h-40m-45s-145:156",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+85a5958f+2023-07-04-16h-40m-45s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+85a5958f+2023-07-04-16h-40m-45s_flows-145:156"
+    },
+    {
+      "clip_key": "175:186",
+      "episode_id": "IRIS+85a5958f+2023-07-04-16h-40m-45s",
+      "official_clip_id": "IRIS+85a5958f+2023-07-04-16h-40m-45s-175:186",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+85a5958f+2023-07-04-16h-40m-45s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+85a5958f+2023-07-04-16h-40m-45s_flows-175:186"
+    },
+    {
+      "clip_key": "215:226",
+      "episode_id": "IRIS+85a5958f+2023-07-04-16h-40m-45s",
+      "official_clip_id": "IRIS+85a5958f+2023-07-04-16h-40m-45s-215:226",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+85a5958f+2023-07-04-16h-40m-45s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+85a5958f+2023-07-04-16h-40m-45s_flows-215:226"
+    },
+    {
+      "clip_key": "0:11",
+      "episode_id": "IRIS+938130c4+2023-07-14-17h-23m-08s",
+      "official_clip_id": "IRIS+938130c4+2023-07-14-17h-23m-08s-0:11",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+938130c4+2023-07-14-17h-23m-08s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+938130c4+2023-07-14-17h-23m-08s_flows-0:11"
+    },
+    {
+      "clip_key": "20:31",
+      "episode_id": "IRIS+938130c4+2023-07-14-17h-23m-08s",
+      "official_clip_id": "IRIS+938130c4+2023-07-14-17h-23m-08s-20:31",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+938130c4+2023-07-14-17h-23m-08s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+938130c4+2023-07-14-17h-23m-08s_flows-20:31"
+    },
+    {
+      "clip_key": "40:51",
+      "episode_id": "IRIS+938130c4+2023-07-14-17h-23m-08s",
+      "official_clip_id": "IRIS+938130c4+2023-07-14-17h-23m-08s-40:51",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+938130c4+2023-07-14-17h-23m-08s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+938130c4+2023-07-14-17h-23m-08s_flows-40:51"
+    },
+    {
+      "clip_key": "50:61",
+      "episode_id": "IRIS+938130c4+2023-07-14-17h-23m-08s",
+      "official_clip_id": "IRIS+938130c4+2023-07-14-17h-23m-08s-50:61",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+938130c4+2023-07-14-17h-23m-08s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+938130c4+2023-07-14-17h-23m-08s_flows-50:61"
+    },
+    {
+      "clip_key": "60:71",
+      "episode_id": "IRIS+938130c4+2023-07-14-17h-23m-08s",
+      "official_clip_id": "IRIS+938130c4+2023-07-14-17h-23m-08s-60:71",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+938130c4+2023-07-14-17h-23m-08s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+938130c4+2023-07-14-17h-23m-08s_flows-60:71"
+    },
+    {
+      "clip_key": "75:86",
+      "episode_id": "IRIS+938130c4+2023-07-14-17h-23m-08s",
+      "official_clip_id": "IRIS+938130c4+2023-07-14-17h-23m-08s-75:86",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+938130c4+2023-07-14-17h-23m-08s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+938130c4+2023-07-14-17h-23m-08s_flows-75:86"
+    },
+    {
+      "clip_key": "0:11",
+      "episode_id": "IRIS+938130c4+2023-07-14-17h-39m-52s",
+      "official_clip_id": "IRIS+938130c4+2023-07-14-17h-39m-52s-0:11",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+938130c4+2023-07-14-17h-39m-52s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+938130c4+2023-07-14-17h-39m-52s_flows-0:11"
+    },
+    {
+      "clip_key": "5:16",
+      "episode_id": "IRIS+938130c4+2023-07-14-17h-39m-52s",
+      "official_clip_id": "IRIS+938130c4+2023-07-14-17h-39m-52s-5:16",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+938130c4+2023-07-14-17h-39m-52s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+938130c4+2023-07-14-17h-39m-52s_flows-5:16"
+    },
+    {
+      "clip_key": "10:21",
+      "episode_id": "IRIS+938130c4+2023-07-14-17h-39m-52s",
+      "official_clip_id": "IRIS+938130c4+2023-07-14-17h-39m-52s-10:21",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+938130c4+2023-07-14-17h-39m-52s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+938130c4+2023-07-14-17h-39m-52s_flows-10:21"
+    },
+    {
+      "clip_key": "80:91",
+      "episode_id": "IRIS+938130c4+2023-07-14-17h-39m-52s",
+      "official_clip_id": "IRIS+938130c4+2023-07-14-17h-39m-52s-80:91",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+938130c4+2023-07-14-17h-39m-52s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+938130c4+2023-07-14-17h-39m-52s_flows-80:91"
+    },
+    {
+      "clip_key": "85:96",
+      "episode_id": "IRIS+938130c4+2023-07-14-17h-39m-52s",
+      "official_clip_id": "IRIS+938130c4+2023-07-14-17h-39m-52s-85:96",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+938130c4+2023-07-14-17h-39m-52s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+938130c4+2023-07-14-17h-39m-52s_flows-85:96"
+    }
+  ],
+  "train_episode_count": 30,
+  "train_episodes": [
+    "IPRL+2fe9715d+2023-08-25-14h-21m-40s",
+    "IPRL+41a1536a+2023-10-30-18h-34m-52s",
+    "IPRL+41a1536a+2023-10-30-18h-53m-48s",
+    "IPRL+41a1536a+2023-11-01-22h-56m-44s",
+    "IPRL+5085c3ce+2023-10-11-02h-04m-51s",
+    "IPRL+7790ec0a+2023-04-21-20h-44m-25s",
+    "IPRL+7790ec0a+2023-04-21-20h-47m-33s",
+    "IPRL+7790ec0a+2023-05-05-16h-51m-39s",
+    "IPRL+7790ec0a+2023-06-30-17h-28m-48s",
+    "IPRL+7790ec0a+2023-06-30-21h-23m-31s",
+    "IPRL+7790ec0a+2023-07-01-19h-07m-09s",
+    "IPRL+edf28ef3+2023-12-18-16h-37m-51s",
+    "IPRL+edf28ef3+2023-12-18-17h-06m-09s",
+    "IPRL+edf28ef3+2023-12-18-17h-38m-38s",
+    "IPRL+edf28ef3+2023-12-18-17h-59m-35s",
+    "IPRL+edf28ef3+2023-12-18-18h-45m-51s",
+    "IPRL+edf28ef3+2023-12-18-19h-01m-22s",
+    "IPRL+edf28ef3+2023-12-18-19h-29m-56s",
+    "IPRL+edf28ef3+2023-12-18-19h-30m-19s",
+    "IPRL+edf28ef3+2023-12-19-09h-19m-31s",
+    "IPRL+edf28ef3+2023-12-19-21h-14m-58s",
+    "IPRL+edf28ef3+2024-01-01-11h-06m-52s",
+    "IPRL+edf28ef3+2024-01-01-11h-14m-54s",
+    "IPRL+edf28ef3+2024-01-01-17h-44m-14s",
+    "IPRL+edf28ef3+2024-01-02-12h-14m-54s",
+    "IRIS+7dfa2da3+2023-04-19-10h-13m-12s",
+    "IRIS+7dfa2da3+2023-05-18-15h-32m-12s",
+    "IRIS+85a5958f+2023-07-04-16h-40m-45s",
+    "IRIS+938130c4+2023-07-14-17h-23m-08s",
+    "IRIS+938130c4+2023-07-14-17h-39m-52s"
+  ],
+  "val_clip_count": 24,
+  "val_clips": [
+    {
+      "clip_key": "35:46",
+      "episode_id": "IPRL+7790ec0a+2023-04-19-19h-28m-59s",
+      "official_clip_id": "IPRL+7790ec0a+2023-04-19-19h-28m-59s-35:46",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-04-19-19h-28m-59s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-04-19-19h-28m-59s_flows-35:46"
+    },
+    {
+      "clip_key": "40:51",
+      "episode_id": "IPRL+7790ec0a+2023-04-19-19h-28m-59s",
+      "official_clip_id": "IPRL+7790ec0a+2023-04-19-19h-28m-59s-40:51",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-04-19-19h-28m-59s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-04-19-19h-28m-59s_flows-40:51"
+    },
+    {
+      "clip_key": "50:61",
+      "episode_id": "IPRL+7790ec0a+2023-04-19-19h-28m-59s",
+      "official_clip_id": "IPRL+7790ec0a+2023-04-19-19h-28m-59s-50:61",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-04-19-19h-28m-59s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-04-19-19h-28m-59s_flows-50:61"
+    },
+    {
+      "clip_key": "55:66",
+      "episode_id": "IPRL+7790ec0a+2023-04-19-19h-28m-59s",
+      "official_clip_id": "IPRL+7790ec0a+2023-04-19-19h-28m-59s-55:66",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-04-19-19h-28m-59s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-04-19-19h-28m-59s_flows-55:66"
+    },
+    {
+      "clip_key": "40:51",
+      "episode_id": "IPRL+7790ec0a+2023-05-05-16h-55m-28s",
+      "official_clip_id": "IPRL+7790ec0a+2023-05-05-16h-55m-28s-40:51",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-05-05-16h-55m-28s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-05-05-16h-55m-28s_flows-40:51"
+    },
+    {
+      "clip_key": "45:56",
+      "episode_id": "IPRL+7790ec0a+2023-05-05-16h-55m-28s",
+      "official_clip_id": "IPRL+7790ec0a+2023-05-05-16h-55m-28s-45:56",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-05-05-16h-55m-28s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-05-05-16h-55m-28s_flows-45:56"
+    },
+    {
+      "clip_key": "60:71",
+      "episode_id": "IPRL+7790ec0a+2023-05-05-16h-55m-28s",
+      "official_clip_id": "IPRL+7790ec0a+2023-05-05-16h-55m-28s-60:71",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-05-05-16h-55m-28s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-05-05-16h-55m-28s_flows-60:71"
+    },
+    {
+      "clip_key": "65:76",
+      "episode_id": "IPRL+7790ec0a+2023-05-05-16h-55m-28s",
+      "official_clip_id": "IPRL+7790ec0a+2023-05-05-16h-55m-28s-65:76",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-05-05-16h-55m-28s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-05-05-16h-55m-28s_flows-65:76"
+    },
+    {
+      "clip_key": "70:81",
+      "episode_id": "IPRL+7790ec0a+2023-05-05-16h-55m-28s",
+      "official_clip_id": "IPRL+7790ec0a+2023-05-05-16h-55m-28s-70:81",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-05-05-16h-55m-28s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-05-05-16h-55m-28s_flows-70:81"
+    },
+    {
+      "clip_key": "75:86",
+      "episode_id": "IPRL+7790ec0a+2023-05-05-16h-55m-28s",
+      "official_clip_id": "IPRL+7790ec0a+2023-05-05-16h-55m-28s-75:86",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-05-05-16h-55m-28s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-05-05-16h-55m-28s_flows-75:86"
+    },
+    {
+      "clip_key": "25:36",
+      "episode_id": "IPRL+7790ec0a+2023-06-30-21h-31m-27s",
+      "official_clip_id": "IPRL+7790ec0a+2023-06-30-21h-31m-27s-25:36",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-06-30-21h-31m-27s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-06-30-21h-31m-27s_flows-25:36"
+    },
+    {
+      "clip_key": "30:41",
+      "episode_id": "IPRL+7790ec0a+2023-06-30-21h-31m-27s",
+      "official_clip_id": "IPRL+7790ec0a+2023-06-30-21h-31m-27s-30:41",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-06-30-21h-31m-27s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-06-30-21h-31m-27s_flows-30:41"
+    },
+    {
+      "clip_key": "45:56",
+      "episode_id": "IPRL+7790ec0a+2023-06-30-21h-31m-27s",
+      "official_clip_id": "IPRL+7790ec0a+2023-06-30-21h-31m-27s-45:56",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-06-30-21h-31m-27s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-06-30-21h-31m-27s_flows-45:56"
+    },
+    {
+      "clip_key": "55:66",
+      "episode_id": "IPRL+7790ec0a+2023-06-30-21h-31m-27s",
+      "official_clip_id": "IPRL+7790ec0a+2023-06-30-21h-31m-27s-55:66",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-06-30-21h-31m-27s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-06-30-21h-31m-27s_flows-55:66"
+    },
+    {
+      "clip_key": "60:71",
+      "episode_id": "IPRL+7790ec0a+2023-06-30-21h-31m-27s",
+      "official_clip_id": "IPRL+7790ec0a+2023-06-30-21h-31m-27s-60:71",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-06-30-21h-31m-27s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-06-30-21h-31m-27s_flows-60:71"
+    },
+    {
+      "clip_key": "85:96",
+      "episode_id": "IPRL+7790ec0a+2023-06-30-21h-31m-27s",
+      "official_clip_id": "IPRL+7790ec0a+2023-06-30-21h-31m-27s-85:96",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-06-30-21h-31m-27s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+7790ec0a+2023-06-30-21h-31m-27s_flows-85:96"
+    },
+    {
+      "clip_key": "40:51",
+      "episode_id": "IPRL+edf28ef3+2023-12-18-19h-06m-24s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-18-19h-06m-24s-40:51",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-19h-06m-24s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-18-19h-06m-24s_flows-40:51"
+    },
+    {
+      "clip_key": "90:101",
+      "episode_id": "IPRL+edf28ef3+2023-12-18-19h-06m-24s",
+      "official_clip_id": "IPRL+edf28ef3+2023-12-18-19h-06m-24s-90:101",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-19h-06m-24s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IPRL+edf28ef3+2023-12-18-19h-06m-24s_flows-90:101"
+    },
+    {
+      "clip_key": "10:21",
+      "episode_id": "IRIS+7dfa2da3+2023-05-22-15h-44m-35s",
+      "official_clip_id": "IRIS+7dfa2da3+2023-05-22-15h-44m-35s-10:21",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+7dfa2da3+2023-05-22-15h-44m-35s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+7dfa2da3+2023-05-22-15h-44m-35s_flows-10:21"
+    },
+    {
+      "clip_key": "40:51",
+      "episode_id": "IRIS+7dfa2da3+2023-05-22-15h-44m-35s",
+      "official_clip_id": "IRIS+7dfa2da3+2023-05-22-15h-44m-35s-40:51",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+7dfa2da3+2023-05-22-15h-44m-35s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+7dfa2da3+2023-05-22-15h-44m-35s_flows-40:51"
+    },
+    {
+      "clip_key": "80:91",
+      "episode_id": "IRIS+7dfa2da3+2023-05-22-15h-44m-35s",
+      "official_clip_id": "IRIS+7dfa2da3+2023-05-22-15h-44m-35s-80:91",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+7dfa2da3+2023-05-22-15h-44m-35s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+7dfa2da3+2023-05-22-15h-44m-35s_flows-80:91"
+    },
+    {
+      "clip_key": "110:121",
+      "episode_id": "IRIS+7dfa2da3+2023-05-22-15h-44m-35s",
+      "official_clip_id": "IRIS+7dfa2da3+2023-05-22-15h-44m-35s-110:121",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+7dfa2da3+2023-05-22-15h-44m-35s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+7dfa2da3+2023-05-22-15h-44m-35s_flows-110:121"
+    },
+    {
+      "clip_key": "125:136",
+      "episode_id": "IRIS+7dfa2da3+2023-05-22-15h-44m-35s",
+      "official_clip_id": "IRIS+7dfa2da3+2023-05-22-15h-44m-35s-125:136",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+7dfa2da3+2023-05-22-15h-44m-35s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+7dfa2da3+2023-05-22-15h-44m-35s_flows-125:136"
+    },
+    {
+      "clip_key": "220:231",
+      "episode_id": "IRIS+7dfa2da3+2023-05-22-15h-44m-35s",
+      "official_clip_id": "IRIS+7dfa2da3+2023-05-22-15h-44m-35s-220:231",
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+7dfa2da3+2023-05-22-15h-44m-35s_flows.h5",
+      "source_shard": "shard-000282",
+      "wds_key": "IRIS+7dfa2da3+2023-05-22-15h-44m-35s_flows-220:231"
+    }
+  ],
+  "val_episode_count": 5,
+  "val_episodes": [
+    "IPRL+7790ec0a+2023-04-19-19h-28m-59s",
+    "IPRL+7790ec0a+2023-05-05-16h-55m-28s",
+    "IPRL+7790ec0a+2023-06-30-21h-31m-27s",
+    "IPRL+edf28ef3+2023-12-18-19h-06m-24s",
+    "IRIS+7dfa2da3+2023-05-22-15h-44m-35s"
+  ]
+}
