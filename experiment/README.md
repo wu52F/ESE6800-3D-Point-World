@@ -17,7 +17,4 @@ Project-owned Python implementations; high-level architecture lives in [`../docs
 | `factorized_inference.py` | **Stage A / C** | One-time visual/static projection cache (`ObservationCache`, plus silhouette-imputed $O(1)$ `DINOv3` affinity graph & stratified voxel map) and `BF16` batched $K$-action rollout with aligned per-candidate voxel grids |
 | `token_merger.py` | **Stage B** | Zero-shot multi-resolution foreground retention + coarse background Super-Token pooling/unpooling with origin-locked `grid_coord` |
 | `salience_router.py` | **Stage C** | Calibrated `14.3K`-param bottlenecked residual scorer `SalienceRouterMLP` + parameter-free `DINOv3` cosine affinity propagation + `8.5 cm` voxel-stratified foreground allocation |
-
-## Planned Modules (Stage D)
-
-- `distillation.py` (Stage D): Teacher–student mixed-resolution PTv3 adaptation on the episode-disjoint training split.
+| `distillation.py` | **Stage D** | Zero-latency mixed-resolution Teacher–Student `PTv3` self-distillation (`DifferentiableSparseCoalesce` + L2-SP anchoring over `0.37%` of `PTv3` params) |
