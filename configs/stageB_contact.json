@@ -1,0 +1,29 @@
+{
+  "stage": "stageB_contact_kinematic_state",
+  "seed": 42,
+  "checkpoint_variant": "small",
+  "freeze_dinov3": true,
+  "freeze_ptv3_backbone": true,
+  "normal_svd_knn": 16,
+  "contact_history": {
+    "trailing_steps": 4,
+    "comotion_tau_m": 0.02,
+    "latch_radius_m": 0.04,
+    "hidden_dim": 128,
+    "zero_init_residual_gate": true
+  },
+  "ablations": [
+    "kinematic_advection_only",
+    "naive_newton_velocity_v10",
+    "svd_normals_plus_contact_history"
+  ],
+  "training": {
+    "split": "pure_train",
+    "epochs": 12,
+    "lr": 0.0005,
+    "weight_decay": 0.0001,
+    "bf16_autocast": true
+  },
+  "checkpoint_out": "checkpoints/stageB/contact_history_adapter.pt",
+  "output_summary": "results/stageB/contact_kinematic_eval.json"
+}

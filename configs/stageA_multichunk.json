@@ -1,0 +1,23 @@
+{
+  "stage": "stageA_multichunk_diagnosis",
+  "seed": 42,
+  "checkpoint_variant": "small",
+  "dataset_lock": "configs/multichunk_dataset.lock.json",
+  "horizons_steps": [10, 20, 30, 40],
+  "num_chunks_eval": [1, 2, 3, 4],
+  "stitch_match_radius_m": 0.015,
+  "active_mover_threshold_m": 0.015,
+  "use_expert_confidence_mask": true,
+  "advection_modes": [
+    "truncated_hold_10",
+    "zero_shot_stale_raw_features",
+    "zero_shot_kinematic_advection",
+    "oracle_fresh_camera_upper_bound"
+  ],
+  "metrics": [
+    "stitched_mover_l2_cm",
+    "bidirectional_chamfer_cm",
+    "boundary_velocity_cosine"
+  ],
+  "output_summary": "results/stageA/multichunk_diagnosis.json"
+}

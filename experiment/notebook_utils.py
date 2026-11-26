@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 def find_project_root(start: Path | None = None) -> Path:
     """Locate the repository root containing ``configs/upstream.lock.json``."""
     base = (start or Path.cwd()).resolve()
-    candidates = [base, *base.parents, base / "ese6800-3DPointWorld"]
+    candidates = [base, *base.parents]
     root = next((p for p in candidates if (p / "configs/upstream.lock.json").is_file()), None)
     if root is None:
         raise FileNotFoundError("Could not locate repository root containing configs/upstream.lock.json.")

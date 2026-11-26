@@ -85,3 +85,32 @@ def select_query_indices(distances, count=256, near_count=192, near_radius=0.1, 
         raise InsufficientPointsError(f"Query set needs {count} points, but the pool contains {distances.numel()}")
     indices = torch.arange(distances.numel(), device=distances.device, dtype=torch.long)
     return _sample_strata(indices, distances, count, near_count, near_radius, generator).sort().values
+
+
+@torch.no_grad()
+def compute_min_dist_to_robot_chunked(scene_points, robot_flows, robot_exists=None, chunk_size=2048):
+    """Compute exact minimum 3D Euclidean distance from each scene point to any valid robot point across time.
+
+    Args:
+        scene_points: (N, 3) floating-point scene coordinates.
+        robot_flows: (T, Nr, 3) or (M, 3) floating-point robot surface coordinates.
+        robot_exists: Optional boolean mask matching robot_flows.shape[:-1].
+        chunk_size: Scene-point chunk size for bounded memory usage.
+    """
+    if not isinstance(scene_points, torch.Tensor) or scene_points.ndim != 2 or scene_points.shape[1] != 3:
+        raise ValueError("scene_points must have shape [N, 3]")
+    chunk_size = _integer(chunk_size, "chunk_size", minimum=1)
+    if robot_exists is not None:
+        robot_flat = robot_flows[robot_exists].reshape(-1, 3)
+    else:
+        robot_flat = robot_flows.reshape(-1, 3)
+    if robot_flat.numel() == 0:
+        raise ValueError("robot_flows contains no valid points")
+    s_f = scene_points.float()
+    r_f = robot_flat.float()
+    mins = []
+    for start in range(0, s_f.shape[0], chunk_size):
+        d = torch.cdist(s_f[start : start + chunk_size], r_f)
+        mins.append(d.min(dim=1).values)
+    return torch.cat(mins, dim=0) if mins else s_f.new_zeros((0,))
+

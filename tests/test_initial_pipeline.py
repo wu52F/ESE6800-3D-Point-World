@@ -16,9 +16,8 @@ sys.path[:0] = [str(ROOT), str(ROOT / "PointWorld")]
 from dataset_components import pipeline
 from dataset_components.collate import custom_collate_fn
 from experiment.evaluate import query_targets, score_queries
-from experiment.point_budget_allocator import allocate_point_budget, compute_min_dist_to_robot_chunked
 from experiment.pointworld_adapter import initial_observation_pipeline, model_inputs
-from experiment.query_points import select_query_indices
+from experiment.query_points import compute_min_dist_to_robot_chunked, select_query_indices
 
 
 def sample_fixture():
@@ -116,18 +115,13 @@ class InitialPipelineTests(unittest.TestCase):
             scene, robot = batch["scene_flows"][0, 0], batch["robot_flows"][0]
             distances = compute_min_dist_to_robot_chunked(scene, robot, chunk_size=7)
             queries = select_query_indices(distances, count=8, near_count=6)
-            selected.append((queries, {
-                mode: allocate_point_budget(scene, robot, queries, .5, mode, distances=distances)
-                for mode in ("uniform", "action_hard", "action_soft_exp")
-            }))
-        self.assertTrue(torch.equal(selected[0][0], selected[1][0]))
-        for mode in selected[0][1]:
-            self.assertTrue(torch.equal(selected[0][1][mode], selected[1][1][mode]), mode)
+            selected.append(queries)
+        self.assertTrue(torch.equal(selected[0], selected[1]))
         # Scoring may use future labels, while selection and model inputs cannot.
         for batch in (first, second):
             batch["scene_filter_mask"] = torch.ones_like(batch["scene_exists"])
-        target, eligible = query_targets(first, selected[0][0])
-        changed_target, changed_eligible = query_targets(second, selected[1][0])
+        target, eligible = query_targets(first, selected[0])
+        changed_target, changed_eligible = query_targets(second, selected[1])
         self.assertEqual(target.shape, (10, 8, 3))
         self.assertTrue(eligible.any().item())
         self.assertFalse(changed_eligible.any().item())

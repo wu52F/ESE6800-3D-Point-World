@@ -1,0 +1,35 @@
+{
+  "stage": "stageC_recurrent_unrolled_rollout",
+  "seed": 42,
+  "checkpoint_variant": "small",
+  "predictor_dim": 128,
+  "recurrent_fusion": {
+    "cell_type": "gru_gated_residual",
+    "source_tensor": "padded_scene_feat",
+    "zero_init_gate_bias": -3.0
+  },
+  "ptv3_lightweight_adaptation": {
+    "unfreeze_norm_and_film": true,
+    "lora_rank": 8,
+    "l2_sp_anchor_weight": 0.001
+  },
+  "unrolled_rollout_training": {
+    "unroll_chunks": 3,
+    "detach_interchunk_coordinates": true,
+    "differentiable_latent_backprop": true,
+    "snap_back_target": true,
+    "scheduled_sampling_start_prob": 0.0,
+    "scheduled_sampling_end_prob": 1.0,
+    "epochs": 12,
+    "lr": 0.0002
+  },
+  "deconfounded_control": {
+    "name": "single_chunk_ft_zero_shot_ar",
+    "match_trainable_params": true,
+    "match_train_episodes_and_steps": true,
+    "unroll_chunks": 1
+  },
+  "checkpoint_out": "checkpoints/stageC/recurrent_multichunk_adapter.pt",
+  "control_checkpoint_out": "checkpoints/stageC/single_chunk_ft_control.pt",
+  "output_summary": "results/stageC/recurrent_rollout_eval.json"
+}

@@ -1,0 +1,35 @@
+{
+  "stage": "stageD_diffusion_policy_reranking",
+  "seed": 42,
+  "action_supplier": {
+    "architecture": "conditional_1d_unet_diffusion_policy",
+    "observation_conditioning": [
+      "external_dinov3_spatial_pool",
+      "scene_point_cloud_summary",
+      "initial_joint_positions_7d",
+      "initial_gripper_state_1d"
+    ],
+    "action_dim": 8,
+    "horizon_steps": 30,
+    "train_diffusion_steps": 100,
+    "ddim_inference_steps": 16,
+    "num_candidates_K": 16,
+    "epochs": 40,
+    "lr": 0.0003
+  },
+  "rerankers_compared": [
+    "diffusion_policy_pass_at_1",
+    "single_chunk_myopic_h10",
+    "pretrained_zero_shot_3chunk_ar_h30",
+    "single_chunk_ft_3chunk_ar_h30",
+    "ours_recurrent_contact_3chunk_ar_h30"
+  ],
+  "evaluation_metrics": [
+    "top1_ee_trajectory_l2_cm",
+    "top1_joint_l2_rad",
+    "candidate_spearman_rho",
+    "top3_recall_rate"
+  ],
+  "policy_checkpoint_out": "checkpoints/stageD/droid_unet_diffusion_policy.pt",
+  "output_summary": "results/stageD/policy_reranking_eval.json"
+}

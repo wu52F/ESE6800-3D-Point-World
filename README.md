@@ -1,20 +1,20 @@
-# Efficient PointWorld Inference
+# Long-Horizon 3D World Modeling & Policy Reranking with PointWorld
 
-Research repository studying inference-time optimization for pretrained [**PointWorld**](https://github.com/NVlabs/PointWorld) without degrading manipulation contact dynamics.
+Research repository investigating **multi-chunk autoregressive 3D point-flow rollout (`20–40` steps)** and **test-time `Best-of-K` Diffusion Policy reranking** on top of pretrained [**PointWorld**](https://github.com/NVlabs/PointWorld).
 
-**Start with the [project overview notebook](docs/overview.ipynb).** It presents the system comparison and module topology diagrams, summarizes verified baselines and hardware roofline findings, and links to stage-by-stage execution notebooks under [`notebooks/`](notebooks/). All notebook code cells are read-only and rely solely on the Python standard library to display saved records from [`configs/`](configs/) and [`results/`](results/).
+**Start with the [project overview notebook](docs/overview.ipynb).** It presents the system comparison and module topology diagrams, explains the root causes of open-loop autoregressive rollout drift in quasi-static manipulation, details the de-confounded scientific controls, and links to stage-by-stage workbooks under [`notebooks/`](notebooks/). All notebook display cells rely solely on the Python standard library to inspect saved records under [`configs/`](configs/) and [`results/`](results/).
 
 ## Project Structure
 
 | Location | Purpose |
 | --- | --- |
-| [Overview notebook](docs/overview.ipynb) | System topology, verified evidence summary, and stage navigation hub |
-| [Stage notebooks](notebooks/) | Detailed per-stage guides, implementation checklists, and outcome tables (`00`–`04`) |
-| [Experiment code](experiment/) · [scripts](scripts/) · [tests](tests/) | Core Python modules, CLI runners, plotting tools, and validation tests |
-| [Configurations](configs/) · [splits](configs/splits/) | Pinned upstream revisions, checkpoint hashes, DROID subset lock, and disjoint episode splits |
+| [Overview notebook](docs/overview.ipynb) | System topology, physical problem formulation, scientific controls, and stage roadmap |
+| [Stage notebooks](notebooks/) | Interactive per-stage guides, configuration/training/evaluation panels, and outcome tables (`00`–`04`) |
+| [Experiment code](experiment/) · [scripts](scripts/) · [tests](tests/) | Python modules, dataset & training CLI runners, topology plotting tools, and unit tests |
+| [Configurations](configs/) · [splits](configs/splits/) | Pinned upstream revisions, checkpoint hashes, 8-shard multi-lab DROID lock, and episode-disjoint splits |
 | [Results](results/) · [report](report/) | Promoted JSON summaries, figures, tables, and technical writeup assets |
 | [Patches](patches/) | Reviewed patches if upstream checkout edits are ever required |
 
 ## Local Runtime Directories
 
-`PointWorld/`, `PointWorld-data/`, `.venv/`, `checkpoints/`, `data/`, `outputs/`, `logs/`, and `cache/` are local and git-ignored. Run `bash scripts/init_workspace.sh` to recreate empty runtime directories, and follow [Setup](docs/overview.ipynb#setup) in the overview notebook to populate upstream checkouts and verified weights.
+`PointWorld/`, `PointWorld-data/`, `.venv/`, `checkpoints/`, `data/`, `outputs/`, `logs/`, and `cache/` are local and git-ignored. Run `bash scripts/init_workspace.sh` to create empty runtime directories, and follow [Setup](docs/overview.ipynb#setup) in the overview notebook to populate upstream checkouts, verified weights, and multi-lab DROID data shards.

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Generate clean, math-formatted PNG architecture topology figures under docs/.
+"""Generate publication-grade PNG architecture topology figures under docs/.
 
 Outputs:
-    docs/topology_comparison.png      -- High-level side-by-side comparison (Original vs. Co-Designed)
-    docs/topology_modules_detail.png  -- Detailed data flow inside Stages A, B, C, and D
+    docs/topology_comparison.png      -- Original Zero-Shot Multi-Chunk AR vs. Our Recurrent Contact-Aware Rollout & Reranker
+    docs/topology_modules_detail.png  -- Detailed data flow across Stages A, B, C, and D
 
 Usage:
     MPLCONFIGDIR=/tmp/mpl .venv/bin/python scripts/plot_architecture_topology.py
@@ -24,19 +24,7 @@ OUT_COMP = ROOT / "docs" / "topology_comparison.png"
 OUT_DETAIL = ROOT / "docs" / "topology_modules_detail.png"
 
 
-def draw_zone(
-    ax,
-    x: float,
-    y: float,
-    w: float,
-    h: float,
-    title: str,
-    subtitle: str,
-    bg: str,
-    border: str,
-    title_size: float = 10.0,
-    sub_size: float = 8.1,
-):
+def draw_zone(ax, x, y, w, h, title, subtitle, bg, border, title_size=10.5, sub_size=8.4):
     zone = FancyBboxPatch(
         (x, y),
         w,
@@ -44,14 +32,14 @@ def draw_zone(
         boxstyle="round,pad=0.02,rounding_size=0.18",
         facecolor=bg,
         edgecolor=border,
-        linewidth=1.5,
+        linewidth=1.6,
         linestyle="--",
         zorder=1,
     )
     ax.add_patch(zone)
     ax.text(
-        x + 0.22,
-        y + h - 0.26,
+        x + 0.24,
+        y + h - 0.27,
         title,
         ha="left",
         va="center",
@@ -62,8 +50,8 @@ def draw_zone(
     )
     if subtitle:
         ax.text(
-            x + 0.22,
-            y + h - 0.54,
+            x + 0.24,
+            y + h - 0.56,
             subtitle,
             ha="left",
             va="center",
@@ -75,39 +63,36 @@ def draw_zone(
 
 def draw_box(
     ax,
-    x: float,
-    y: float,
-    w: float,
-    h: float,
-    title: str,
-    body: str = "",
-    facecolor: str = "#FFFFFF",
-    edgecolor: str = "#334155",
-    title_color: str = "#0F172A",
-    body_color: str = "#334155",
-    lw: float = 1.5,
-    linestyle: str = "-",
-    badge: str | None = None,
-    badge_bg: str = "#1E293B",
-    title_size: float = 9.4,
-    body_size: float = 8.0,
-    title_y_frac: float = 0.72,
-    body_y_frac: float = 0.32,
+    x,
+    y,
+    w,
+    h,
+    title,
+    body="",
+    facecolor="#FFFFFF",
+    edgecolor="#334155",
+    title_color="#0F172A",
+    body_color="#334155",
+    lw=1.5,
+    badge=None,
+    badge_bg="#1E293B",
+    title_size=9.2,
+    body_size=7.9,
+    title_y_frac=0.70,
+    body_y_frac=0.31,
 ):
-    patch = FancyBboxPatch(
+    box = FancyBboxPatch(
         (x, y),
         w,
         h,
-        boxstyle="round,pad=0.02,rounding_size=0.12",
+        boxstyle="round,pad=0.02,rounding_size=0.13",
         facecolor=facecolor,
         edgecolor=edgecolor,
         linewidth=lw,
-        linestyle=linestyle,
         zorder=3,
     )
-    ax.add_patch(patch)
-
-    if title and body:
+    ax.add_patch(box)
+    if body:
         ax.text(
             x + w / 2,
             y + h * title_y_frac,
@@ -117,24 +102,11 @@ def draw_box(
             fontsize=title_size,
             fontweight="bold",
             color=title_color,
-            linespacing=1.18,
             zorder=4,
         )
         ax.text(
             x + w / 2,
             y + h * body_y_frac,
-            body,
-            ha="center",
-            va="center",
-            fontsize=body_size,
-            color=body_color,
-            linespacing=1.28,
-            zorder=4,
-        )
-    elif body:
-        ax.text(
-            x + w / 2,
-            y + h / 2,
             body,
             ha="center",
             va="center",
@@ -153,22 +125,18 @@ def draw_box(
             fontsize=title_size,
             fontweight="bold",
             color=title_color,
-            linespacing=1.2,
             zorder=4,
         )
-
     if badge:
-        # Strip math delimiters for approximate width calculation
-        plain = badge.replace("$", "").replace("\\mathbf{", "").replace("\\mathrm{", "").replace("}", "")
-        bw = max(len(plain) * 0.10 + 0.30, 1.05)
-        bh = 0.25
-        bx = x + w - bw - 0.10
-        by = y + h - bh * 0.52
+        bw = max(0.82, 0.11 * len(badge) + 0.24)
+        bh = 0.27
+        bx = x + w - bw - 0.08
+        by = y + h - bh / 2
         bpatch = FancyBboxPatch(
             (bx, by),
             bw,
             bh,
-            boxstyle="round,pad=0.01,rounding_size=0.07",
+            boxstyle="round,pad=0.01,rounding_size=0.08",
             facecolor=badge_bg,
             edgecolor="none",
             zorder=5,
@@ -180,584 +148,467 @@ def draw_box(
             badge,
             ha="center",
             va="center",
-            fontsize=6.9,
+            fontsize=7.0,
             fontweight="bold",
-            color="white",
+            color="#FFFFFF",
             zorder=6,
         )
 
 
 def draw_arrow(
     ax,
-    p1: tuple[float, float],
-    p2: tuple[float, float],
-    color: str = "#334155",
-    lw: float = 1.6,
-    rad: float = 0.0,
-    linestyle: str = "-",
-    label: str = "",
-    label_pos: tuple[float, float] | None = None,
-    label_size: float = 7.6,
+    p1,
+    p2,
+    color="#334155",
+    lw=1.6,
+    style="-|>",
+    rad=0.0,
+    linestyle="-",
+    label=None,
+    label_offset=(0.0, 0.16),
+    label_size=7.7,
 ):
-    arrow = FancyArrowPatch(
+    arr = FancyArrowPatch(
         p1,
         p2,
         connectionstyle=f"arc3,rad={rad}",
-        arrowstyle="-|>,head_length=6.0,head_width=3.8",
-        color=color,
+        arrowstyle=style,
+        mutation_scale=12,
         linewidth=lw,
         linestyle=linestyle,
-        zorder=6,
+        color=color,
+        zorder=4,
     )
-    ax.add_patch(arrow)
+    ax.add_patch(arr)
     if label:
-        lx, ly = label_pos if label_pos is not None else ((p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2 + 0.16)
+        mx = 0.5 * (p1[0] + p2[0]) + label_offset[0]
+        my = 0.5 * (p1[1] + p2[1]) + label_offset[1]
         ax.text(
-            lx,
-            ly,
+            mx,
+            my,
             label,
             ha="center",
             va="center",
             fontsize=label_size,
+            color=color,
             fontweight="bold",
-            color=color,
-            bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor=color, linewidth=0.6, alpha=0.97),
-            zorder=7,
+            bbox=dict(boxstyle="round,pad=0.12", facecolor="#FFFFFF", edgecolor="none", alpha=0.88),
+            zorder=6,
         )
 
 
-def draw_polyline_arrow(
-    ax,
-    pts: list[tuple[float, float]],
-    color: str = "#334155",
-    lw: float = 1.6,
-    linestyle: str = "-",
-    label: str = "",
-    label_pos: tuple[float, float] | None = None,
-    label_size: float = 7.6,
-):
-    for i in range(len(pts) - 2):
-        ax.plot(
-            [pts[i][0], pts[i + 1][0]],
-            [pts[i][1], pts[i + 1][1]],
-            color=color,
-            linewidth=lw,
-            linestyle=linestyle,
-            solid_capstyle="round",
-            zorder=5,
-        )
-    draw_arrow(
-        ax,
-        pts[-2],
-        pts[-1],
-        color=color,
-        lw=lw,
-        linestyle=linestyle,
-        label=label,
-        label_pos=label_pos,
-        label_size=label_size,
-    )
-
-
-def build_comparison_diagram():
-    """Figure 1: High-level comparison — Original PointWorld vs. Our Co-Designed Architecture."""
-    fig, ax = plt.subplots(figsize=(18.0, 9.6), dpi=300)
-    ax.set_xlim(0, 18.0)
-    ax.set_ylim(0, 9.6)
+def build_comparison_figure() -> None:
+    fig, ax = plt.subplots(figsize=(16.5, 9.4), dpi=220)
+    ax.set_xlim(0, 16.5)
+    ax.set_ylim(0, 9.4)
     ax.axis("off")
-    fig.patch.set_facecolor("white")
 
-    # Header
     ax.text(
-        9.0,
-        9.22,
-        "PointWorld Inference Architecture: Original Baseline vs. Our Co-Designed System",
+        8.25,
+        9.08,
+        "System Topology: Original Zero-Shot Autoregressive PointWorld vs. Recurrent Contact-Aware Rollout & Reranking",
         ha="center",
         va="center",
-        fontsize=14.0,
+        fontsize=12.6,
         fontweight="bold",
         color="#0F172A",
     )
-    ax.text(
-        9.0,
-        8.84,
-        r"Evaluating $K$ candidate actions from one $t=0$ observation: neutral gray blocks stay untouched; colored blocks show our replacements",
-        ha="center",
-        va="center",
-        fontsize=9.4,
-        color="#475569",
-    )
 
-    # =========================================================================
-    # TOP ROW: ORIGINAL PRETRAINED POINTWORLD (y = 5.10 .. 8.35)
-    # =========================================================================
+    # Top Zone: Original PointWorld Zero-Shot Multi-Chunk AR
     draw_zone(
-        ax, 0.30, 5.15, 17.40, 3.25,
-        r"ORIGINAL PRETRAINED POINTWORLD  (Sequential Rollout: $K$ Separate Passes, Batch = 1)",
-        r"Bottleneck 1: Re-runs 303M DINOv3 $K$ times on identical RGB frames   |   Bottleneck 2: Runs 3D U-Net one action at a time over all $\sim$10k fine points",
-        bg="#F8FAFC", border="#64748B",
+        ax,
+        0.25,
+        5.15,
+        16.0,
+        3.55,
+        "A. Original Pretrained PointWorld — Memoryless Zero-Shot Multi-Chunk Rollout (Trained Single-Chunk T = 10)",
+        "Chains 10-step chunks without recurrent state or contact history; drift snowballs across 20 -> 30 -> 40 steps when no intermediate RGB-D exists.",
+        bg="#FFF8F6",
+        border="#B91C1C",
     )
 
-    # Box 1: Inputs (x=0.55..3.35)
     draw_box(
-        ax, 0.55, 5.50, 2.85, 1.95,
-        r"Inputs at $t=0$",
-        r"• RGB-D views + $\mathbf{S}_0$ ($M_0$ pts)" + "\n"
-        r"• $K$ candidate robot" + "\n"
-        r"  trajectories $\mathbf{A}^{(1 \dots K)}$" + "\n"
-        r"  (full arm, ~2,100 pts/action)",
-        facecolor="#F1F5F9", edgecolor="#64748B",
-        title_y_frac=0.80, body_y_frac=0.38,
+        ax,
+        0.55,
+        5.55,
+        2.55,
+        2.15,
+        "Initial Capture ($t = 0$)",
+        "External RGB-D $I_0, D_0$\n3D Scene Cloud $\\mathcal{P}_0$\n30-Step Actions $\\mathcal{R}_{0:30}$",
+        facecolor="#F8FAFC",
+        edgecolor="#64748B",
     )
-
-    # Box 2: DINOv3 x K (x=3.85..7.10)
     draw_box(
-        ax, 3.85, 5.50, 3.30, 1.95,
-        r"2D Visual Encoder ($\times K$)",
-        r"Frozen DINOv3 ViT-L/16 (85.6%)" + "\n"
-        r"+ 3D-to-2D projection" + "\n"
-        r"Repeated $K$ times sequentially" + "\n"
-        r"Cost: $O(K)$ redundant passes",
-        facecolor="#FEE2E2", edgecolor="#DC2626",
-        badge=r"WASTED $\times K$", badge_bg="#DC2626",
-        title_y_frac=0.78, body_y_frac=0.36,
+        ax,
+        3.50,
+        5.55,
+        2.65,
+        2.15,
+        "Chunk 1 ($t = 0 \\to 10$)",
+        "DINOv3 $\\mathbf{h}^{\\mathrm{vis}}_0$ + Raw $\\mathbf{f}_0$\nPTv3 Backbone ($D = 128$)\nPred $\\hat{\\mathcal{P}}_{10}$ (Err $\\approx 5.2$ cm)",
+        facecolor="#FFFFFF",
+        edgecolor="#475569",
     )
-
-    # Box 3: Uncompressed Scene Cloud (x=7.60..10.95)
     draw_box(
-        ax, 7.60, 5.50, 3.35, 1.95,
-        "Scene Point Representation",
-        r"All $\sim$10,000 fine ($1.5\,\mathrm{cm}$) pts" + "\n"
-        r"(95%–99% static tabletop/BG)" + "\n\n"
-        r"Naive distance drop creates holes",
-        facecolor="#FEF2F2", edgecolor="#DC2626",
-        badge="95% STATIC", badge_bg="#B91C1C",
-        title_y_frac=0.78, body_y_frac=0.36,
+        ax,
+        6.55,
+        5.55,
+        2.95,
+        2.15,
+        "Memoryless Handoff",
+        "Drops Latent State $\\mathbf{h}^{\\mathrm{lat}}_{10}$\nNo Contact/Latch Memory\nStale Normals $\\mathbf{n}_0$ & Drift $\\mathbf{e}_{10}$",
+        facecolor="#FEE2E2",
+        edgecolor="#DC2626",
+        title_color="#991B1B",
+        badge="BOTTLENECK",
+        badge_bg="#DC2626",
     )
-
-    # Box 4: PTv3 x K (x=11.40..14.95)
     draw_box(
-        ax, 11.40, 5.50, 3.55, 1.95,
-        r"3D Dynamics Backbone ($\times K$)",
-        r"PTv3 + SparseConv U-Net ($B=1$)" + "\n"
-        r"Called $K$ times in FP32/sequential" + "\n"
-        r"(Duplicate voxel hash jitter $\sim$4 cm)" + "\n"
-        r"Launch-bound: ~125 ms/action",
-        facecolor="#FEE2E2", edgecolor="#DC2626",
-        badge=r"SLOW $B=1$", badge_bg="#DC2626",
-        title_y_frac=0.78, body_y_frac=0.36,
+        ax,
+        9.90,
+        5.55,
+        2.80,
+        2.15,
+        "Chunks 2–3 ($t = 10 \\to 30$)",
+        "Re-runs Stateless PTv3\nGripper-Object Desync\n$\\hat{\\mathcal{P}}_{20}$ ($9.5$ cm) $\\to \\hat{\\mathcal{P}}_{30}$ ($12.4$ cm)",
+        facecolor="#FEF2F2",
+        edgecolor="#DC2626",
     )
-
-    # Box 5: Outputs (x=15.40..17.45)
     draw_box(
-        ax, 15.40, 5.50, 2.05, 1.95,
-        "Predicted Flow",
-        r"10-step 3D flow" + "\n"
-        r"$\Delta \widehat{\mathbf{X}}_{1:10}$" + "\n\n"
-        r"$K=8$: 864 ms" + "\n"
-        r"$K=16$: 1,974 ms",
-        facecolor="#F1F5F9", edgecolor="#64748B",
-        title_y_frac=0.78, body_y_frac=0.36,
+        ax,
+        13.10,
+        5.55,
+        2.90,
+        2.15,
+        "Long-Horizon Planning",
+        "30-Step Error $\\approx$ Zero-Motion\nNoisy Candidate Scoring\nDegrades Multi-Stage Ranking",
+        facecolor="#FEE2E2",
+        edgecolor="#991B1B",
+        title_color="#7F1D1D",
     )
 
-    draw_arrow(ax, (3.40, 6.48), (3.85, 6.48), color="#64748B")
-    draw_arrow(ax, (7.15, 6.48), (7.60, 6.48), color="#DC2626")
-    draw_arrow(ax, (10.95, 6.48), (11.40, 6.48), color="#DC2626")
-    draw_arrow(ax, (14.95, 6.48), (15.40, 6.48), color="#64748B")
+    draw_arrow(ax, (3.10, 6.62), (3.50, 6.62))
+    draw_arrow(ax, (6.15, 6.62), (6.55, 6.62), color="#DC2626", label="$\\hat{\\mathcal{P}}_{10}$ only")
+    draw_arrow(ax, (9.50, 6.62), (9.90, 6.62), color="#DC2626")
+    draw_arrow(ax, (12.70, 6.62), (13.10, 6.62), color="#991B1B")
 
-    # =========================================================================
-    # VERTICAL REPLACEMENT ARROWS IN MIDDLE CORRIDOR (y = 4.45 .. 5.15)
-    # =========================================================================
-    draw_arrow(
-        ax, (5.50, 5.15), (5.50, 4.40),
-        color="#1D4ED8", lw=1.8, linestyle="--",
-        label="Stage A replaces", label_pos=(5.50, 4.78),
-    )
-    draw_arrow(
-        ax, (9.28, 5.15), (9.28, 4.40),
-        color="#047857", lw=1.8, linestyle="--",
-        label="Stages B & C replace", label_pos=(9.28, 4.78),
-    )
-    draw_arrow(
-        ax, (13.18, 5.15), (13.18, 4.40),
-        color="#B45309", lw=1.8, linestyle="--",
-        label="Stages A & D upgrade", label_pos=(13.18, 4.78),
-    )
-
-    # =========================================================================
-    # BOTTOM ROW: OUR CO-DESIGNED ARCHITECTURE (y = 1.05 .. 4.40)
-    # =========================================================================
+    # Bottom Zone: Our Co-Designed System
     draw_zone(
-        ax, 0.30, 1.05, 17.40, 3.35,
-        r"OUR CO-DESIGNED ARCHITECTURE  (Stage A: $O(1)$ Visual Cache + $K$-Batching  |  Stages B–D: Router + Super-Token Merging + Distillation)",
-        r"Full-arm robot tokens stay 100% unpruned; only redundant 2D vision passes & dense static background points are compressed",
-        bg="#F0FDF4", border="#15803D",
+        ax,
+        0.25,
+        0.35,
+        16.0,
+        4.45,
+        "B. Proposed System — Contact-Aware Recurrent Multi-Chunk Rollout + Conditional Diffusion Policy Reranker",
+        "Preserves frozen DINOv3 visual semantics while carrying kinematic contact history & 128-D PTv3 latents across chunks for Best-of-K planning.",
+        bg="#F0FDF4",
+        border="#15803D",
     )
 
-    # Box 1: Same Inputs (gray = unchanged!)
     draw_box(
-        ax, 0.55, 1.40, 2.85, 2.00,
-        r"Same Inputs at $t=0$",
-        r"• Same RGB-D & $\mathbf{S}_0$" + "\n"
-        r"• Same $K$ trajectories" + "\n"
-        r"  $\mathbf{A}^{(1 \dots K)}$ (100% of" + "\n"
-        r"  full arm kept untouched)",
-        facecolor="#F1F5F9", edgecolor="#64748B",
-        badge="UNCHANGED", badge_bg="#64748B",
-        title_y_frac=0.78, body_y_frac=0.35,
+        ax,
+        0.55,
+        1.15,
+        2.55,
+        2.65,
+        "Scene & Action Proposals",
+        "External RGB-D $I_0$ (Once)\nDINOv3 $\\mathbf{h}^{\\mathrm{vis}}_0$ Cached\nDiffusion Policy ($K = 16$)\n$\\mathcal{A}^{(k)}_{0:30} \\rightarrow \\mathrm{FK}(\\mathcal{R}^{(k)}_{0:30})$",
+        facecolor="#EFF6FF",
+        edgecolor="#1D4ED8",
+        badge="STAGE D",
+        badge_bg="#1D4ED8",
     )
-
-    # Box 2: Stage A Visual Cache (Blue)
     draw_box(
-        ax, 3.85, 1.40, 3.30, 2.00,
-        r"[Stage A] Visual Cache ($\times 1$)",
-        r"Frozen DINOv3 + 3D projection" + "\n"
-        r"run ONCE per observation (~30 ms)" + "\n"
-        r"Caches $\mathbf{h}_{\mathrm{vis}}$; broadcasts to" + "\n"
-        r"all $K$ actions in parallel",
-        facecolor="#DBEAFE", edgecolor="#1D4ED8", lw=1.8,
-        badge=r"$O(1)$ IN $K$", badge_bg="#1D4ED8",
-        title_y_frac=0.78, body_y_frac=0.35,
+        ax,
+        3.50,
+        1.15,
+        2.75,
+        2.65,
+        "World-Frame Advection",
+        "Un-shift $\\mathcal{P}^{\\mathrm{w}} = \\mathcal{P}^{\\mathrm{c}} - \\mathbf{s}_m$\nAdvect $\\mathbf{h}^{\\mathrm{vis}}_0$ Without Camera\nRecompute $\\mathrm{dist2robot}_{10m}$\n$k$-NN SVD Normal $R_m \\mathbf{n}_{m-1}$",
+        facecolor="#ECFEFF",
+        edgecolor="#0E7490",
+        badge="STAGE A/B",
+        badge_bg="#0E7490",
     )
-
-    # Box 3: Stage B & C Multi-Res Router + Merger (Green)
     draw_box(
-        ax, 7.60, 1.40, 3.35, 2.00,
-        "[Stages B & C] Mixed-Res Cloud",
-        r"Router $g_\phi$ + DINO affinity keeps" + "\n"
-        r"active objects at fine $1.5\,\mathrm{cm}$;" + "\n"
-        r"merges static BG into $6$–$8\,\mathrm{cm}$" + "\n"
-        r"Super-Tokens (~75% fewer pts)",
-        facecolor="#D1FAE5", edgecolor="#047857", lw=1.8,
-        badge="NO HOLES", badge_bg="#047857",
-        title_y_frac=0.78, body_y_frac=0.35,
+        ax,
+        6.65,
+        1.15,
+        2.85,
+        2.65,
+        "Contact-Coupling State",
+        "Trailing Robot Proximity $d^{\\min}_i$\nCo-Motion $\\|\\Delta\\hat{\\mathbf{x}}_i - \\Delta\\mathbf{r}_{\\mathrm{nn}}\\|_2$\nGripper Latch Indicator $g_i$\nZero-Init Residual $\\mathbf{c}_{10m}$",
+        facecolor="#FEFCE8",
+        edgecolor="#B45309",
+        badge="STAGE B",
+        badge_bg="#B45309",
     )
-
-    # Box 4: Stage A & D Batched PTv3 (Amber)
     draw_box(
-        ax, 11.40, 1.40, 3.55, 2.00,
-        "[Stages A & D] Batched Backbone",
-        r"Deterministic coalesced PTv3" + "\n"
-        r"runs all $K$ actions together" + "\n"
-        r"in BF16 ($\mathrm{Batch} = K$)" + "\n"
-        r"+ Optional PTv3 self-distillation",
-        facecolor="#FEF3C7", edgecolor="#B45309", lw=1.8,
-        badge=r"BATCH = $K$", badge_bg="#B45309",
-        title_y_frac=0.78, body_y_frac=0.35,
+        ax,
+        9.90,
+        1.15,
+        2.95,
+        2.65,
+        "Recurrent Unrolled PTv3",
+        "Carry $\\mathbf{h}^{\\mathrm{lat}}_{10m} \\in \\mathbb{R}^{N_s \\times 128}$\nGRU Gate + Lightweight LoRA/FiLM\nDetached-Coord Rollout Loss\nSnap-Back $\\mathbf{X}^{\\mathrm{GT}}_{20} - \\mathrm{sg}(\\hat{\\mathbf{X}}_{10})$",
+        facecolor="#DCFCE7",
+        edgecolor="#15803D",
+        badge="STAGE C",
+        badge_bg="#15803D",
     )
-
-    # Box 5: Accelerated Outputs (Teal/Amber)
     draw_box(
-        ax, 15.40, 1.40, 2.05, 2.00,
-        "Fast Output Flow",
-        r"Unpooled $\Delta \widehat{\mathbf{X}}_{1:10}$" + "\n"
-        r"for all $K$ actions" + "\n\n"
-        r"$K=8$: 141 ms ($6.1\times$)" + "\n"
-        r"$K=16$: 191 ms ($10.3\times$)",
-        facecolor="#ECFDF5", edgecolor="#047857", lw=1.7,
-        badge=r"UP TO 10.3$\times$", badge_bg="#065F46",
-        title_y_frac=0.78, body_y_frac=0.35,
+        ax,
+        13.25,
+        1.15,
+        2.75,
+        2.65,
+        "Best-of-$K$ 3D Reranker",
+        "Rollout $K = 16$ Candidates\nto $H = 20 / 30 / 40$ Steps\n3D Goal Cost $\\mathcal{J}(\\hat{\\mathcal{P}}^{(k)}_H, \\mathcal{G})$\nSelect Optimal Action $k^*$",
+        facecolor="#EEF2FF",
+        edgecolor="#4338CA",
+        badge="STAGE D",
+        badge_bg="#4338CA",
     )
 
-    draw_arrow(ax, (3.40, 2.40), (3.85, 2.40), color="#1D4ED8")
-    draw_arrow(ax, (7.15, 2.40), (7.60, 2.40), color="#047857", label=r"$\mathbf{h}_{\mathrm{vis}}$", label_pos=(7.38, 2.75))
-    draw_arrow(ax, (10.95, 2.40), (11.40, 2.40), color="#B45309")
-    draw_arrow(ax, (14.95, 2.40), (15.40, 2.40), color="#047857")
-
-    # Legend / Bottom Note
-    ax.text(
-        9.0,
-        0.52,
-        r"Key Insight: At $B=1$, pruning scene points saves <1% runtime (118.7 $\rightarrow$ 117.9 ms) because 3D kernel launch overhead dominates. "
-        r"Combining Stage A ($O(1)$ visual cache + $K$-batching) with Stage B/C token compression unlocks $6.1\times$–$10.3\times$ planning speedup.",
-        ha="center",
-        va="center",
-        fontsize=8.6,
-        color="#1E293B",
-        bbox=dict(boxstyle="round,pad=0.38", facecolor="#F1F5F9", edgecolor="#94A3B8", linewidth=1.0),
+    draw_arrow(ax, (3.10, 2.48), (3.50, 2.48), color="#1D4ED8", label="$K$ trajs")
+    draw_arrow(ax, (6.25, 2.48), (6.65, 2.48), color="#0E7490")
+    draw_arrow(ax, (9.50, 2.48), (9.90, 2.48), color="#B45309", label="$+\\mathbf{c}_{10m}$")
+    draw_arrow(ax, (12.85, 2.48), (13.25, 2.48), color="#15803D", label="$\\hat{\\mathcal{P}}^{(k)}_{30}$")
+    # Recurrent loop arrow from Recurrent PTv3 back to Advection for next chunk m -> m+1
+    draw_arrow(
+        ax,
+        (11.35, 1.15),
+        (4.85, 1.15),
+        color="#15803D",
+        lw=1.8,
+        rad=-0.16,
+        label="Autoregressive Chunk Loop ($m = 1 \\to 2 \\to 3 \\to 4$): Advect $\\hat{\\mathcal{P}}_{10m}$ + Carry Latent $\\mathbf{h}^{\\mathrm{lat}}_{10m}$",
+        label_offset=(0.0, -0.46),
+        label_size=8.0,
     )
 
     OUT_COMP.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUT_COMP, dpi=300, bbox_inches="tight", facecolor="white")
+    fig.savefig(OUT_COMP, bbox_inches="tight", pad_inches=0.14)
     plt.close(fig)
-    print(f"Saved: {OUT_COMP}")
 
 
-def build_detail_diagram():
-    """Figure 2: Detailed data flow inside Stages A, B, C, and D with clean math notation."""
-    fig, ax = plt.subplots(figsize=(18.4, 11.4), dpi=300)
-    ax.set_xlim(0, 18.4)
-    ax.set_ylim(0, 11.4)
+def build_detail_figure() -> None:
+    fig, ax = plt.subplots(figsize=(16.5, 10.6), dpi=220)
+    ax.set_xlim(0, 16.5)
+    ax.set_ylim(0, 10.6)
     ax.axis("off")
-    fig.patch.set_facecolor("white")
 
-    # Title
     ax.text(
-        9.2,
-        11.02,
-        "Detailed Module Architecture & Data Flow (Stages A, B, C, and D)",
+        8.25,
+        10.28,
+        "Detailed Stage-by-Stage Module Architecture & Scientific Control Design (Stages A–D)",
         ha="center",
         va="center",
-        fontsize=13.8,
+        fontsize=12.6,
         fontweight="bold",
         color="#0F172A",
     )
-    ax.text(
-        9.2,
-        10.66,
-        r"Algebraic observation–action split (Stage A), hole-free Super-Token merging (Stage B), object-level salience routing (Stage C), and self-distillation (Stage D)",
-        ha="center",
-        va="center",
-        fontsize=9.1,
-        color="#475569",
-    )
 
-    # =========================================================================
-    # COLUMN 1: STAGE A — OBSERVATION-ACTION FACTORIZATION (x = 0.30 .. 5.20)
-    # =========================================================================
+    # Quadrant 1 (Top-Left): Stage A
     draw_zone(
-        ax, 0.30, 4.55, 4.90, 5.70,
-        "STAGE A · Observation–Action Split",
-        r"Lossless separation of $t=0$ vision from $K$ actions",
-        bg="#EFF6FF", border="#1D4ED8",
-    )
-
-    draw_box(
-        ax, 0.55, 8.35, 4.40, 1.15,
-        r"1. $t=0$ Multi-View RGB-D & Pool $\mathbf{S}_0$",
-        r"2 camera views ($180 \times 320$) + initial bounds filter" + "\n"
-        r"Yields leak-free initial scene pool $\mathbf{S}_0$ ($M_0 \leq 12\text{k}$ pts)",
-        facecolor="#DBEAFE", edgecolor="#2563EB",
-    )
-
-    draw_box(
-        ax, 0.55, 6.68, 4.40, 1.25,
-        r"2. One-Time Visual Encoding ($\sim$30 ms)",
-        r"Frozen DINOv3 (303.2M) + 3D$\rightarrow$2D projection" + "\n"
-        r"Caches visual embedding $\mathbf{h}_{\mathrm{vis}} \in \mathbb{R}^{1 \times M_0 \times 128}$" + "\n"
-        r"and static geometry projection $\mathbf{W}_{\mathrm{stat}} \mathbf{f}_{\mathrm{stat}}$",
-        facecolor="#FFFFFF", edgecolor="#1D4ED8", lw=1.7,
-        badge=r"RUN ONCE", badge_bg="#1D4ED8",
-        title_y_frac=0.76, body_y_frac=0.33,
-    )
-
-    draw_box(
-        ax, 0.55, 4.82, 4.40, 1.40,
-        r"3. Per-Action Kinematics Delta ($K$ Actions)",
-        r"Full-arm trajectories $\mathbf{A}^{(1 \dots K)}$ ($T=11$, ~2,100 pts/act)" + "\n"
-        r"Computes distance to robot & gripper state $\mathbf{f}_{\mathrm{act}}^{(k)}$" + "\n"
-        r"Fuses: $\mathbf{h}_i^{(k)} = \phi(\mathbf{h}_{\mathrm{vis}, i},\; \mathbf{W}_{\mathrm{act}} \mathbf{f}_{\mathrm{act}, i}^{(k)})$",
-        facecolor="#DBEAFE", edgecolor="#1E40AF", lw=1.7,
-        badge="100% ARM KEPT", badge_bg="#059669",
-        title_y_frac=0.77, body_y_frac=0.33,
-    )
-
-    draw_arrow(ax, (2.75, 8.35), (2.75, 7.93), color="#1D4ED8")
-    draw_arrow(ax, (2.75, 6.68), (2.75, 6.22), color="#1D4ED8")
-
-    # =========================================================================
-    # COLUMN 2: STAGE C & STAGE B — ROUTING & MERGING (x = 5.75 .. 12.15)
-    # =========================================================================
-    draw_zone(
-        ax, 5.75, 4.55, 6.40, 5.70,
-        "STAGES C & B · Salience Routing & Multi-Res Merging",
-        r"Stage B tests merging alone; Stage C adds learnable object routing",
-        bg="#ECFDF5", border="#047857",
-    )
-
-    draw_box(
-        ax, 6.00, 8.05, 5.90, 1.45,
-        r"[Stage C] Learnable Salience Router $g_\phi$ (~33K params)",
-        r"• Lightweight 2-layer MLP reads fused features $\mathbf{h}_i^{(k)} \in \mathbb{R}^{128}$" + "\n"
-        r"  (jointly sees DINOv3 object semantics + future robot trajectory)" + "\n"
-        r"• Outputs interaction probability $s_i = \sigma(g_\phi(\mathbf{h}_i^{(k)})) \in [0, 1]$",
-        facecolor="#FFFFFF", edgecolor="#047857", lw=1.7,
-        badge="< 0.2 ms", badge_bg="#047857",
-        title_y_frac=0.77, body_y_frac=0.33,
-    )
-
-    draw_box(
-        ax, 6.00, 6.42, 5.90, 1.25,
-        "[Stage C] 1-Hop DINOv3 Cosine Affinity Propagation",
-        r"Propagates salience across locally connected surfaces with high" + "\n"
-        r"DINOv3 similarity: $\tilde{s}_i = \max\!\left(s_i,\; \max_{j \in \mathcal{N}(i)}\; \cos(\mathbf{v}_i, \mathbf{v}_j)\, s_j\right)$" + "\n"
-        r"Covers entire rigid objects & tools even > 60 cm from gripper",
-        facecolor="#FFFFFF", edgecolor="#047857", lw=1.6,
-        badge="PARAM-FREE", badge_bg="#0F766E",
-        title_y_frac=0.77, body_y_frac=0.32,
-    )
-
-    draw_box(
-        ax, 6.00, 4.82, 5.90, 1.25,
-        "[Stage B] Multi-Resolution Super-Token Merger",
-        r"• Fine Foreground ($\tilde{s}_i$ top-$k$ + shared $\mathcal{Q}$): keep native $1.5\,\mathrm{cm}$ pts" + "\n"
-        r"• Static Tabletop / Far BG: mean-pool into $6$–$8\,\mathrm{cm}$ Super-Tokens" + "\n"
-        r"Preserves spatial bounds & obstacle volume with ~75% fewer tokens",
-        facecolor="#A7F3D0", edgecolor="#065F46", lw=1.8,
-        badge="HOLE-FREE", badge_bg="#065F46",
-        title_y_frac=0.77, body_y_frac=0.32,
-    )
-
-    # Connect Stage A -> Stage C -> Stage B
-    draw_polyline_arrow(
         ax,
-        [(4.95, 5.52), (5.34, 5.52), (5.34, 8.92), (6.00, 8.92)],
-        color="#1E40AF", lw=1.7,
-        label=r"$\mathbf{h}^{(k)}$", label_pos=(5.34, 7.20),
+        0.25,
+        5.45,
+        7.85,
+        4.50,
+        "Stage A — Multi-Lab Benchmark & Zero-Shot Advection Diagnosis",
+        "8 DROID shards (13 labs) | Official test split + expert_confidence + 3D Chamfer",
+        bg="#F8FAFC",
+        border="#0E7490",
     )
-    draw_arrow(ax, (8.95, 8.05), (8.95, 7.67), color="#047857")
-    draw_arrow(ax, (8.95, 6.42), (8.95, 6.07), color="#047857")
-
-    # =========================================================================
-    # COLUMN 3: STAGE A/D — BATCHED 3D BACKBONE (x = 12.70 .. 18.10)
-    # =========================================================================
-    draw_zone(
-        ax, 12.70, 4.55, 5.40, 5.70,
-        "STAGES A & D · Batched 3D Dynamics Backbone",
-        r"Deterministic sparse convolution + BF16 $K$-action batching",
-        bg="#FFFBEB", border="#B45309",
-    )
-
     draw_box(
-        ax, 12.95, 8.20, 4.90, 1.28,
-        r"Batched Mixed-Res Input ($\mathrm{Batch} = K$)",
-        r"Fine object pts ($1.5\,\mathrm{cm}$) + BG Super-Tokens ($6$–$8\,\mathrm{cm}$)" + "\n"
-        r"Concatenated with 100% of full-arm robot tokens" + "\n"
-        r"$\mathbf{A}^{(1 \dots K)}$ ($\sim$2,100 robot pts/action)",
-        facecolor="#FEF3C7", edgecolor="#D97706",
-        title_y_frac=0.77, body_y_frac=0.33,
-    )
-
-    draw_box(
-        ax, 12.95, 6.50, 4.90, 1.32,
-        r"Coalesced PTv3 + SparseConv U-Net (50.4M)",
-        r"Mean-coalesced $3 \times 3 \times 3$ SubMConv3d eliminates" + "\n"
-        r"duplicate-voxel GPU hash races ($\sim 4\,\mathrm{cm} \rightarrow 0\,\mathrm{cm}$)" + "\n"
-        r"5-stage encoder + 4-stage decoder in BF16",
-        facecolor="#FFFFFF", edgecolor="#B45309", lw=1.8,
-        badge="DETERMINISTIC", badge_bg="#B45309",
-        title_y_frac=0.77, body_y_frac=0.33,
-    )
-
-    draw_box(
-        ax, 12.95, 4.82, 4.90, 1.30,
-        r"Super-Token Unpool & 10-Step Flow Head",
-        r"Maps Super-Tokens back to original point IDs" + "\n"
-        r"+ Skip & global robot FiLM modulation" + "\n"
-        r"Outputs $\Delta \widehat{\mathbf{X}}_{1:10}^{(k)}$ & uncertainty for all $K$ actions",
-        facecolor="#FDE68A", edgecolor="#92400E",
-        title_y_frac=0.77, body_y_frac=0.33,
-    )
-
-    # Route Mixed-Res Cloud from Stage B -> Stage III top box
-    draw_polyline_arrow(
         ax,
-        [(11.90, 5.44), (12.42, 5.44), (12.42, 8.84), (12.95, 8.84)],
-        color="#065F46", lw=1.8,
-        label="Mixed-Res\nCloud", label_pos=(12.42, 7.15),
+        0.50,
+        7.45,
+        3.45,
+        1.65,
+        "Coordinate & Visual Persistence",
+        "World frame $\\mathbf{X}^{\\mathrm{w}}_t = \\mathbf{X}^{\\mathrm{c}}_t - \\mathbf{s}_m$\nCache $t=0$ DINOv3 $\\mathbf{h}^{\\mathrm{vis}}_0 \\in \\mathbb{R}^{N_s \\times 128}$\nRe-center with $\\mathcal{R}_{10m}$ at each chunk",
+        facecolor="#FFFFFF",
+        edgecolor="#0E7490",
     )
-    # Route Unpruned Robot Arm Tokens from Stage A -> Stage III top box via top corridor
-    draw_polyline_arrow(
-        ax,
-        [(2.75, 4.82), (2.75, 4.25), (12.56, 4.25), (12.56, 8.50), (12.95, 8.50)],
-        color="#059669", lw=1.6, linestyle="--",
-        label=r"100% Full-Arm Robot Tokens $\mathbf{A}^{(1 \dots K)}$ (Unpruned)", label_pos=(7.80, 4.25),
-    )
-    draw_arrow(ax, (15.40, 8.20), (15.40, 7.82), color="#B45309")
-    draw_arrow(ax, (15.40, 6.50), (15.40, 6.12), color="#B45309")
-
-    # =========================================================================
-    # BOTTOM ZONE: STAGE D — OFFLINE TRAINING & SELF-DISTILLATION (y = 1.25 .. 3.85)
-    # =========================================================================
-    draw_zone(
-        ax, 0.30, 1.25, 17.80, 2.55,
-        "STAGE D (Offline) · Training Router (Stage C) & Mixed-Resolution PTv3 Self-Distillation (Stage D)",
-        r"Uses the 808 already-restored local DROID train clips (0% overlap with dev/eval); DINOv3 (303.2M) stays 100% frozen",
-        bg="#FAF5FF", border="#6D28D9",
-    )
-
     draw_box(
-        ax, 0.55, 1.50, 4.40, 1.52,
-        "Local Train Split (808 Clips)",
-        r"From restored shard-000282 HDF5 files" + "\n"
-        r"Provides GT moving masks + full-cloud" + "\n"
-        r"Teacher reference $\Delta \widehat{\mathbf{X}}_{\mathrm{teacher}}$",
-        facecolor="#F3E8FF", edgecolor="#7C3AED",
-        title_y_frac=0.77, body_y_frac=0.33,
-    )
-
-    draw_box(
-        ax, 5.45, 1.50, 5.75, 1.52,
-        r"Train Salience Router $g_\phi$ ($\sim$10 min)",
-        r"Binary / soft supervision from GT motion + foreground masks" + "\n"
-        r"Teaches $g_\phi$ to distinguish rigid objects & tools from static tabletop" + "\n"
-        r"and stationary robot base links",
-        facecolor="#FFFFFF", edgecolor="#6D28D9", lw=1.6,
-        title_y_frac=0.77, body_y_frac=0.33,
-    )
-
-    draw_box(
-        ax, 11.70, 1.50, 6.15, 1.52,
-        "Teacher–Student Mixed-Res PTv3 Adaptation",
-        r"Teacher (100% uniform $1.5\,\mathrm{cm}$ cloud) $\rightarrow$ Student (mixed $1.5\,\mathrm{cm} / 6\,\mathrm{cm}$)" + "\n"
-        r"Lightly tunes only PTv3 LayerNorm / LoRA / SubMConv3d so $3 \times 3 \times 3$" + "\n"
-        r"sparse kernels handle fine-to-coarse boundaries cleanly",
-        facecolor="#EDE9FE", edgecolor="#5B21B6", lw=1.6,
-        title_y_frac=0.77, body_y_frac=0.33,
-    )
-
-    draw_arrow(ax, (4.95, 2.26), (5.45, 2.26), color="#6D28D9")
-    draw_arrow(ax, (11.20, 2.26), (11.70, 2.26), color="#5B21B6")
-
-    # Connect offline weights cleanly upward
-    draw_polyline_arrow(
         ax,
-        [(8.32, 3.02), (8.32, 3.96), (5.60, 3.96), (5.60, 8.38), (6.00, 8.38)],
-        color="#6D28D9", lw=1.4, linestyle=":",
-        label=r"Trained $g_\phi$", label_pos=(6.95, 3.96),
+        4.35,
+        7.45,
+        3.50,
+        1.65,
+        "Drift & Quasi-Static Audit",
+        "Measure $H \\in \\{10, 20, 30, 40\\}$ drift\nVerify $\\cos(\\mathbf{v}_{10}, \\Delta\\mathbf{X}^{\\mathrm{GT}}_{10\\to 20}) < 0$\nCompare vs. Fresh-Camera Ceiling",
+        facecolor="#ECFEFF",
+        edgecolor="#0E7490",
     )
-    draw_polyline_arrow(
+    draw_box(
         ax,
-        [(15.40, 3.02), (15.40, 3.98), (18.22, 3.98), (18.22, 7.16), (17.85, 7.16)],
-        color="#5B21B6", lw=1.5, linestyle=":",
-        label="Adapted PTv3\nWeights", label_pos=(17.15, 3.98),
-    )
-
-    # Bottom Roadmap Bar (y = 0.20 .. 0.98)
-    footer = FancyBboxPatch(
-        (0.30, 0.20),
-        17.80,
-        0.78,
-        boxstyle="round,pad=0.02,rounding_size=0.12",
+        0.50,
+        5.70,
+        7.35,
+        1.35,
+        "Dual Leak-Free Evaluation Protocol (Unseen Official Test Episodes)",
+        "1) Stitched Mover $L_2$ Error (cm) on confidence-verified active tracks ($\\|\\Delta\\mathbf{X}\\|_2 > 1.5$ cm)\n2) Full-Cloud Bidirectional 3D Chamfer Distance (cm) against ground-truth chunk point clouds",
         facecolor="#F1F5F9",
-        edgecolor="#64748B",
-        linewidth=1.1,
-        zorder=2,
+        edgecolor="#475569",
     )
-    ax.add_patch(footer)
-    ax.text(
-        9.2,
-        0.59,
-        r"Progressive Ablation Ladder:   "
-        r"[0] Baselines (Full / Uniform / Heuristic Drop)   $\rightarrow$   "
-        r"[A] Visual Cache + BF16 $K$-Batching ($4.4\times$–$7.3\times$)   $\rightarrow$   "
-        r"[B] Zero-Shot Super-Token Merge   $\rightarrow$   "
-        r"[C] + Router $g_\phi$ & Affinity   $\rightarrow$   "
-        r"[D] + Self-Distillation ($6.1\times$–$10.3\times$)",
-        ha="center",
-        va="center",
-        fontsize=6.95,
-        fontweight="bold",
-        color="#0F172A",
-        zorder=3,
+    draw_arrow(ax, (3.95, 8.28), (4.35, 8.28), color="#0E7490")
+
+    # Quadrant 2 (Top-Right): Stage B
+    draw_zone(
+        ax,
+        8.40,
+        5.45,
+        7.85,
+        4.50,
+        "Stage B — Kinematic Geometry & Contact-Coupling History Adapter",
+        "Replaces naive Newton velocity with quasi-static gripper-object attachment cues",
+        bg="#FFFBEB",
+        border="#B45309",
     )
+    draw_box(
+        ax,
+        8.65,
+        7.45,
+        3.45,
+        1.65,
+        "Exact Kinematic Transport",
+        "Local $k$-NN Kabsch SVD Rotation\n$\\mathbf{n}^{(m)}_i = R^{\\mathrm{SVD}}_i \\mathbf{n}^{(m-1)}_i$\nExact $\\mathrm{dist2robot}(\\hat{\\mathcal{P}}_{10m}, \\mathcal{R}_{10m:10(m+1)})$",
+        facecolor="#FFFFFF",
+        edgecolor="#B45309",
+    )
+    draw_box(
+        ax,
+        12.50,
+        7.45,
+        3.50,
+        1.65,
+        "ContactHistoryEncoder ($\\mathbf{c}_{10m}$)",
+        "Min dist $\\min_{t \\in [7..10]} d^{\\mathrm{rob}}_i(t)$\nCo-motion $\\exp(-\\|\\Delta\\hat{\\mathbf{x}}_i - \\Delta\\mathbf{r}_{\\mathrm{nn}}\\|_2 / \\tau)$\nGripper close-latch & displacement",
+        facecolor="#FEF3C7",
+        edgecolor="#B45309",
+    )
+    draw_box(
+        ax,
+        8.65,
+        5.70,
+        7.35,
+        1.35,
+        "Zero-Initialized Residual Injection (Frozen PTv3 & DINOv3)",
+        "$\\tilde{\\mathbf{h}}^{\\mathrm{in}}_{10m} = \\mathrm{SceneProj}(\\mathbf{h}^{\\mathrm{vis}}_0, \\mathbf{f}^{\\mathrm{kin}}_{10m}) + \\alpha \\cdot \\mathrm{MLP}_{\\mathrm{contact}}(\\mathbf{c}_{10m}), \\quad \\alpha_{\\mathrm{init}} = 0$\nIsolates explicit physical contact-state gain vs. naive velocity ablation ($\\mathbf{v}_{10}$)",
+        facecolor="#FFFFFF",
+        edgecolor="#92400E",
+    )
+    draw_arrow(ax, (12.10, 8.28), (12.50, 8.28), color="#B45309")
+
+    # Quadrant 3 (Bottom-Left): Stage C
+    draw_zone(
+        ax,
+        0.25,
+        0.45,
+        7.85,
+        4.65,
+        "Stage C — Gated Latent Carry-Over & Unrolled Rollout Training",
+        "Backpropagates through 128-D PTv3 latents while detaching non-differentiable voxel coords",
+        bg="#F0FDF4",
+        border="#15803D",
+        title_size=9.9,
+    )
+    draw_box(
+        ax,
+        0.50,
+        2.55,
+        3.45,
+        1.70,
+        "GRU-Gated Latent Carry-Over",
+        "Extract PTv3 $\\mathbf{h}^{\\mathrm{lat}}_{10m} \\in \\mathbb{R}^{N_s \\times 128}$\nGate $\\mathbf{z}_m = \\sigma(W_z [\\tilde{\\mathbf{h}}^{\\mathrm{in}}_{10m}, \\mathbf{h}^{\\mathrm{lat}}_{10m}])$\nFuse $(1 - \\mathbf{z}_m)\\tilde{\\mathbf{h}}^{\\mathrm{in}} + \\mathbf{z}_m \\mathrm{MLP}(\\mathbf{h}^{\\mathrm{lat}})$",
+        facecolor="#DCFCE7",
+        edgecolor="#15803D",
+    )
+    draw_box(
+        ax,
+        4.35,
+        2.55,
+        3.50,
+        1.70,
+        "2/3-Chunk Unrolled Snap-Back",
+        "Coords $\\hat{\\mathbf{X}}_{10m} \\leftarrow \\mathrm{sg}(\\hat{\\mathbf{X}}_{10m})$ (Sched. Samp.)\nTarget $\\Delta\\mathbf{X}^* = \\mathbf{X}^{\\mathrm{GT}}_{10(m+1)} - \\mathrm{sg}(\\hat{\\mathbf{X}}_{10m})$\nPulls lagging grasped points back",
+        facecolor="#FFFFFF",
+        edgecolor="#15803D",
+    )
+    draw_box(
+        ax,
+        0.50,
+        0.70,
+        7.35,
+        1.50,
+        "De-Confounded Scientific Control: Single-Chunk FT vs. Multi-Chunk Unrolled",
+        "Control trains the EXACT same PTv3 Norm/FiLM/LoRA budget solely on 1-chunk ($T=10$) DROID loss.\nComparing Stage C against Single-Chunk FT + Zero-Shot AR isolates true multi-chunk state gain.",
+        facecolor="#ECFDF5",
+        edgecolor="#047857",
+        badge="CRITICAL CONTROL",
+        badge_bg="#047857",
+    )
+    draw_arrow(ax, (3.95, 3.40), (4.35, 3.40), color="#15803D")
+
+    # Quadrant 4 (Bottom-Right): Stage D
+    draw_zone(
+        ax,
+        8.40,
+        0.45,
+        7.85,
+        4.65,
+        "Stage D — Conditional Diffusion Policy & Best-of-K Reranking",
+        "External-camera visuomotor policy generates multimodal 30-step actions; WM selects Top-1",
+        bg="#EEF2FF",
+        border="#4338CA",
+        title_size=9.9,
+    )
+    draw_box(
+        ax,
+        8.65,
+        2.55,
+        3.45,
+        1.70,
+        "1D-UNet Diffusion Policy",
+        "Obs: Pooled DINOv3 + $\\mathcal{P}_0$ + $(\\mathbf{q}_0, g_0)$\nDDIM samples $K = 16$ trajectories\n$\\hat{\\mathbf{A}}^{(k)}_{0:30} \\in \\mathbb{R}^{31 \\times 8}$ (7 joints + grip)",
+        facecolor="#FFFFFF",
+        edgecolor="#4338CA",
+    )
+    draw_box(
+        ax,
+        12.50,
+        2.55,
+        3.50,
+        1.70,
+        "FK + 3-Chunk WM Scoring",
+        "TorchRobotSampler $\\to \\mathcal{R}^{(k)}_{0:30}$\n3-Chunk Rollout $\\to \\hat{\\mathcal{P}}^{(k)}_{30}$\nScore $\\mathcal{J}_k = \\mathrm{Chamfer} / L_2(\\hat{\\mathcal{P}}^{(k)}_{30}, \\mathcal{G}_{30})$",
+        facecolor="#E0E7FF",
+        edgecolor="#4338CA",
+    )
+    draw_box(
+        ax,
+        8.65,
+        0.70,
+        7.35,
+        1.50,
+        "Downstream Planning Comparison on Unseen Official Test Episodes",
+        "Compare Pass@1 (Policy Only) vs. Single-Chunk Myopic ($H=10$) vs. Vanilla 3-Chunk AR ($H=30$)\nvs. Single-Chunk FT AR vs. Ours (Recurrent 3-Chunk AR) on Top-1 Joint/EE Error & Spearman $\\rho$",
+        facecolor="#FFFFFF",
+        edgecolor="#3730A3",
+    )
+    draw_arrow(ax, (12.10, 3.40), (12.50, 3.40), color="#4338CA")
 
     OUT_DETAIL.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUT_DETAIL, dpi=300, bbox_inches="tight", facecolor="white")
+    fig.savefig(OUT_DETAIL, bbox_inches="tight", pad_inches=0.14)
     plt.close(fig)
-    print(f"Saved: {OUT_DETAIL}")
 
 
 if __name__ == "__main__":
-    build_comparison_diagram()
-    build_detail_diagram()
+    build_comparison_figure()
+    build_detail_figure()
+    print(f"Saved {OUT_COMP}")
+    print(f"Saved {OUT_DETAIL}")

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "repo_id": "nvidia/PointWorld-DROID",
+  "revision": "dd9aaeec94bb14e27ab6b16b6e4aa0dbcf3ef56f",
+  "confidence": {
+    "path": "droid/confidence/package.tar.zst.part-0000",
+    "member": "droid/confidence/expert_confidence-seed=42.h5",
+    "size_bytes": 1643462998,
+    "sha256": "34226cd523295c6d19e0df2c8fbdf35a0068b5061780b53f5b3804121b243799"
+  },
+  "index": {
+    "path": "droid/flows-fs-optimized/_shards_manifest.json",
+    "size_bytes": 3929206,
+    "sha256": "aa812662af94cc8e6df7bea98839d328ff9ff41d3cfddd677863dcbdd28a858a"
+  },
+  "shards": [
+    {
+      "shard_id": "shard-000282",
+      "remote_path": "droid/flows-fs-optimized/shard-000282/package.tar.zst.part-0000",
+      "size_bytes": 3155372940,
+      "sha256": "3c6021869cb13573e5c1f3fa3d9dbe795dde51b840e8661d1d0e15f68b3157fd",
+      "member_count": 60,
+      "raw_member_bytes": 3994198705
+    },
+    {
+      "shard_id": "shard-000103",
+      "remote_path": "droid/flows-fs-optimized/shard-000103/package.tar.zst.part-0000",
+      "size_bytes": 3449103516,
+      "sha256": "059f031c56f182ae0e488d5f95368dc0f8b7c06529e62cfbaa87b968205491e9",
+      "member_count": 30,
+      "raw_member_bytes": 4436709119
+    },
+    {
+      "shard_id": "shard-000671",
+      "remote_path": "droid/flows-fs-optimized/shard-000671/package.tar.zst.part-0000",
+      "size_bytes": 3527594654,
+      "sha256": "36fed709c814f2e5b327e343cebadd82faa08bfc21499c25be51591790a6f309",
+      "member_count": 67,
+      "raw_member_bytes": 4442134678
+    },
+    {
+      "shard_id": "shard-000061",
+      "remote_path": "droid/flows-fs-optimized/shard-000061/package.tar.zst.part-0000",
+      "size_bytes": 3425566421,
+      "sha256": "79c87a210ee7176434617c88ce2807ca063692ef1ac6482bcca407fbd3e9b918",
+      "member_count": 32,
+      "raw_member_bytes": 4436021349
+    },
+    {
+      "shard_id": "shard-000217",
+      "remote_path": "droid/flows-fs-optimized/shard-000217/package.tar.zst.part-0000",
+      "size_bytes": 3487464934,
+      "sha256": "2dff7ee5739a97305de60ab846ab4a35ef40762111073d04ea4ab0f8bf7c99e7",
+      "member_count": 76,
+      "raw_member_bytes": 4441811673
+    },
+    {
+      "shard_id": "shard-000437",
+      "remote_path": "droid/flows-fs-optimized/shard-000437/package.tar.zst.part-0000",
+      "size_bytes": 3485114721,
+      "sha256": "f022317c1e1915ae1b0060bb98bde633617e0bb2a5c6b0a951d2af1b80e5b470",
+      "member_count": 71,
+      "raw_member_bytes": 4442727342
+    },
+    {
+      "shard_id": "shard-000704",
+      "remote_path": "droid/flows-fs-optimized/shard-000704/package.tar.zst.part-0000",
+      "size_bytes": 3475774544,
+      "sha256": "6e9027d78aca119b9d713647239872c5671588e78fd51493b8c6262c0653fc3b",
+      "member_count": 69,
+      "raw_member_bytes": 4475794425
+    },
+    {
+      "shard_id": "shard-000382",
+      "remote_path": "droid/flows-fs-optimized/shard-000382/package.tar.zst.part-0000",
+      "size_bytes": 3505265940,
+      "sha256": "bd478e25d7981ae8fe8a7bad97f8853e755b5980bc0f8ebfcb02b4b88d9de191",
+      "member_count": 78,
+      "raw_member_bytes": 4488141847
+    }
+  ]
+}
