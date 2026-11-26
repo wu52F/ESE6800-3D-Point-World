@@ -1,0 +1,2226 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-11-26T19:27:07.215603+00:00",
+  "seed": 42,
+  "horizon_table": [
+    [
+      "Zero-Motion Baseline",
+      "6.29 cm (0.59)",
+      "6.94 cm (1.51)",
+      "7.37 cm (2.55)",
+      "5.16 cm (2.80)"
+    ],
+    [
+      "Truncated Hold (@10)",
+      "3.67 cm (0.83)",
+      "4.63 cm (1.72)",
+      "5.20 cm (2.49)",
+      "5.11 cm (2.86)"
+    ],
+    [
+      "Zero-Shot Stale Features AR",
+      "3.67 cm (0.83)",
+      "4.97 cm (1.69)",
+      "5.76 cm (2.76)",
+      "6.64 cm (3.05)"
+    ],
+    [
+      "Zero-Shot Kinematic Advection AR",
+      "3.67 cm (0.83)",
+      "5.14 cm (1.63)",
+      "6.60 cm (2.73)",
+      "6.90 cm (3.21)"
+    ],
+    [
+      "Semi-Oracle GT-Coord + Advected DINO",
+      "3.67 cm (0.83)",
+      "4.32 cm* (1.20)",
+      "4.53 cm* (1.60)",
+      "4.19 cm* (1.49)"
+    ],
+    [
+      "Oracle Fresh-Camera (Upper Ref)",
+      "3.67 cm (0.83)",
+      "4.02 cm* (1.06)",
+      "3.45 cm* (1.13)",
+      "3.54 cm* (1.22)"
+    ]
+  ],
+  "num_chains": 8,
+  "summary": {
+    "zero_motion": {
+      "10": {
+        "stitched_mover_l2_cm": {
+          "mean": 6.293476969003677,
+          "ci_low": 2.8822897136211396,
+          "ci_high": 11.765098334848876,
+          "n": 8
+        },
+        "full_chamfer_cm": {
+          "mean": 0.7992579452693462,
+          "ci_low": 0.417045359686017,
+          "ci_high": 1.433610516693443,
+          "n": 8
+        },
+        "workspace_chamfer_cm": {
+          "mean": 0.5893324948847294,
+          "ci_low": 0.40161922164261343,
+          "ci_high": 0.8116188679821787,
+          "n": 8
+        }
+      },
+      "20": {
+        "stitched_mover_l2_cm": {
+          "mean": 6.940832585096359,
+          "ci_low": 3.28133519589901,
+          "ci_high": 12.433041850477457,
+          "n": 8
+        },
+        "full_chamfer_cm": {
+          "mean": 1.674033135175705,
+          "ci_low": 1.0432065034285187,
+          "ci_high": 2.3635093633085478,
+          "n": 8
+        },
+        "workspace_chamfer_cm": {
+          "mean": 1.5132757350802422,
+          "ci_low": 0.9659066880121827,
+          "ci_high": 2.2293542323634017,
+          "n": 8
+        }
+      },
+      "30": {
+        "stitched_mover_l2_cm": {
+          "mean": 7.368426322937012,
+          "ci_low": 3.2744767367839813,
+          "ci_high": 12.954391085356473,
+          "n": 8
+        },
+        "full_chamfer_cm": {
+          "mean": 2.091997280716896,
+          "ci_low": 1.3878795847296714,
+          "ci_high": 2.8371160190552462,
+          "n": 8
+        },
+        "workspace_chamfer_cm": {
+          "mean": 2.5476789325475693,
+          "ci_low": 1.1928322363644839,
+          "ci_high": 5.104107201099396,
+          "n": 8
+        }
+      },
+      "40": {
+        "stitched_mover_l2_cm": {
+          "mean": 5.15857270359993,
+          "ci_low": 3.54207998663187,
+          "ci_high": 6.816519092768429,
+          "n": 8
+        },
+        "full_chamfer_cm": {
+          "mean": 1.9991451874375343,
+          "ci_low": 1.4673352912068367,
+          "ci_high": 2.5491609677672384,
+          "n": 8
+        },
+        "workspace_chamfer_cm": {
+          "mean": 2.801810309290886,
+          "ci_low": 1.2971516132354737,
+          "ci_high": 4.7454193234443665,
+          "n": 8
+        }
+      }
+    },
+    "truncated_hold_10": {
+      "10": {
+        "stitched_mover_l2_cm": {
+          "mean": 3.6680501103401184,
+          "ci_low": 2.511997786164284,
+          "ci_high": 4.884671874344347,
+          "n": 8
+        },
+        "full_chamfer_cm": {
+          "mean": 0.7742336206138134,
+          "ci_low": 0.619134131539613,
+          "ci_high": 0.9228586663492023,
+          "n": 8
+        },
+        "workspace_chamfer_cm": {
+          "mean": 0.8334147483110428,
+          "ci_low": 0.6710350157693028,
+          "ci_high": 1.0412914305925367,
+          "n": 8
+        }
+      },
+      "20": {
+        "stitched_mover_l2_cm": {
+          "mean": 4.625254064798355,
+          "ci_low": 3.2740341812372207,
+          "ci_high": 6.068323374539614,
+          "n": 8
+        },
+        "full_chamfer_cm": {
+          "mean": 1.5977932512760162,
+          "ci_low": 1.129112921282649,
+          "ci_high": 2.2448442656546828,
+          "n": 8
+        },
+        "workspace_chamfer_cm": {
+          "mean": 1.7244721055030823,
+          "ci_low": 1.0996083348989487,
+          "ci_high": 2.5978828236460676,
+          "n": 8
+        }
+      },
+      "30": {
+        "stitched_mover_l2_cm": {
+          "mean": 5.1956998109817505,
+          "ci_low": 3.2377203665673733,
+          "ci_high": 7.37244402617216,
+          "n": 8
+        },
+        "full_chamfer_cm": {
+          "mean": 1.957622453570366,
+          "ci_low": 1.4225093934684991,
+          "ci_high": 2.5528100691735744,
+          "n": 8
+        },
+        "workspace_chamfer_cm": {
+          "mean": 2.4882602840662003,
+          "ci_low": 1.317758744955063,
+          "ci_high": 4.682628750801086,
+          "n": 8
+        }
+      },
+      "40": {
+        "stitched_mover_l2_cm": {
+          "mean": 5.113530904054642,
+          "ci_low": 3.5187334127724172,
+          "ci_high": 6.735460305213926,
+          "n": 8
+        },
+        "full_chamfer_cm": {
+          "mean": 2.012873187661171,
+          "ci_low": 1.4978220868855714,
+          "ci_high": 2.564787589013576,
+          "n": 8
+        },
+        "workspace_chamfer_cm": {
+          "mean": 2.8626901507377625,
+          "ci_low": 1.4331580065190792,
+          "ci_high": 4.6520571250468485,
+          "n": 8
+        }
+      }
+    },
+    "zero_shot_stale_raw_features": {
+      "10": {
+        "stitched_mover_l2_cm": {
+          "mean": 3.6680501103401184,
+          "ci_low": 2.511997786164284,
+          "ci_high": 4.884671874344347,
+          "n": 8
+        },
+        "full_chamfer_cm": {
+          "mean": 0.7742336206138134,
+          "ci_low": 0.619134131539613,
+          "ci_high": 0.9228586663492023,
+          "n": 8
+        },
+        "workspace_chamfer_cm": {
+          "mean": 0.8334147483110428,
+          "ci_low": 0.6710350157693028,
+          "ci_high": 1.0412914305925367,
+          "n": 8
+        }
+      },
+      "20": {
+        "stitched_mover_l2_cm": {
+          "mean": 4.969679772853851,
+          "ci_low": 3.3487652249634268,
+          "ci_high": 6.784644599258897,
+          "n": 8
+        },
+        "full_chamfer_cm": {
+          "mean": 1.8044711500406265,
+          "ci_low": 1.3361954540014267,
+          "ci_high": 2.4408835466951126,
+          "n": 8
+        },
+        "workspace_chamfer_cm": {
+          "mean": 1.6940151304006577,
+          "ci_low": 1.250733010098338,
+          "ci_high": 2.356528191640973,
+          "n": 8
+        }
+      },
+      "30": {
+        "stitched_mover_l2_cm": {
+          "mean": 5.757822096347809,
+          "ci_low": 3.576092979311943,
+          "ci_high": 7.785157787054777,
+          "n": 8
+        },
+        "full_chamfer_cm": {
+          "mean": 2.4167859107255936,
+          "ci_low": 1.804594624042511,
+          "ci_high": 3.0660538792610166,
+          "n": 8
+        },
+        "workspace_chamfer_cm": {
+          "mean": 2.7614698112010956,
+          "ci_low": 1.6246756367385387,
+          "ci_high": 4.5679223813116545,
+          "n": 8
+        }
+      },
+      "40": {
+        "stitched_mover_l2_cm": {
+          "mean": 6.642673313617706,
+          "ci_low": 3.888744632899761,
+          "ci_high": 10.001756895333525,
+          "n": 8
+        },
+        "full_chamfer_cm": {
+          "mean": 2.6990088373422623,
+          "ci_low": 2.0010203309357166,
+          "ci_high": 3.4139004748314616,
+          "n": 8
+        },
+        "workspace_chamfer_cm": {
+          "mean": 3.0489264130592346,
+          "ci_low": 2.112884172052145,
+          "ci_high": 4.1683424461632965,
+          "n": 8
+        }
+      }
+    },
+    "zero_shot_kinematic_advection": {
+      "10": {
+        "stitched_mover_l2_cm": {
+          "mean": 3.6680501103401184,
+          "ci_low": 2.511997786164284,
+          "ci_high": 4.884671874344347,
+          "n": 8
+        },
+        "full_chamfer_cm": {
+          "mean": 0.7742336206138134,
+          "ci_low": 0.619134131539613,
+          "ci_high": 0.9228586663492023,
+          "n": 8
+        },
+        "workspace_chamfer_cm": {
+          "mean": 0.8334147483110428,
+          "ci_low": 0.6710350157693028,
+          "ci_high": 1.0412914305925367,
+          "n": 8
+        }
+      },
+      "20": {
+        "stitched_mover_l2_cm": {
+          "mean": 5.140140235424042,
+          "ci_low": 3.2967615723609924,
+          "ci_high": 7.531024664640427,
+          "n": 8
+        },
+        "full_chamfer_cm": {
+          "mean": 1.8075180649757385,
+          "ci_low": 1.3568723116070032,
+          "ci_high": 2.403062722459435,
+          "n": 8
+        },
+        "workspace_chamfer_cm": {
+          "mean": 1.6311025246977806,
+          "ci_low": 1.2330889916047454,
+          "ci_high": 2.21167061701417,
+          "n": 8
+        }
+      },
+      "30": {
+        "stitched_mover_l2_cm": {
+          "mean": 6.599239021539688,
+          "ci_low": 3.8029112964868546,
+          "ci_high": 9.357179892808198,
+          "n": 8
+        },
+        "full_chamfer_cm": {
+          "mean": 2.4550544172525406,
+          "ci_low": 1.8196168541908264,
+          "ci_high": 3.0913225375115867,
+          "n": 8
+        },
+        "workspace_chamfer_cm": {
+          "mean": 2.7323241233825684,
+          "ci_low": 1.5780476473271847,
+          "ci_high": 4.246395722776649,
+          "n": 8
+        }
+      },
+      "40": {
+        "stitched_mover_l2_cm": {
+          "mean": 6.904467061161995,
+          "ci_low": 3.6907452799379827,
+          "ci_high": 10.876548985019324,
+          "n": 8
+        },
+        "full_chamfer_cm": {
+          "mean": 2.750583231449127,
+          "ci_low": 2.01071483977139,
+          "ci_high": 3.5734626807272427,
+          "n": 8
+        },
+        "workspace_chamfer_cm": {
+          "mean": 3.214038237929344,
+          "ci_low": 2.0439557664096357,
+          "ci_high": 4.650701961293816,
+          "n": 8
+        }
+      }
+    },
+    "semi_oracle_gt_coord_advection": {
+      "10": {
+        "stitched_mover_l2_cm": {
+          "mean": 3.6680501103401184,
+          "ci_low": 2.511997786164284,
+          "ci_high": 4.884671874344347,
+          "n": 8
+        },
+        "full_chamfer_cm": {
+          "mean": 0.7742336206138134,
+          "ci_low": 0.619134131539613,
+          "ci_high": 0.9228586663492023,
+          "n": 8
+        },
+        "workspace_chamfer_cm": {
+          "mean": 0.8334147483110428,
+          "ci_low": 0.6710350157693028,
+          "ci_high": 1.0412914305925367,
+          "n": 8
+        }
+      },
+      "20": {
+        "stitched_mover_l2_cm": {
+          "mean": 4.3151562213897705,
+          "ci_low": 3.4330754309892653,
+          "ci_high": 5.2347023144364355,
+          "n": 8
+        },
+        "full_chamfer_cm": {
+          "mean": 0.9017291739583015,
+          "ci_low": 0.7055346241220832,
+          "ci_high": 1.1021807132288812,
+          "n": 8
+        },
+        "workspace_chamfer_cm": {
+          "mean": 1.2045144215226173,
+          "ci_low": 0.7760353798046709,
+          "ci_high": 1.8422490496188388,
+          "n": 8
+        }
+      },
+      "30": {
+        "stitched_mover_l2_cm": {
+          "mean": 4.53497514128685,
+          "ci_low": 3.4425701186060906,
+          "ci_high": 5.761165380477905,
+          "n": 8
+        },
+        "full_chamfer_cm": {
+          "mean": 0.9476606398820877,
+          "ci_low": 0.7341509969905019,
+          "ci_high": 1.1603505164384842,
+          "n": 8
+        },
+        "workspace_chamfer_cm": {
+          "mean": 1.6009958013892174,
+          "ci_low": 0.9351575709879398,
+          "ci_high": 2.490420252084732,
+          "n": 8
+        }
+      },
+      "40": {
+        "stitched_mover_l2_cm": {
+          "mean": 4.1924198269844055,
+          "ci_low": 3.003498500585556,
+          "ci_high": 5.403260654211044,
+          "n": 8
+        },
+        "full_chamfer_cm": {
+          "mean": 1.031864270567894,
+          "ci_low": 0.784078249335289,
+          "ci_high": 1.2577200107276438,
+          "n": 8
+        },
+        "workspace_chamfer_cm": {
+          "mean": 1.489613100886345,
+          "ci_low": 0.93970987200737,
+          "ci_high": 2.117539995908737,
+          "n": 8
+        }
+      }
+    },
+    "oracle_fresh_camera_upper_bound": {
+      "10": {
+        "stitched_mover_l2_cm": {
+          "mean": 3.6680501103401184,
+          "ci_low": 2.511997786164284,
+          "ci_high": 4.884671874344347,
+          "n": 8
+        },
+        "full_chamfer_cm": {
+          "mean": 0.7742336206138134,
+          "ci_low": 0.619134131539613,
+          "ci_high": 0.9228586663492023,
+          "n": 8
+        },
+        "workspace_chamfer_cm": {
+          "mean": 0.8334147483110428,
+          "ci_low": 0.6710350157693028,
+          "ci_high": 1.0412914305925367,
+          "n": 8
+        }
+      },
+      "20": {
+        "stitched_mover_l2_cm": {
+          "mean": 4.0231243669986725,
+          "ci_low": 3.1603832975029946,
+          "ci_high": 4.847437086701392,
+          "n": 8
+        },
+        "full_chamfer_cm": {
+          "mean": 0.8182731568813324,
+          "ci_low": 0.6279007270932198,
+          "ci_high": 1.0187940746545792,
+          "n": 8
+        },
+        "workspace_chamfer_cm": {
+          "mean": 1.0561763234436512,
+          "ci_low": 0.6668139919638634,
+          "ci_high": 1.6357053544372306,
+          "n": 8
+        }
+      },
+      "30": {
+        "stitched_mover_l2_cm": {
+          "mean": 3.4497852325439453,
+          "ci_low": 2.9510733783245087,
+          "ci_high": 3.981560216844081,
+          "n": 8
+        },
+        "full_chamfer_cm": {
+          "mean": 0.7372994869947433,
+          "ci_low": 0.6174645774066448,
+          "ci_high": 0.8716971753165125,
+          "n": 8
+        },
+        "workspace_chamfer_cm": {
+          "mean": 1.1264719888567924,
+          "ci_low": 0.7735723534598946,
+          "ci_high": 1.6530042242258787,
+          "n": 8
+        }
+      },
+      "40": {
+        "stitched_mover_l2_cm": {
+          "mean": 3.540387988090515,
+          "ci_low": 2.5727375455200674,
+          "ci_high": 4.690890032798052,
+          "n": 8
+        },
+        "full_chamfer_cm": {
+          "mean": 0.7944406121969223,
+          "ci_low": 0.6288918210193515,
+          "ci_high": 1.0011669954285023,
+          "n": 8
+        },
+        "workspace_chamfer_cm": {
+          "mean": 1.2196194380521774,
+          "ci_low": 0.7941722312942148,
+          "ci_high": 1.9048475254327053,
+          "n": 8
+        }
+      }
+    }
+  },
+  "velocity_audit": {
+    "cos1": {
+      "mean": -0.015517968237932448,
+      "ci_low": -0.18307976168564116,
+      "ci_high": 0.16766965339901418,
+      "n": 8
+    },
+    "cos3": {
+      "mean": -0.0705361049325531,
+      "ci_low": -0.2533798588485387,
+      "ci_high": 0.14731252099234554,
+      "n": 8
+    },
+    "episode_cos1_values": [
+      0.12404837489632964,
+      -0.16615796453564838,
+      0.5079377174111349,
+      -0.39902724391861405,
+      -0.007193057002172165,
+      -0.039858063071666436,
+      -0.19370951555054455,
+      0.04981600586772144
+    ],
+    "episode_cos3_values": [
+      0.1391930744262666,
+      -0.10547964951497676,
+      0.5524892906916598,
+      -0.43792407052819005,
+      -0.013820606197432144,
+      -0.1434129198620978,
+      -0.19951625608089493,
+      -0.35581770239475957
+    ],
+    "per_boundary": {
+      "10": {
+        "cos1": {
+          "mean": -0.21154239540919662,
+          "ci_low": -0.384092182922177,
+          "ci_high": -0.02765616552205758,
+          "n": 8
+        },
+        "cos3": {
+          "mean": -0.20066707860678434,
+          "ci_low": -0.35989360166713597,
+          "ci_high": -0.031952840625308634,
+          "n": 8
+        }
+      },
+      "20": {
+        "cos1": {
+          "mean": 0.033494148854515515,
+          "ci_low": -0.14920398318572553,
+          "ci_high": 0.22896318496859747,
+          "n": 8
+        },
+        "cos3": {
+          "mean": -0.11561496602371335,
+          "ci_low": -0.3523611857322976,
+          "ci_high": 0.12114104148931742,
+          "n": 8
+        }
+      },
+      "30": {
+        "cos1": {
+          "mean": -0.018200285732746124,
+          "ci_low": -0.2708757651038468,
+          "ci_high": 0.25883091930299995,
+          "n": 8
+        },
+        "cos3": {
+          "mean": -0.02535995375365019,
+          "ci_low": -0.2787704645190388,
+          "ci_high": 0.2613858282100409,
+          "n": 8
+        }
+      }
+    }
+  },
+  "lab_breakdown_30": {
+    "AUTOLab": {
+      "count": 1,
+      "kinematic_advection_30_cm": 9.02538776397705,
+      "oracle_fresh_cam_30_cm": 4.790678024291992
+    },
+    "CLVR": {
+      "count": 1,
+      "kinematic_advection_30_cm": 2.1401023864746094,
+      "oracle_fresh_cam_30_cm": 2.961859941482544
+    },
+    "GuptaLab": {
+      "count": 1,
+      "kinematic_advection_30_cm": 2.063682794570923,
+      "oracle_fresh_cam_30_cm": 2.4146170616149902
+    },
+    "ILIAD": {
+      "count": 1,
+      "kinematic_advection_30_cm": 12.632439613342285,
+      "oracle_fresh_cam_30_cm": 4.279309272766113
+    },
+    "RAD": {
+      "count": 1,
+      "kinematic_advection_30_cm": 2.4430322647094727,
+      "oracle_fresh_cam_30_cm": 3.131108045578003
+    },
+    "REAL": {
+      "count": 1,
+      "kinematic_advection_30_cm": 7.578548908233643,
+      "oracle_fresh_cam_30_cm": 2.730849504470825
+    },
+    "TRI": {
+      "count": 1,
+      "kinematic_advection_30_cm": 4.7581963539123535,
+      "oracle_fresh_cam_30_cm": 3.3192715644836426
+    },
+    "WEIRD": {
+      "count": 1,
+      "kinematic_advection_30_cm": 12.152522087097168,
+      "oracle_fresh_cam_30_cm": 3.970588445663452
+    }
+  },
+  "per_chain": [
+    {
+      "episode_id": "AUTOLab+7cb094d5+2023-12-14-09h-08m-44s",
+      "lab": "AUTOLab",
+      "starts": [
+        60,
+        70,
+        80,
+        90
+      ],
+      "metrics_by_mode": {
+        "zero_motion": {
+          "10": {
+            "stitched_mover_l2_cm": 6.2428669929504395,
+            "full_chamfer_cm": 0.8217243552207947,
+            "workspace_chamfer_cm": 1.252689003944397,
+            "mover_count": 726
+          },
+          "20": {
+            "stitched_mover_l2_cm": 8.151071548461914,
+            "full_chamfer_cm": 1.6556967496871948,
+            "workspace_chamfer_cm": 3.4291679859161377,
+            "mover_count": 1331
+          },
+          "30": {
+            "stitched_mover_l2_cm": 9.356315612792969,
+            "full_chamfer_cm": 3.24021577835083,
+            "workspace_chamfer_cm": 11.305110931396484,
+            "mover_count": 1290
+          },
+          "40": {
+            "stitched_mover_l2_cm": 9.04394817352295,
+            "full_chamfer_cm": 2.5537846088409424,
+            "workspace_chamfer_cm": 6.621584415435791,
+            "mover_count": 1257
+          }
+        },
+        "truncated_hold_10": {
+          "10": {
+            "stitched_mover_l2_cm": 4.9157586097717285,
+            "full_chamfer_cm": 1.1625632047653198,
+            "workspace_chamfer_cm": 1.452307939529419,
+            "mover_count": 726
+          },
+          "20": {
+            "stitched_mover_l2_cm": 7.989680767059326,
+            "full_chamfer_cm": 2.0604162216186523,
+            "workspace_chamfer_cm": 4.251955509185791,
+            "mover_count": 1331
+          },
+          "30": {
+            "stitched_mover_l2_cm": 9.463674545288086,
+            "full_chamfer_cm": 3.3266634941101074,
+            "workspace_chamfer_cm": 10.055402755737305,
+            "mover_count": 1290
+          },
+          "40": {
+            "stitched_mover_l2_cm": 9.039568901062012,
+            "full_chamfer_cm": 2.7090134620666504,
+            "workspace_chamfer_cm": 6.330840110778809,
+            "mover_count": 1257
+          }
+        },
+        "zero_shot_stale_raw_features": {
+          "10": {
+            "stitched_mover_l2_cm": 4.9157586097717285,
+            "full_chamfer_cm": 1.1625632047653198,
+            "workspace_chamfer_cm": 1.452307939529419,
+            "mover_count": 726
+          },
+          "20": {
+            "stitched_mover_l2_cm": 7.538071155548096,
+            "full_chamfer_cm": 2.035571336746216,
+            "workspace_chamfer_cm": 3.6936681270599365,
+            "mover_count": 1331
+          },
+          "30": {
+            "stitched_mover_l2_cm": 8.879179954528809,
+            "full_chamfer_cm": 3.3657119274139404,
+            "workspace_chamfer_cm": 8.579026222229004,
+            "mover_count": 1290
+          },
+          "40": {
+            "stitched_mover_l2_cm": 9.445502281188965,
+            "full_chamfer_cm": 2.93668794631958,
+            "workspace_chamfer_cm": 5.720626354217529,
+            "mover_count": 1257
+          }
+        },
+        "zero_shot_kinematic_advection": {
+          "10": {
+            "stitched_mover_l2_cm": 4.9157586097717285,
+            "full_chamfer_cm": 1.1625632047653198,
+            "workspace_chamfer_cm": 1.452307939529419,
+            "mover_count": 726
+          },
+          "20": {
+            "stitched_mover_l2_cm": 7.122659683227539,
+            "full_chamfer_cm": 1.9508686065673828,
+            "workspace_chamfer_cm": 3.3901236057281494,
+            "mover_count": 1331
+          },
+          "30": {
+            "stitched_mover_l2_cm": 9.02538776397705,
+            "full_chamfer_cm": 2.9598026275634766,
+            "workspace_chamfer_cm": 7.098065376281738,
+            "mover_count": 1290
+          },
+          "40": {
+            "stitched_mover_l2_cm": 9.604400634765625,
+            "full_chamfer_cm": 2.81683087348938,
+            "workspace_chamfer_cm": 5.366369247436523,
+            "mover_count": 1257
+          }
+        },
+        "semi_oracle_gt_coord_advection": {
+          "10": {
+            "stitched_mover_l2_cm": 4.9157586097717285,
+            "full_chamfer_cm": 1.1625632047653198,
+            "workspace_chamfer_cm": 1.452307939529419,
+            "mover_count": 726
+          },
+          "20": {
+            "stitched_mover_l2_cm": 6.814225673675537,
+            "full_chamfer_cm": 1.357479214668274,
+            "workspace_chamfer_cm": 3.0459518432617188,
+            "mover_count": 1331
+          },
+          "30": {
+            "stitched_mover_l2_cm": 7.409060955047607,
+            "full_chamfer_cm": 1.5128614902496338,
+            "workspace_chamfer_cm": 4.406179428100586,
+            "mover_count": 1290
+          },
+          "40": {
+            "stitched_mover_l2_cm": 7.32744836807251,
+            "full_chamfer_cm": 1.4033030271530151,
+            "workspace_chamfer_cm": 3.285372734069824,
+            "mover_count": 1257
+          }
+        },
+        "oracle_fresh_camera_upper_bound": {
+          "10": {
+            "stitched_mover_l2_cm": 4.9157586097717285,
+            "full_chamfer_cm": 1.1625632047653198,
+            "workspace_chamfer_cm": 1.452307939529419,
+            "mover_count": 726
+          },
+          "20": {
+            "stitched_mover_l2_cm": 5.746099948883057,
+            "full_chamfer_cm": 1.3230568170547485,
+            "workspace_chamfer_cm": 2.8274073600769043,
+            "mover_count": 1331
+          },
+          "30": {
+            "stitched_mover_l2_cm": 4.790678024291992,
+            "full_chamfer_cm": 1.1345431804656982,
+            "workspace_chamfer_cm": 2.7846970558166504,
+            "mover_count": 1290
+          },
+          "40": {
+            "stitched_mover_l2_cm": 6.8994269371032715,
+            "full_chamfer_cm": 1.4482017755508423,
+            "workspace_chamfer_cm": 3.4914135932922363,
+            "mover_count": 1257
+          }
+        }
+      },
+      "velocity_audit": {
+        "cos1_mean": 0.12404837489632964,
+        "cos3_mean": 0.1391930744262666,
+        "per_boundary": {
+          "10": {
+            "cos1_mean": -0.21670784056186676,
+            "cos3_mean": -0.1786232590675354,
+            "active_points": 1198
+          },
+          "20": {
+            "cos1_mean": 0.4940275251865387,
+            "cos3_mean": 0.498929888010025,
+            "active_points": 852
+          },
+          "30": {
+            "cos1_mean": 0.44783374667167664,
+            "cos3_mean": 0.39278534054756165,
+            "active_points": 279
+          }
+        }
+      },
+      "survivor_counts": {
+        "10": 4223,
+        "20": 3718,
+        "30": 2992,
+        "40": 2709
+      }
+    },
+    {
+      "episode_id": "CLVR+236539bc+2023-08-06-20h-22m-57s",
+      "lab": "CLVR",
+      "starts": [
+        35,
+        45,
+        55,
+        65
+      ],
+      "metrics_by_mode": {
+        "zero_motion": {
+          "10": {
+            "stitched_mover_l2_cm": 2.469775438308716,
+            "full_chamfer_cm": 0.341218501329422,
+            "workspace_chamfer_cm": 0.3757696747779846,
+            "mover_count": 229
+          },
+          "20": {
+            "stitched_mover_l2_cm": 2.757535934448242,
+            "full_chamfer_cm": 0.9575961232185364,
+            "workspace_chamfer_cm": 0.9829615950584412,
+            "mover_count": 303
+          },
+          "30": {
+            "stitched_mover_l2_cm": 2.581972360610962,
+            "full_chamfer_cm": 1.0747369527816772,
+            "workspace_chamfer_cm": 1.2300169467926025,
+            "mover_count": 353
+          },
+          "40": {
+            "stitched_mover_l2_cm": 2.259927272796631,
+            "full_chamfer_cm": 1.3146909475326538,
+            "workspace_chamfer_cm": 1.4006469249725342,
+            "mover_count": 543
+          }
+        },
+        "truncated_hold_10": {
+          "10": {
+            "stitched_mover_l2_cm": 1.53706955909729,
+            "full_chamfer_cm": 0.4717419445514679,
+            "workspace_chamfer_cm": 0.5763386487960815,
+            "mover_count": 229
+          },
+          "20": {
+            "stitched_mover_l2_cm": 2.598071336746216,
+            "full_chamfer_cm": 0.9998116493225098,
+            "workspace_chamfer_cm": 1.0031325817108154,
+            "mover_count": 303
+          },
+          "30": {
+            "stitched_mover_l2_cm": 2.6133761405944824,
+            "full_chamfer_cm": 1.1126656532287598,
+            "workspace_chamfer_cm": 1.2493481636047363,
+            "mover_count": 353
+          },
+          "40": {
+            "stitched_mover_l2_cm": 2.108994960784912,
+            "full_chamfer_cm": 1.3283435106277466,
+            "workspace_chamfer_cm": 1.4470504522323608,
+            "mover_count": 543
+          }
+        },
+        "zero_shot_stale_raw_features": {
+          "10": {
+            "stitched_mover_l2_cm": 1.53706955909729,
+            "full_chamfer_cm": 0.4717419445514679,
+            "workspace_chamfer_cm": 0.5763386487960815,
+            "mover_count": 229
+          },
+          "20": {
+            "stitched_mover_l2_cm": 2.2498230934143066,
+            "full_chamfer_cm": 1.0321964025497437,
+            "workspace_chamfer_cm": 1.0059922933578491,
+            "mover_count": 303
+          },
+          "30": {
+            "stitched_mover_l2_cm": 2.1543538570404053,
+            "full_chamfer_cm": 1.1990091800689697,
+            "workspace_chamfer_cm": 1.2832468748092651,
+            "mover_count": 353
+          },
+          "40": {
+            "stitched_mover_l2_cm": 1.7011487483978271,
+            "full_chamfer_cm": 1.4950772523880005,
+            "workspace_chamfer_cm": 1.7065972089767456,
+            "mover_count": 543
+          }
+        },
+        "zero_shot_kinematic_advection": {
+          "10": {
+            "stitched_mover_l2_cm": 1.53706955909729,
+            "full_chamfer_cm": 0.4717419445514679,
+            "workspace_chamfer_cm": 0.5763386487960815,
+            "mover_count": 229
+          },
+          "20": {
+            "stitched_mover_l2_cm": 2.2482898235321045,
+            "full_chamfer_cm": 1.025344967842102,
+            "workspace_chamfer_cm": 0.9800243973731995,
+            "mover_count": 303
+          },
+          "30": {
+            "stitched_mover_l2_cm": 2.1401023864746094,
+            "full_chamfer_cm": 1.209991216659546,
+            "workspace_chamfer_cm": 1.2688977718353271,
+            "mover_count": 353
+          },
+          "40": {
+            "stitched_mover_l2_cm": 1.7409225702285767,
+            "full_chamfer_cm": 1.5126855373382568,
+            "workspace_chamfer_cm": 1.7175579071044922,
+            "mover_count": 543
+          }
+        },
+        "semi_oracle_gt_coord_advection": {
+          "10": {
+            "stitched_mover_l2_cm": 1.53706955909729,
+            "full_chamfer_cm": 0.4717419445514679,
+            "workspace_chamfer_cm": 0.5763386487960815,
+            "mover_count": 229
+          },
+          "20": {
+            "stitched_mover_l2_cm": 2.759563446044922,
+            "full_chamfer_cm": 0.5343777537345886,
+            "workspace_chamfer_cm": 0.5146370530128479,
+            "mover_count": 303
+          },
+          "30": {
+            "stitched_mover_l2_cm": 3.345942497253418,
+            "full_chamfer_cm": 0.4678002595901489,
+            "workspace_chamfer_cm": 0.7072457075119019,
+            "mover_count": 353
+          },
+          "40": {
+            "stitched_mover_l2_cm": 3.066096544265747,
+            "full_chamfer_cm": 0.5056337118148804,
+            "workspace_chamfer_cm": 0.5581594109535217,
+            "mover_count": 543
+          }
+        },
+        "oracle_fresh_camera_upper_bound": {
+          "10": {
+            "stitched_mover_l2_cm": 1.53706955909729,
+            "full_chamfer_cm": 0.4717419445514679,
+            "workspace_chamfer_cm": 0.5763386487960815,
+            "mover_count": 229
+          },
+          "20": {
+            "stitched_mover_l2_cm": 2.4027411937713623,
+            "full_chamfer_cm": 0.5316665172576904,
+            "workspace_chamfer_cm": 0.5005426406860352,
+            "mover_count": 303
+          },
+          "30": {
+            "stitched_mover_l2_cm": 2.961859941482544,
+            "full_chamfer_cm": 0.47010183334350586,
+            "workspace_chamfer_cm": 0.6520662307739258,
+            "mover_count": 353
+          },
+          "40": {
+            "stitched_mover_l2_cm": 2.7158305644989014,
+            "full_chamfer_cm": 0.5025765895843506,
+            "workspace_chamfer_cm": 0.5879762768745422,
+            "mover_count": 543
+          }
+        }
+      },
+      "velocity_audit": {
+        "cos1_mean": -0.16615796453564838,
+        "cos3_mean": -0.10547964951497676,
+        "per_boundary": {
+          "10": {
+            "cos1_mean": -0.12378633767366409,
+            "cos3_mean": -0.11487428098917007,
+            "active_points": 154
+          },
+          "20": {
+            "cos1_mean": -0.21265816688537598,
+            "cos3_mean": -0.12005679309368134,
+            "active_points": 122
+          },
+          "30": {
+            "cos1_mean": -0.17586636543273926,
+            "cos3_mean": -0.0756102129817009,
+            "active_points": 109
+          }
+        }
+      },
+      "survivor_counts": {
+        "10": 6091,
+        "20": 5398,
+        "30": 4881,
+        "40": 4414
+      }
+    },
+    {
+      "episode_id": "GuptaLab+553d1bd5+2023-06-18-19h-50m-10s",
+      "lab": "GuptaLab",
+      "starts": [
+        5,
+        15,
+        25,
+        35
+      ],
+      "metrics_by_mode": {
+        "zero_motion": {
+          "10": {
+            "stitched_mover_l2_cm": 2.0258541107177734,
+            "full_chamfer_cm": 0.3848940432071686,
+            "workspace_chamfer_cm": 0.2885938286781311,
+            "mover_count": 203
+          },
+          "20": {
+            "stitched_mover_l2_cm": 2.185046911239624,
+            "full_chamfer_cm": 0.9511629343032837,
+            "workspace_chamfer_cm": 0.7696868181228638,
+            "mover_count": 123
+          },
+          "30": {
+            "stitched_mover_l2_cm": 1.883681297302246,
+            "full_chamfer_cm": 1.8236985206604004,
+            "workspace_chamfer_cm": 1.3015800714492798,
+            "mover_count": 497
+          },
+          "40": {
+            "stitched_mover_l2_cm": 6.511636257171631,
+            "full_chamfer_cm": 3.3759565353393555,
+            "workspace_chamfer_cm": 7.628554344177246,
+            "mover_count": 713
+          }
+        },
+        "truncated_hold_10": {
+          "10": {
+            "stitched_mover_l2_cm": 2.2877774238586426,
+            "full_chamfer_cm": 0.5960701107978821,
+            "workspace_chamfer_cm": 0.5315409898757935,
+            "mover_count": 203
+          },
+          "20": {
+            "stitched_mover_l2_cm": 2.814466953277588,
+            "full_chamfer_cm": 1.0728634595870972,
+            "workspace_chamfer_cm": 0.9248762130737305,
+            "mover_count": 123
+          },
+          "30": {
+            "stitched_mover_l2_cm": 2.000694990158081,
+            "full_chamfer_cm": 1.9178881645202637,
+            "workspace_chamfer_cm": 1.3885676860809326,
+            "mover_count": 497
+          },
+          "40": {
+            "stitched_mover_l2_cm": 7.137280464172363,
+            "full_chamfer_cm": 3.496699094772339,
+            "workspace_chamfer_cm": 7.675868034362793,
+            "mover_count": 713
+          }
+        },
+        "zero_shot_stale_raw_features": {
+          "10": {
+            "stitched_mover_l2_cm": 2.2877774238586426,
+            "full_chamfer_cm": 0.5960701107978821,
+            "workspace_chamfer_cm": 0.5315409898757935,
+            "mover_count": 203
+          },
+          "20": {
+            "stitched_mover_l2_cm": 3.38580060005188,
+            "full_chamfer_cm": 1.2073854207992554,
+            "workspace_chamfer_cm": 1.1383198499679565,
+            "mover_count": 123
+          },
+          "30": {
+            "stitched_mover_l2_cm": 2.56967830657959,
+            "full_chamfer_cm": 2.2010374069213867,
+            "workspace_chamfer_cm": 1.660749912261963,
+            "mover_count": 497
+          },
+          "40": {
+            "stitched_mover_l2_cm": 4.221579551696777,
+            "full_chamfer_cm": 3.2896437644958496,
+            "workspace_chamfer_cm": 3.1899795532226562,
+            "mover_count": 713
+          }
+        },
+        "zero_shot_kinematic_advection": {
+          "10": {
+            "stitched_mover_l2_cm": 2.2877774238586426,
+            "full_chamfer_cm": 0.5960701107978821,
+            "workspace_chamfer_cm": 0.5315409898757935,
+            "mover_count": 203
+          },
+          "20": {
+            "stitched_mover_l2_cm": 3.3709616661071777,
+            "full_chamfer_cm": 1.1856354475021362,
+            "workspace_chamfer_cm": 1.138775110244751,
+            "mover_count": 123
+          },
+          "30": {
+            "stitched_mover_l2_cm": 2.063682794570923,
+            "full_chamfer_cm": 2.052597761154175,
+            "workspace_chamfer_cm": 1.3486683368682861,
+            "mover_count": 497
+          },
+          "40": {
+            "stitched_mover_l2_cm": 3.39589524269104,
+            "full_chamfer_cm": 3.0626542568206787,
+            "workspace_chamfer_cm": 2.4326624870300293,
+            "mover_count": 713
+          }
+        },
+        "semi_oracle_gt_coord_advection": {
+          "10": {
+            "stitched_mover_l2_cm": 2.2877774238586426,
+            "full_chamfer_cm": 0.5960701107978821,
+            "workspace_chamfer_cm": 0.5315409898757935,
+            "mover_count": 203
+          },
+          "20": {
+            "stitched_mover_l2_cm": 4.158752918243408,
+            "full_chamfer_cm": 0.6371610760688782,
+            "workspace_chamfer_cm": 0.8093473315238953,
+            "mover_count": 123
+          },
+          "30": {
+            "stitched_mover_l2_cm": 2.8709917068481445,
+            "full_chamfer_cm": 0.869169294834137,
+            "workspace_chamfer_cm": 2.492912769317627,
+            "mover_count": 497
+          },
+          "40": {
+            "stitched_mover_l2_cm": 2.142717123031616,
+            "full_chamfer_cm": 1.2499220371246338,
+            "workspace_chamfer_cm": 1.8825773000717163,
+            "mover_count": 713
+          }
+        },
+        "oracle_fresh_camera_upper_bound": {
+          "10": {
+            "stitched_mover_l2_cm": 2.2877774238586426,
+            "full_chamfer_cm": 0.5960701107978821,
+            "workspace_chamfer_cm": 0.5315409898757935,
+            "mover_count": 203
+          },
+          "20": {
+            "stitched_mover_l2_cm": 3.2944719791412354,
+            "full_chamfer_cm": 0.47966450452804565,
+            "workspace_chamfer_cm": 0.4776877462863922,
+            "mover_count": 123
+          },
+          "30": {
+            "stitched_mover_l2_cm": 2.4146170616149902,
+            "full_chamfer_cm": 0.6603984236717224,
+            "workspace_chamfer_cm": 1.3859130144119263,
+            "mover_count": 497
+          },
+          "40": {
+            "stitched_mover_l2_cm": 2.170013427734375,
+            "full_chamfer_cm": 0.6479728817939758,
+            "workspace_chamfer_cm": 1.0235087871551514,
+            "mover_count": 713
+          }
+        }
+      },
+      "velocity_audit": {
+        "cos1_mean": 0.5079377174111349,
+        "cos3_mean": 0.5524892906916598,
+        "per_boundary": {
+          "10": {
+            "cos1_mean": -0.5301503539085388,
+            "cos3_mean": -0.45149311423301697,
+            "active_points": 45
+          },
+          "20": {
+            "cos1_mean": -0.0011062502162531018,
+            "cos3_mean": 0.07225028425455093,
+            "active_points": 345
+          },
+          "30": {
+            "cos1_mean": 0.7710109949111938,
+            "cos3_mean": 0.8206754326820374,
+            "active_points": 539
+          }
+        }
+      },
+      "survivor_counts": {
+        "10": 4132,
+        "20": 3893,
+        "30": 3691,
+        "40": 3258
+      }
+    },
+    {
+      "episode_id": "ILIAD+7ae1bcff+2023-05-24-19h-14m-03s",
+      "lab": "ILIAD",
+      "starts": [
+        85,
+        95,
+        105,
+        115
+      ],
+      "metrics_by_mode": {
+        "zero_motion": {
+          "10": {
+            "stitched_mover_l2_cm": 6.072935581207275,
+            "full_chamfer_cm": 0.5428504347801208,
+            "workspace_chamfer_cm": 0.6836947202682495,
+            "mover_count": 671
+          },
+          "20": {
+            "stitched_mover_l2_cm": 4.168880939483643,
+            "full_chamfer_cm": 0.9151076674461365,
+            "workspace_chamfer_cm": 1.0157698392868042,
+            "mover_count": 706
+          },
+          "30": {
+            "stitched_mover_l2_cm": 3.878068447113037,
+            "full_chamfer_cm": 1.3589524030685425,
+            "workspace_chamfer_cm": 1.1605486869812012,
+            "mover_count": 1257
+          },
+          "40": {
+            "stitched_mover_l2_cm": 3.772834300994873,
+            "full_chamfer_cm": 1.386890172958374,
+            "workspace_chamfer_cm": 1.1841719150543213,
+            "mover_count": 1029
+          }
+        },
+        "truncated_hold_10": {
+          "10": {
+            "stitched_mover_l2_cm": 5.680426597595215,
+            "full_chamfer_cm": 0.8766945600509644,
+            "workspace_chamfer_cm": 0.9632946848869324,
+            "mover_count": 671
+          },
+          "20": {
+            "stitched_mover_l2_cm": 3.8531768321990967,
+            "full_chamfer_cm": 1.1680619716644287,
+            "workspace_chamfer_cm": 1.2191486358642578,
+            "mover_count": 706
+          },
+          "30": {
+            "stitched_mover_l2_cm": 3.7503767013549805,
+            "full_chamfer_cm": 1.5069652795791626,
+            "workspace_chamfer_cm": 1.3836411237716675,
+            "mover_count": 1257
+          },
+          "40": {
+            "stitched_mover_l2_cm": 3.7680346965789795,
+            "full_chamfer_cm": 1.5386773347854614,
+            "workspace_chamfer_cm": 1.3985382318496704,
+            "mover_count": 1029
+          }
+        },
+        "zero_shot_stale_raw_features": {
+          "10": {
+            "stitched_mover_l2_cm": 5.680426597595215,
+            "full_chamfer_cm": 0.8766945600509644,
+            "workspace_chamfer_cm": 0.9632946848869324,
+            "mover_count": 671
+          },
+          "20": {
+            "stitched_mover_l2_cm": 4.268902778625488,
+            "full_chamfer_cm": 1.7258802652359009,
+            "workspace_chamfer_cm": 1.428683876991272,
+            "mover_count": 706
+          },
+          "30": {
+            "stitched_mover_l2_cm": 9.061893463134766,
+            "full_chamfer_cm": 2.8978796005249023,
+            "workspace_chamfer_cm": 3.139892578125,
+            "mover_count": 1257
+          },
+          "40": {
+            "stitched_mover_l2_cm": 16.662015914916992,
+            "full_chamfer_cm": 4.480609893798828,
+            "workspace_chamfer_cm": 5.302826404571533,
+            "mover_count": 1029
+          }
+        },
+        "zero_shot_kinematic_advection": {
+          "10": {
+            "stitched_mover_l2_cm": 5.680426597595215,
+            "full_chamfer_cm": 0.8766945600509644,
+            "workspace_chamfer_cm": 0.9632946848869324,
+            "mover_count": 671
+          },
+          "20": {
+            "stitched_mover_l2_cm": 4.294203281402588,
+            "full_chamfer_cm": 1.7107566595077515,
+            "workspace_chamfer_cm": 1.4284242391586304,
+            "mover_count": 706
+          },
+          "30": {
+            "stitched_mover_l2_cm": 12.632439613342285,
+            "full_chamfer_cm": 3.4257400035858154,
+            "workspace_chamfer_cm": 4.625502586364746,
+            "mover_count": 1257
+          },
+          "40": {
+            "stitched_mover_l2_cm": 19.05034065246582,
+            "full_chamfer_cm": 5.145068645477295,
+            "workspace_chamfer_cm": 7.335442543029785,
+            "mover_count": 1029
+          }
+        },
+        "semi_oracle_gt_coord_advection": {
+          "10": {
+            "stitched_mover_l2_cm": 5.680426597595215,
+            "full_chamfer_cm": 0.8766945600509644,
+            "workspace_chamfer_cm": 0.9632946848869324,
+            "mover_count": 671
+          },
+          "20": {
+            "stitched_mover_l2_cm": 5.107030868530273,
+            "full_chamfer_cm": 0.7829372882843018,
+            "workspace_chamfer_cm": 0.7755087018013,
+            "mover_count": 706
+          },
+          "30": {
+            "stitched_mover_l2_cm": 4.394517421722412,
+            "full_chamfer_cm": 0.915303111076355,
+            "workspace_chamfer_cm": 1.0877712965011597,
+            "mover_count": 1257
+          },
+          "40": {
+            "stitched_mover_l2_cm": 4.529251575469971,
+            "full_chamfer_cm": 0.9647952318191528,
+            "workspace_chamfer_cm": 1.1815593242645264,
+            "mover_count": 1029
+          }
+        },
+        "oracle_fresh_camera_upper_bound": {
+          "10": {
+            "stitched_mover_l2_cm": 5.680426597595215,
+            "full_chamfer_cm": 0.8766945600509644,
+            "workspace_chamfer_cm": 0.9632946848869324,
+            "mover_count": 671
+          },
+          "20": {
+            "stitched_mover_l2_cm": 4.951326370239258,
+            "full_chamfer_cm": 0.7039522528648376,
+            "workspace_chamfer_cm": 0.8264240622520447,
+            "mover_count": 706
+          },
+          "30": {
+            "stitched_mover_l2_cm": 4.279309272766113,
+            "full_chamfer_cm": 0.8666010499000549,
+            "workspace_chamfer_cm": 1.0646755695343018,
+            "mover_count": 1257
+          },
+          "40": {
+            "stitched_mover_l2_cm": 4.002058982849121,
+            "full_chamfer_cm": 0.759711503982544,
+            "workspace_chamfer_cm": 1.159650206565857,
+            "mover_count": 1029
+          }
+        }
+      },
+      "velocity_audit": {
+        "cos1_mean": -0.39902724391861405,
+        "cos3_mean": -0.43792407052819005,
+        "per_boundary": {
+          "10": {
+            "cos1_mean": -0.6096457839012146,
+            "cos3_mean": -0.5978748798370361,
+            "active_points": 243
+          },
+          "20": {
+            "cos1_mean": -0.363352507352829,
+            "cos3_mean": -0.4065963327884674,
+            "active_points": 527
+          },
+          "30": {
+            "cos1_mean": -0.31536775827407837,
+            "cos3_mean": -0.38066625595092773,
+            "active_points": 373
+          }
+        }
+      },
+      "survivor_counts": {
+        "10": 6581,
+        "20": 6290,
+        "30": 5676,
+        "40": 5086
+      }
+    },
+    {
+      "episode_id": "RAD+c6cf6b42+2023-11-18-18h-06m-48s",
+      "lab": "RAD",
+      "starts": [
+        225,
+        235,
+        245,
+        255
+      ],
+      "metrics_by_mode": {
+        "zero_motion": {
+          "10": {
+            "stitched_mover_l2_cm": 2.6643123626708984,
+            "full_chamfer_cm": 0.32710111141204834,
+            "workspace_chamfer_cm": 0.30081474781036377,
+            "mover_count": 342
+          },
+          "20": {
+            "stitched_mover_l2_cm": 2.8917746543884277,
+            "full_chamfer_cm": 0.932420015335083,
+            "workspace_chamfer_cm": 1.0822409391403198,
+            "mover_count": 546
+          },
+          "30": {
+            "stitched_mover_l2_cm": 2.7356510162353516,
+            "full_chamfer_cm": 0.9197193384170532,
+            "workspace_chamfer_cm": 1.1122550964355469,
+            "mover_count": 579
+          },
+          "40": {
+            "stitched_mover_l2_cm": 2.9874560832977295,
+            "full_chamfer_cm": 0.9533585906028748,
+            "workspace_chamfer_cm": 1.2129791975021362,
+            "mover_count": 814
+          }
+        },
+        "truncated_hold_10": {
+          "10": {
+            "stitched_mover_l2_cm": 2.372687339782715,
+            "full_chamfer_cm": 0.5128837823867798,
+            "workspace_chamfer_cm": 0.8293303847312927,
+            "mover_count": 342
+          },
+          "20": {
+            "stitched_mover_l2_cm": 2.9015591144561768,
+            "full_chamfer_cm": 1.0139952898025513,
+            "workspace_chamfer_cm": 1.1631340980529785,
+            "mover_count": 546
+          },
+          "30": {
+            "stitched_mover_l2_cm": 2.8096091747283936,
+            "full_chamfer_cm": 1.00408935546875,
+            "workspace_chamfer_cm": 1.1900005340576172,
+            "mover_count": 579
+          },
+          "40": {
+            "stitched_mover_l2_cm": 3.054619312286377,
+            "full_chamfer_cm": 1.0527547597885132,
+            "workspace_chamfer_cm": 1.3258417844772339,
+            "mover_count": 814
+          }
+        },
+        "zero_shot_stale_raw_features": {
+          "10": {
+            "stitched_mover_l2_cm": 2.372687339782715,
+            "full_chamfer_cm": 0.5128837823867798,
+            "workspace_chamfer_cm": 0.8293303847312927,
+            "mover_count": 342
+          },
+          "20": {
+            "stitched_mover_l2_cm": 2.7596590518951416,
+            "full_chamfer_cm": 1.1523232460021973,
+            "workspace_chamfer_cm": 1.3749028444290161,
+            "mover_count": 546
+          },
+          "30": {
+            "stitched_mover_l2_cm": 2.7018041610717773,
+            "full_chamfer_cm": 1.2751539945602417,
+            "workspace_chamfer_cm": 1.38286292552948,
+            "mover_count": 579
+          },
+          "40": {
+            "stitched_mover_l2_cm": 3.035278558731079,
+            "full_chamfer_cm": 1.4140968322753906,
+            "workspace_chamfer_cm": 1.541264533996582,
+            "mover_count": 814
+          }
+        },
+        "zero_shot_kinematic_advection": {
+          "10": {
+            "stitched_mover_l2_cm": 2.372687339782715,
+            "full_chamfer_cm": 0.5128837823867798,
+            "workspace_chamfer_cm": 0.8293303847312927,
+            "mover_count": 342
+          },
+          "20": {
+            "stitched_mover_l2_cm": 2.499795913696289,
+            "full_chamfer_cm": 1.168750286102295,
+            "workspace_chamfer_cm": 1.3413238525390625,
+            "mover_count": 546
+          },
+          "30": {
+            "stitched_mover_l2_cm": 2.4430322647094727,
+            "full_chamfer_cm": 1.3036874532699585,
+            "workspace_chamfer_cm": 1.3961420059204102,
+            "mover_count": 579
+          },
+          "40": {
+            "stitched_mover_l2_cm": 2.624048948287964,
+            "full_chamfer_cm": 1.4711986780166626,
+            "workspace_chamfer_cm": 1.624455451965332,
+            "mover_count": 814
+          }
+        },
+        "semi_oracle_gt_coord_advection": {
+          "10": {
+            "stitched_mover_l2_cm": 2.372687339782715,
+            "full_chamfer_cm": 0.5128837823867798,
+            "workspace_chamfer_cm": 0.8293303847312927,
+            "mover_count": 342
+          },
+          "20": {
+            "stitched_mover_l2_cm": 2.5471243858337402,
+            "full_chamfer_cm": 0.7109944224357605,
+            "workspace_chamfer_cm": 1.4107873439788818,
+            "mover_count": 546
+          },
+          "30": {
+            "stitched_mover_l2_cm": 3.1259548664093018,
+            "full_chamfer_cm": 0.6252164840698242,
+            "workspace_chamfer_cm": 0.8734034299850464,
+            "mover_count": 579
+          },
+          "40": {
+            "stitched_mover_l2_cm": 2.6270852088928223,
+            "full_chamfer_cm": 0.7353307008743286,
+            "workspace_chamfer_cm": 0.7127251625061035,
+            "mover_count": 814
+          }
+        },
+        "oracle_fresh_camera_upper_bound": {
+          "10": {
+            "stitched_mover_l2_cm": 2.372687339782715,
+            "full_chamfer_cm": 0.5128837823867798,
+            "workspace_chamfer_cm": 0.8293303847312927,
+            "mover_count": 342
+          },
+          "20": {
+            "stitched_mover_l2_cm": 2.49491548538208,
+            "full_chamfer_cm": 0.6117433309555054,
+            "workspace_chamfer_cm": 0.8740938901901245,
+            "mover_count": 546
+          },
+          "30": {
+            "stitched_mover_l2_cm": 3.131108045578003,
+            "full_chamfer_cm": 0.5990822911262512,
+            "workspace_chamfer_cm": 0.8906506299972534,
+            "mover_count": 579
+          },
+          "40": {
+            "stitched_mover_l2_cm": 2.1989541053771973,
+            "full_chamfer_cm": 0.5873188972473145,
+            "workspace_chamfer_cm": 0.6645060181617737,
+            "mover_count": 814
+          }
+        }
+      },
+      "velocity_audit": {
+        "cos1_mean": -0.007193057002172165,
+        "cos3_mean": -0.013820606197432144,
+        "per_boundary": {
+          "10": {
+            "cos1_mean": 0.3021297752857208,
+            "cos3_mean": 0.29491090774536133,
+            "active_points": 299
+          },
+          "20": {
+            "cos1_mean": -0.05531201511621475,
+            "cos3_mean": 0.022539149969816208,
+            "active_points": 97
+          },
+          "30": {
+            "cos1_mean": -0.45077186822891235,
+            "cos3_mean": -0.4757155179977417,
+            "active_points": 205
+          }
+        }
+      },
+      "survivor_counts": {
+        "10": 6152,
+        "20": 5672,
+        "30": 5471,
+        "40": 5263
+      }
+    },
+    {
+      "episode_id": "REAL+4f8ca688+2023-06-08-12h-04m-25s",
+      "lab": "REAL",
+      "starts": [
+        65,
+        75,
+        85,
+        95
+      ],
+      "metrics_by_mode": {
+        "zero_motion": {
+          "10": {
+            "stitched_mover_l2_cm": 3.3917222023010254,
+            "full_chamfer_cm": 0.5734583139419556,
+            "workspace_chamfer_cm": 0.7042019367218018,
+            "mover_count": 546
+          },
+          "20": {
+            "stitched_mover_l2_cm": 7.114108562469482,
+            "full_chamfer_cm": 3.596014976501465,
+            "workspace_chamfer_cm": 2.7282602787017822,
+            "mover_count": 694
+          },
+          "30": {
+            "stitched_mover_l2_cm": 9.93224048614502,
+            "full_chamfer_cm": 3.244422674179077,
+            "workspace_chamfer_cm": 1.766232967376709,
+            "mover_count": 536
+          },
+          "40": {
+            "stitched_mover_l2_cm": 8.46033000946045,
+            "full_chamfer_cm": 2.684699773788452,
+            "workspace_chamfer_cm": 1.7939074039459229,
+            "mover_count": 550
+          }
+        },
+        "truncated_hold_10": {
+          "10": {
+            "stitched_mover_l2_cm": 2.8770437240600586,
+            "full_chamfer_cm": 0.7584439516067505,
+            "workspace_chamfer_cm": 0.722404956817627,
+            "mover_count": 546
+          },
+          "20": {
+            "stitched_mover_l2_cm": 6.5496697425842285,
+            "full_chamfer_cm": 3.6945157051086426,
+            "workspace_chamfer_cm": 2.77782940864563,
+            "mover_count": 694
+          },
+          "30": {
+            "stitched_mover_l2_cm": 9.255585670471191,
+            "full_chamfer_cm": 3.259070873260498,
+            "workspace_chamfer_cm": 1.8327362537384033,
+            "mover_count": 536
+          },
+          "40": {
+            "stitched_mover_l2_cm": 8.115736961364746,
+            "full_chamfer_cm": 2.7285900115966797,
+            "workspace_chamfer_cm": 1.8540196418762207,
+            "mover_count": 550
+          }
+        },
+        "zero_shot_stale_raw_features": {
+          "10": {
+            "stitched_mover_l2_cm": 2.8770437240600586,
+            "full_chamfer_cm": 0.7584439516067505,
+            "workspace_chamfer_cm": 0.722404956817627,
+            "mover_count": 546
+          },
+          "20": {
+            "stitched_mover_l2_cm": 5.98879861831665,
+            "full_chamfer_cm": 3.8841333389282227,
+            "workspace_chamfer_cm": 2.1290946006774902,
+            "mover_count": 694
+          },
+          "30": {
+            "stitched_mover_l2_cm": 7.909135341644287,
+            "full_chamfer_cm": 4.210197925567627,
+            "workspace_chamfer_cm": 2.507629156112671,
+            "mover_count": 536
+          },
+          "40": {
+            "stitched_mover_l2_cm": 8.587862014770508,
+            "full_chamfer_cm": 3.8458242416381836,
+            "workspace_chamfer_cm": 2.9729788303375244,
+            "mover_count": 550
+          }
+        },
+        "zero_shot_kinematic_advection": {
+          "10": {
+            "stitched_mover_l2_cm": 2.8770437240600586,
+            "full_chamfer_cm": 0.7584439516067505,
+            "workspace_chamfer_cm": 0.722404956817627,
+            "mover_count": 546
+          },
+          "20": {
+            "stitched_mover_l2_cm": 5.695294380187988,
+            "full_chamfer_cm": 3.7846083641052246,
+            "workspace_chamfer_cm": 1.9866000413894653,
+            "mover_count": 694
+          },
+          "30": {
+            "stitched_mover_l2_cm": 7.578548908233643,
+            "full_chamfer_cm": 4.127162456512451,
+            "workspace_chamfer_cm": 2.424025535583496,
+            "mover_count": 536
+          },
+          "40": {
+            "stitched_mover_l2_cm": 9.095419883728027,
+            "full_chamfer_cm": 3.798509120941162,
+            "workspace_chamfer_cm": 3.2448153495788574,
+            "mover_count": 550
+          }
+        },
+        "semi_oracle_gt_coord_advection": {
+          "10": {
+            "stitched_mover_l2_cm": 2.8770437240600586,
+            "full_chamfer_cm": 0.7584439516067505,
+            "workspace_chamfer_cm": 0.722404956817627,
+            "mover_count": 546
+          },
+          "20": {
+            "stitched_mover_l2_cm": 5.4551262855529785,
+            "full_chamfer_cm": 1.110429286956787,
+            "workspace_chamfer_cm": 1.4865230321884155,
+            "mover_count": 694
+          },
+          "30": {
+            "stitched_mover_l2_cm": 4.212712287902832,
+            "full_chamfer_cm": 1.1464903354644775,
+            "workspace_chamfer_cm": 1.3440182209014893,
+            "mover_count": 536
+          },
+          "40": {
+            "stitched_mover_l2_cm": 5.730079174041748,
+            "full_chamfer_cm": 1.4917904138565063,
+            "workspace_chamfer_cm": 2.042973041534424,
+            "mover_count": 550
+          }
+        },
+        "oracle_fresh_camera_upper_bound": {
+          "10": {
+            "stitched_mover_l2_cm": 2.8770437240600586,
+            "full_chamfer_cm": 0.7584439516067505,
+            "workspace_chamfer_cm": 0.722404956817627,
+            "mover_count": 546
+          },
+          "20": {
+            "stitched_mover_l2_cm": 5.605197906494141,
+            "full_chamfer_cm": 1.018624186515808,
+            "workspace_chamfer_cm": 1.421148419380188,
+            "mover_count": 694
+          },
+          "30": {
+            "stitched_mover_l2_cm": 2.730849504470825,
+            "full_chamfer_cm": 0.7017273306846619,
+            "workspace_chamfer_cm": 0.698144257068634,
+            "mover_count": 536
+          },
+          "40": {
+            "stitched_mover_l2_cm": 3.0600035190582275,
+            "full_chamfer_cm": 0.8587198257446289,
+            "workspace_chamfer_cm": 1.0638684034347534,
+            "mover_count": 550
+          }
+        }
+      },
+      "velocity_audit": {
+        "cos1_mean": -0.039858063071666436,
+        "cos3_mean": -0.1434129198620978,
+        "per_boundary": {
+          "10": {
+            "cos1_mean": -0.18171177804470062,
+            "cos3_mean": -0.1343768686056137,
+            "active_points": 344
+          },
+          "20": {
+            "cos1_mean": -0.04542065039277077,
+            "cos3_mean": -0.16714109480381012,
+            "active_points": 245
+          },
+          "30": {
+            "cos1_mean": 0.13543108105659485,
+            "cos3_mean": -0.13426773250102997,
+            "active_points": 290
+          }
+        }
+      },
+      "survivor_counts": {
+        "10": 3428,
+        "20": 2953,
+        "30": 2734,
+        "40": 2474
+      }
+    },
+    {
+      "episode_id": "TRI+938130c4+2023-08-09-16h-02m-58s",
+      "lab": "TRI",
+      "starts": [
+        5,
+        15,
+        25,
+        35
+      ],
+      "metrics_by_mode": {
+        "zero_motion": {
+          "10": {
+            "stitched_mover_l2_cm": 2.9080147743225098,
+            "full_chamfer_cm": 0.4679723083972931,
+            "workspace_chamfer_cm": 0.467758446931839,
+            "mover_count": 367
+          },
+          "20": {
+            "stitched_mover_l2_cm": 3.333672046661377,
+            "full_chamfer_cm": 1.340383529663086,
+            "workspace_chamfer_cm": 1.095286250114441,
+            "mover_count": 324
+          },
+          "30": {
+            "stitched_mover_l2_cm": 3.288858652114868,
+            "full_chamfer_cm": 1.2758677005767822,
+            "workspace_chamfer_cm": 1.10343337059021,
+            "mover_count": 259
+          },
+          "40": {
+            "stitched_mover_l2_cm": 3.2216854095458984,
+            "full_chamfer_cm": 1.4502880573272705,
+            "workspace_chamfer_cm": 1.1501340866088867,
+            "mover_count": 295
+          }
+        },
+        "truncated_hold_10": {
+          "10": {
+            "stitched_mover_l2_cm": 2.8958137035369873,
+            "full_chamfer_cm": 0.858113169670105,
+            "workspace_chamfer_cm": 0.8160926103591919,
+            "mover_count": 367
+          },
+          "20": {
+            "stitched_mover_l2_cm": 3.267848014831543,
+            "full_chamfer_cm": 1.5736991167068481,
+            "workspace_chamfer_cm": 1.3905644416809082,
+            "mover_count": 324
+          },
+          "30": {
+            "stitched_mover_l2_cm": 3.3933706283569336,
+            "full_chamfer_cm": 1.586884617805481,
+            "workspace_chamfer_cm": 1.3780364990234375,
+            "mover_count": 259
+          },
+          "40": {
+            "stitched_mover_l2_cm": 3.263607978820801,
+            "full_chamfer_cm": 1.6524559259414673,
+            "workspace_chamfer_cm": 1.3472471237182617,
+            "mover_count": 295
+          }
+        },
+        "zero_shot_stale_raw_features": {
+          "10": {
+            "stitched_mover_l2_cm": 2.8958137035369873,
+            "full_chamfer_cm": 0.858113169670105,
+            "workspace_chamfer_cm": 0.8160926103591919,
+            "mover_count": 367
+          },
+          "20": {
+            "stitched_mover_l2_cm": 3.490665912628174,
+            "full_chamfer_cm": 1.7799243927001953,
+            "workspace_chamfer_cm": 1.6105016469955444,
+            "mover_count": 324
+          },
+          "30": {
+            "stitched_mover_l2_cm": 3.997600793838501,
+            "full_chamfer_cm": 2.0276858806610107,
+            "workspace_chamfer_cm": 1.8600218296051025,
+            "mover_count": 259
+          },
+          "40": {
+            "stitched_mover_l2_cm": 4.575353622436523,
+            "full_chamfer_cm": 2.2640271186828613,
+            "workspace_chamfer_cm": 1.9943528175354004,
+            "mover_count": 295
+          }
+        },
+        "zero_shot_kinematic_advection": {
+          "10": {
+            "stitched_mover_l2_cm": 2.8958137035369873,
+            "full_chamfer_cm": 0.858113169670105,
+            "workspace_chamfer_cm": 0.8160926103591919,
+            "mover_count": 367
+          },
+          "20": {
+            "stitched_mover_l2_cm": 3.490715742111206,
+            "full_chamfer_cm": 1.7800817489624023,
+            "workspace_chamfer_cm": 1.6093387603759766,
+            "mover_count": 324
+          },
+          "30": {
+            "stitched_mover_l2_cm": 4.7581963539123535,
+            "full_chamfer_cm": 2.0729193687438965,
+            "workspace_chamfer_cm": 2.0080320835113525,
+            "mover_count": 259
+          },
+          "40": {
+            "stitched_mover_l2_cm": 5.022533893585205,
+            "full_chamfer_cm": 2.236671209335327,
+            "workspace_chamfer_cm": 2.026221990585327,
+            "mover_count": 295
+          }
+        },
+        "semi_oracle_gt_coord_advection": {
+          "10": {
+            "stitched_mover_l2_cm": 2.8958137035369873,
+            "full_chamfer_cm": 0.858113169670105,
+            "workspace_chamfer_cm": 0.8160926103591919,
+            "mover_count": 367
+          },
+          "20": {
+            "stitched_mover_l2_cm": 3.516815662384033,
+            "full_chamfer_cm": 0.7768682241439819,
+            "workspace_chamfer_cm": 0.8933076858520508,
+            "mover_count": 324
+          },
+          "30": {
+            "stitched_mover_l2_cm": 3.450924873352051,
+            "full_chamfer_cm": 0.8293872475624084,
+            "workspace_chamfer_cm": 1.1210858821868896,
+            "mover_count": 259
+          },
+          "40": {
+            "stitched_mover_l2_cm": 2.633476734161377,
+            "full_chamfer_cm": 0.6437914371490479,
+            "workspace_chamfer_cm": 0.680074155330658,
+            "mover_count": 295
+          }
+        },
+        "oracle_fresh_camera_upper_bound": {
+          "10": {
+            "stitched_mover_l2_cm": 2.8958137035369873,
+            "full_chamfer_cm": 0.858113169670105,
+            "workspace_chamfer_cm": 0.8160926103591919,
+            "mover_count": 367
+          },
+          "20": {
+            "stitched_mover_l2_cm": 3.2226455211639404,
+            "full_chamfer_cm": 0.7345675230026245,
+            "workspace_chamfer_cm": 0.868899941444397,
+            "mover_count": 324
+          },
+          "30": {
+            "stitched_mover_l2_cm": 3.3192715644836426,
+            "full_chamfer_cm": 0.7603314518928528,
+            "workspace_chamfer_cm": 0.8835551142692566,
+            "mover_count": 259
+          },
+          "40": {
+            "stitched_mover_l2_cm": 2.327547073364258,
+            "full_chamfer_cm": 0.6285955309867859,
+            "workspace_chamfer_cm": 0.7375341653823853,
+            "mover_count": 295
+          }
+        }
+      },
+      "velocity_audit": {
+        "cos1_mean": -0.19370951555054455,
+        "cos3_mean": -0.19951625608089493,
+        "per_boundary": {
+          "10": {
+            "cos1_mean": -0.3027297556400299,
+            "cos3_mean": -0.2505311965942383,
+            "active_points": 206
+          },
+          "20": {
+            "cos1_mean": -0.0007763179019093513,
+            "cos3_mean": -0.10919510573148727,
+            "active_points": 141
+          },
+          "30": {
+            "cos1_mean": -0.26779094338417053,
+            "cos3_mean": -0.23184871673583984,
+            "active_points": 69
+          }
+        }
+      },
+      "survivor_counts": {
+        "10": 3598,
+        "20": 3222,
+        "30": 2878,
+        "40": 2712
+      }
+    },
+    {
+      "episode_id": "WEIRD+f61abce9+2023-12-06-18h-37m-38s",
+      "lab": "WEIRD",
+      "starts": [
+        105,
+        115,
+        125,
+        135
+      ],
+      "metrics_by_mode": {
+        "zero_motion": {
+          "10": {
+            "stitched_mover_l2_cm": 24.57233428955078,
+            "full_chamfer_cm": 2.934844493865967,
+            "workspace_chamfer_cm": 0.6411375999450684,
+            "mover_count": 891
+          },
+          "20": {
+            "stitched_mover_l2_cm": 24.924570083618164,
+            "full_chamfer_cm": 3.0438830852508545,
+            "workspace_chamfer_cm": 1.0028321743011475,
+            "mover_count": 881
+          },
+          "30": {
+            "stitched_mover_l2_cm": 25.29062271118164,
+            "full_chamfer_cm": 3.7983648777008057,
+            "workspace_chamfer_cm": 1.4022533893585205,
+            "mover_count": 698
+          },
+          "40": {
+            "stitched_mover_l2_cm": 5.010764122009277,
+            "full_chamfer_cm": 2.2734928131103516,
+            "workspace_chamfer_cm": 1.422504186630249,
+            "mover_count": 462
+          }
+        },
+        "truncated_hold_10": {
+          "10": {
+            "stitched_mover_l2_cm": 6.7778239250183105,
+            "full_chamfer_cm": 0.9573582410812378,
+            "workspace_chamfer_cm": 0.7760077714920044,
+            "mover_count": 891
+          },
+          "20": {
+            "stitched_mover_l2_cm": 7.027559757232666,
+            "full_chamfer_cm": 1.1989825963974,
+            "workspace_chamfer_cm": 1.0651359558105469,
+            "mover_count": 881
+          },
+          "30": {
+            "stitched_mover_l2_cm": 8.278910636901855,
+            "full_chamfer_cm": 1.9467521905899048,
+            "workspace_chamfer_cm": 1.428349256515503,
+            "mover_count": 698
+          },
+          "40": {
+            "stitched_mover_l2_cm": 4.420403957366943,
+            "full_chamfer_cm": 1.5964514017105103,
+            "workspace_chamfer_cm": 1.5221158266067505,
+            "mover_count": 462
+          }
+        },
+        "zero_shot_stale_raw_features": {
+          "10": {
+            "stitched_mover_l2_cm": 6.7778239250183105,
+            "full_chamfer_cm": 0.9573582410812378,
+            "workspace_chamfer_cm": 0.7760077714920044,
+            "mover_count": 891
+          },
+          "20": {
+            "stitched_mover_l2_cm": 10.075716972351074,
+            "full_chamfer_cm": 1.6183547973632812,
+            "workspace_chamfer_cm": 1.1709578037261963,
+            "mover_count": 881
+          },
+          "30": {
+            "stitched_mover_l2_cm": 8.788930892944336,
+            "full_chamfer_cm": 2.15761137008667,
+            "workspace_chamfer_cm": 1.6783289909362793,
+            "mover_count": 698
+          },
+          "40": {
+            "stitched_mover_l2_cm": 4.9126458168029785,
+            "full_chamfer_cm": 1.8661036491394043,
+            "workspace_chamfer_cm": 1.9627856016159058,
+            "mover_count": 462
+          }
+        },
+        "zero_shot_kinematic_advection": {
+          "10": {
+            "stitched_mover_l2_cm": 6.7778239250183105,
+            "full_chamfer_cm": 0.9573582410812378,
+            "workspace_chamfer_cm": 0.7760077714920044,
+            "mover_count": 891
+          },
+          "20": {
+            "stitched_mover_l2_cm": 12.399201393127441,
+            "full_chamfer_cm": 1.8540984392166138,
+            "workspace_chamfer_cm": 1.1742101907730103,
+            "mover_count": 881
+          },
+          "30": {
+            "stitched_mover_l2_cm": 12.152522087097168,
+            "full_chamfer_cm": 2.488534450531006,
+            "workspace_chamfer_cm": 1.6892592906951904,
+            "mover_count": 698
+          },
+          "40": {
+            "stitched_mover_l2_cm": 4.702174663543701,
+            "full_chamfer_cm": 1.9610475301742554,
+            "workspace_chamfer_cm": 1.9647809267044067,
+            "mover_count": 462
+          }
+        },
+        "semi_oracle_gt_coord_advection": {
+          "10": {
+            "stitched_mover_l2_cm": 6.7778239250183105,
+            "full_chamfer_cm": 0.9573582410812378,
+            "workspace_chamfer_cm": 0.7760077714920044,
+            "mover_count": 891
+          },
+          "20": {
+            "stitched_mover_l2_cm": 4.1626105308532715,
+            "full_chamfer_cm": 1.3035861253738403,
+            "workspace_chamfer_cm": 0.7000523805618286,
+            "mover_count": 881
+          },
+          "30": {
+            "stitched_mover_l2_cm": 7.469696521759033,
+            "full_chamfer_cm": 1.2150568962097168,
+            "workspace_chamfer_cm": 0.7753496766090393,
+            "mover_count": 698
+          },
+          "40": {
+            "stitched_mover_l2_cm": 5.483203887939453,
+            "full_chamfer_cm": 1.260347604751587,
+            "workspace_chamfer_cm": 1.5734636783599854,
+            "mover_count": 462
+          }
+        },
+        "oracle_fresh_camera_upper_bound": {
+          "10": {
+            "stitched_mover_l2_cm": 6.7778239250183105,
+            "full_chamfer_cm": 0.9573582410812378,
+            "workspace_chamfer_cm": 0.7760077714920044,
+            "mover_count": 891
+          },
+          "20": {
+            "stitched_mover_l2_cm": 4.467596530914307,
+            "full_chamfer_cm": 1.142910122871399,
+            "workspace_chamfer_cm": 0.6532065272331238,
+            "mover_count": 881
+          },
+          "30": {
+            "stitched_mover_l2_cm": 3.970588445663452,
+            "full_chamfer_cm": 0.7056103348731995,
+            "workspace_chamfer_cm": 0.6520740389823914,
+            "mover_count": 698
+          },
+          "40": {
+            "stitched_mover_l2_cm": 4.9492692947387695,
+            "full_chamfer_cm": 0.9224278926849365,
+            "workspace_chamfer_cm": 1.0284980535507202,
+            "mover_count": 462
+          }
+        }
+      },
+      "velocity_audit": {
+        "cos1_mean": 0.04981600586772144,
+        "cos3_mean": -0.35581770239475957,
+        "per_boundary": {
+          "10": {
+            "cos1_mean": -0.029737088829278946,
+            "cos3_mean": -0.1724739372730255,
+            "active_points": 189
+          },
+          "20": {
+            "cos1_mean": 0.45255157351493835,
+            "cos3_mean": -0.7156497240066528,
+            "active_points": 316
+          },
+          "30": {
+            "cos1_mean": -0.2900811731815338,
+            "cos3_mean": -0.11823196709156036,
+            "active_points": 332
+          }
+        }
+      },
+      "survivor_counts": {
+        "10": 3583,
+        "20": 3383,
+        "30": 2736,
+        "40": 2306
+      }
+    }
+  ]
+}

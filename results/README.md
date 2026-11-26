@@ -9,6 +9,7 @@ The [overview notebook](../docs/overview.ipynb#artifacts) and [stage notebooks](
 | [Baseline](phase2/baseline_smoke.json) · [metrics](phase2/baseline_metrics.json) | Official single-chunk PointWorld evaluation on two development clips |
 | [Viewer regression](phase2/viewer_smoke.json) | Viser lifecycle tests and interactive serving/shutdown check |
 | [Original repeatability](phase3/repeatability_original.json) · [coalesced repeatability](phase3/repeatability_coalesced.json) | One-clip original-path hash race diagnosis vs. deterministic coalesced outputs |
+| [Stage A dev](stageA/multichunk_dev.json) · [Stage A diagnosis](stageA/multichunk_diagnosis.json) | 8-dev / 32-eval unseen multi-lab 4-chunk (`10–40` steps) benchmark, `strict_official` subsets, and quasi-static velocity cosine audit |
 | [Figures](figures/) · [tables](tables/) | Experiment plots and summary tables promoted per stage |
 
 Keep heavy prediction arrays, intermediate renders, and raw logs under `outputs/` and `logs/`. Promote compact, traceable JSON summaries (with seeds, revisions, hashes, and evaluation metrics) into `results/`.

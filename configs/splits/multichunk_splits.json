@@ -1,0 +1,5893 @@
+{
+  "multichunk_dev_chains": [
+    {
+      "clip_keys": [
+        "60:71",
+        "70:81",
+        "80:91",
+        "90:101"
+      ],
+      "episode_id": "AUTOLab+7cb094d5+2023-12-14-09h-08m-44s",
+      "est_movers": 393,
+      "est_p95_disp_cm": 20.5,
+      "lab": "AUTOLab",
+      "official_test_chunks": 2,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+7cb094d5+2023-12-14-09h-08m-44s_flows.h5",
+      "starts": [
+        60,
+        70,
+        80,
+        90
+      ],
+      "wds_keys": [
+        "AUTOLab+7cb094d5+2023-12-14-09h-08m-44s_flows-60:71",
+        "AUTOLab+7cb094d5+2023-12-14-09h-08m-44s_flows-70:81",
+        "AUTOLab+7cb094d5+2023-12-14-09h-08m-44s_flows-80:91",
+        "AUTOLab+7cb094d5+2023-12-14-09h-08m-44s_flows-90:101"
+      ]
+    },
+    {
+      "clip_keys": [
+        "35:46",
+        "45:56",
+        "55:66",
+        "65:76"
+      ],
+      "episode_id": "CLVR+236539bc+2023-08-06-20h-22m-57s",
+      "est_movers": 199,
+      "est_p95_disp_cm": 3.92,
+      "lab": "CLVR",
+      "official_test_chunks": 1,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/CLVR+236539bc+2023-08-06-20h-22m-57s_flows.h5",
+      "starts": [
+        35,
+        45,
+        55,
+        65
+      ],
+      "wds_keys": [
+        "CLVR+236539bc+2023-08-06-20h-22m-57s_flows-35:46",
+        "CLVR+236539bc+2023-08-06-20h-22m-57s_flows-45:56",
+        "CLVR+236539bc+2023-08-06-20h-22m-57s_flows-55:66",
+        "CLVR+236539bc+2023-08-06-20h-22m-57s_flows-65:76"
+      ]
+    },
+    {
+      "clip_keys": [
+        "5:16",
+        "15:26",
+        "25:36",
+        "35:46"
+      ],
+      "episode_id": "GuptaLab+553d1bd5+2023-06-18-19h-50m-10s",
+      "est_movers": 471,
+      "est_p95_disp_cm": 13.33,
+      "lab": "GuptaLab",
+      "official_test_chunks": 3,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/GuptaLab+553d1bd5+2023-06-18-19h-50m-10s_flows.h5",
+      "starts": [
+        5,
+        15,
+        25,
+        35
+      ],
+      "wds_keys": [
+        "GuptaLab+553d1bd5+2023-06-18-19h-50m-10s_flows-5:16",
+        "GuptaLab+553d1bd5+2023-06-18-19h-50m-10s_flows-15:26",
+        "GuptaLab+553d1bd5+2023-06-18-19h-50m-10s_flows-25:36",
+        "GuptaLab+553d1bd5+2023-06-18-19h-50m-10s_flows-35:46"
+      ]
+    },
+    {
+      "clip_keys": [
+        "85:96",
+        "95:106",
+        "105:116",
+        "115:126"
+      ],
+      "episode_id": "ILIAD+7ae1bcff+2023-05-24-19h-14m-03s",
+      "est_movers": 170,
+      "est_p95_disp_cm": 2.51,
+      "lab": "ILIAD",
+      "official_test_chunks": 2,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/ILIAD+7ae1bcff+2023-05-24-19h-14m-03s_flows.h5",
+      "starts": [
+        85,
+        95,
+        105,
+        115
+      ],
+      "wds_keys": [
+        "ILIAD+7ae1bcff+2023-05-24-19h-14m-03s_flows-85:96",
+        "ILIAD+7ae1bcff+2023-05-24-19h-14m-03s_flows-95:106",
+        "ILIAD+7ae1bcff+2023-05-24-19h-14m-03s_flows-105:116",
+        "ILIAD+7ae1bcff+2023-05-24-19h-14m-03s_flows-115:126"
+      ]
+    },
+    {
+      "clip_keys": [
+        "225:236",
+        "235:246",
+        "245:256",
+        "255:266"
+      ],
+      "episode_id": "RAD+c6cf6b42+2023-11-18-18h-06m-48s",
+      "est_movers": 288,
+      "est_p95_disp_cm": 4.3,
+      "lab": "RAD",
+      "official_test_chunks": 3,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAD+c6cf6b42+2023-11-18-18h-06m-48s_flows.h5",
+      "starts": [
+        225,
+        235,
+        245,
+        255
+      ],
+      "wds_keys": [
+        "RAD+c6cf6b42+2023-11-18-18h-06m-48s_flows-225:236",
+        "RAD+c6cf6b42+2023-11-18-18h-06m-48s_flows-235:246",
+        "RAD+c6cf6b42+2023-11-18-18h-06m-48s_flows-245:256",
+        "RAD+c6cf6b42+2023-11-18-18h-06m-48s_flows-255:266"
+      ]
+    },
+    {
+      "clip_keys": [
+        "65:76",
+        "75:86",
+        "85:96",
+        "95:106"
+      ],
+      "episode_id": "REAL+4f8ca688+2023-06-08-12h-04m-25s",
+      "est_movers": 225,
+      "est_p95_disp_cm": 17.0,
+      "lab": "REAL",
+      "official_test_chunks": 2,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/REAL+4f8ca688+2023-06-08-12h-04m-25s_flows.h5",
+      "starts": [
+        65,
+        75,
+        85,
+        95
+      ],
+      "wds_keys": [
+        "REAL+4f8ca688+2023-06-08-12h-04m-25s_flows-65:76",
+        "REAL+4f8ca688+2023-06-08-12h-04m-25s_flows-75:86",
+        "REAL+4f8ca688+2023-06-08-12h-04m-25s_flows-85:96",
+        "REAL+4f8ca688+2023-06-08-12h-04m-25s_flows-95:106"
+      ]
+    },
+    {
+      "clip_keys": [
+        "5:16",
+        "15:26",
+        "25:36",
+        "35:46"
+      ],
+      "episode_id": "TRI+938130c4+2023-08-09-16h-02m-58s",
+      "est_movers": 178,
+      "est_p95_disp_cm": 3.04,
+      "lab": "TRI",
+      "official_test_chunks": 2,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+938130c4+2023-08-09-16h-02m-58s_flows.h5",
+      "starts": [
+        5,
+        15,
+        25,
+        35
+      ],
+      "wds_keys": [
+        "TRI+938130c4+2023-08-09-16h-02m-58s_flows-5:16",
+        "TRI+938130c4+2023-08-09-16h-02m-58s_flows-15:26",
+        "TRI+938130c4+2023-08-09-16h-02m-58s_flows-25:36",
+        "TRI+938130c4+2023-08-09-16h-02m-58s_flows-35:46"
+      ]
+    },
+    {
+      "clip_keys": [
+        "105:116",
+        "115:126",
+        "125:136",
+        "135:146"
+      ],
+      "episode_id": "WEIRD+f61abce9+2023-12-06-18h-37m-38s",
+      "est_movers": 280,
+      "est_p95_disp_cm": 4.77,
+      "lab": "WEIRD",
+      "official_test_chunks": 2,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/WEIRD+f61abce9+2023-12-06-18h-37m-38s_flows.h5",
+      "starts": [
+        105,
+        115,
+        125,
+        135
+      ],
+      "wds_keys": [
+        "WEIRD+f61abce9+2023-12-06-18h-37m-38s_flows-105:116",
+        "WEIRD+f61abce9+2023-12-06-18h-37m-38s_flows-115:126",
+        "WEIRD+f61abce9+2023-12-06-18h-37m-38s_flows-125:136",
+        "WEIRD+f61abce9+2023-12-06-18h-37m-38s_flows-135:146"
+      ]
+    }
+  ],
+  "multichunk_eval_chains": [
+    {
+      "clip_keys": [
+        "170:181",
+        "180:191",
+        "190:201",
+        "200:211"
+      ],
+      "episode_id": "AUTOLab+7cb094d5+2023-12-13-20h-30m-11s",
+      "est_movers": 220,
+      "est_p95_disp_cm": 3.33,
+      "lab": "AUTOLab",
+      "official_test_chunks": 4,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+7cb094d5+2023-12-13-20h-30m-11s_flows.h5",
+      "starts": [
+        170,
+        180,
+        190,
+        200
+      ],
+      "wds_keys": [
+        "AUTOLab+7cb094d5+2023-12-13-20h-30m-11s_flows-170:181",
+        "AUTOLab+7cb094d5+2023-12-13-20h-30m-11s_flows-180:191",
+        "AUTOLab+7cb094d5+2023-12-13-20h-30m-11s_flows-190:201",
+        "AUTOLab+7cb094d5+2023-12-13-20h-30m-11s_flows-200:211"
+      ]
+    },
+    {
+      "clip_keys": [
+        "20:31",
+        "30:41",
+        "40:51",
+        "50:61"
+      ],
+      "episode_id": "AUTOLab+7cb094d5+2023-12-13-21h-02m-43s",
+      "est_movers": 338,
+      "est_p95_disp_cm": 3.33,
+      "lab": "AUTOLab",
+      "official_test_chunks": 2,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+7cb094d5+2023-12-13-21h-02m-43s_flows.h5",
+      "starts": [
+        20,
+        30,
+        40,
+        50
+      ],
+      "wds_keys": [
+        "AUTOLab+7cb094d5+2023-12-13-21h-02m-43s_flows-20:31",
+        "AUTOLab+7cb094d5+2023-12-13-21h-02m-43s_flows-30:41",
+        "AUTOLab+7cb094d5+2023-12-13-21h-02m-43s_flows-40:51",
+        "AUTOLab+7cb094d5+2023-12-13-21h-02m-43s_flows-50:61"
+      ]
+    },
+    {
+      "clip_keys": [
+        "245:256",
+        "255:266",
+        "265:276",
+        "275:286"
+      ],
+      "episode_id": "AUTOLab+7cb094d5+2023-12-14-10h-40m-39s",
+      "est_movers": 717,
+      "est_p95_disp_cm": 51.88,
+      "lab": "AUTOLab",
+      "official_test_chunks": 3,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+7cb094d5+2023-12-14-10h-40m-39s_flows.h5",
+      "starts": [
+        245,
+        255,
+        265,
+        275
+      ],
+      "wds_keys": [
+        "AUTOLab+7cb094d5+2023-12-14-10h-40m-39s_flows-245:256",
+        "AUTOLab+7cb094d5+2023-12-14-10h-40m-39s_flows-255:266",
+        "AUTOLab+7cb094d5+2023-12-14-10h-40m-39s_flows-265:276",
+        "AUTOLab+7cb094d5+2023-12-14-10h-40m-39s_flows-275:286"
+      ]
+    },
+    {
+      "clip_keys": [
+        "20:31",
+        "30:41",
+        "40:51",
+        "50:61"
+      ],
+      "episode_id": "AUTOLab+7cb094d5+2023-12-14-12h-13m-55s",
+      "est_movers": 494,
+      "est_p95_disp_cm": 14.53,
+      "lab": "AUTOLab",
+      "official_test_chunks": 2,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+7cb094d5+2023-12-14-12h-13m-55s_flows.h5",
+      "starts": [
+        20,
+        30,
+        40,
+        50
+      ],
+      "wds_keys": [
+        "AUTOLab+7cb094d5+2023-12-14-12h-13m-55s_flows-20:31",
+        "AUTOLab+7cb094d5+2023-12-14-12h-13m-55s_flows-30:41",
+        "AUTOLab+7cb094d5+2023-12-14-12h-13m-55s_flows-40:51",
+        "AUTOLab+7cb094d5+2023-12-14-12h-13m-55s_flows-50:61"
+      ]
+    },
+    {
+      "clip_keys": [
+        "25:36",
+        "35:46",
+        "45:56",
+        "55:66"
+      ],
+      "episode_id": "AUTOLab+9aed6d7a+2023-11-11-16h-42m-47s",
+      "est_movers": 163,
+      "est_p95_disp_cm": 3.47,
+      "lab": "AUTOLab",
+      "official_test_chunks": 2,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+9aed6d7a+2023-11-11-16h-42m-47s_flows.h5",
+      "starts": [
+        25,
+        35,
+        45,
+        55
+      ],
+      "wds_keys": [
+        "AUTOLab+9aed6d7a+2023-11-11-16h-42m-47s_flows-25:36",
+        "AUTOLab+9aed6d7a+2023-11-11-16h-42m-47s_flows-35:46",
+        "AUTOLab+9aed6d7a+2023-11-11-16h-42m-47s_flows-45:56",
+        "AUTOLab+9aed6d7a+2023-11-11-16h-42m-47s_flows-55:66"
+      ]
+    },
+    {
+      "clip_keys": [
+        "170:181",
+        "180:191",
+        "190:201",
+        "200:211"
+      ],
+      "episode_id": "AUTOLab+9aed6d7a+2023-11-11-16h-48m-35s",
+      "est_movers": 170,
+      "est_p95_disp_cm": 3.25,
+      "lab": "AUTOLab",
+      "official_test_chunks": 2,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+9aed6d7a+2023-11-11-16h-48m-35s_flows.h5",
+      "starts": [
+        170,
+        180,
+        190,
+        200
+      ],
+      "wds_keys": [
+        "AUTOLab+9aed6d7a+2023-11-11-16h-48m-35s_flows-170:181",
+        "AUTOLab+9aed6d7a+2023-11-11-16h-48m-35s_flows-180:191",
+        "AUTOLab+9aed6d7a+2023-11-11-16h-48m-35s_flows-190:201",
+        "AUTOLab+9aed6d7a+2023-11-11-16h-48m-35s_flows-200:211"
+      ]
+    },
+    {
+      "clip_keys": [
+        "230:241",
+        "240:251",
+        "250:261",
+        "260:271"
+      ],
+      "episode_id": "AUTOLab+9aed6d7a+2023-11-16-14h-49m-23s",
+      "est_movers": 147,
+      "est_p95_disp_cm": 2.58,
+      "lab": "AUTOLab",
+      "official_test_chunks": 4,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+9aed6d7a+2023-11-16-14h-49m-23s_flows.h5",
+      "starts": [
+        230,
+        240,
+        250,
+        260
+      ],
+      "wds_keys": [
+        "AUTOLab+9aed6d7a+2023-11-16-14h-49m-23s_flows-230:241",
+        "AUTOLab+9aed6d7a+2023-11-16-14h-49m-23s_flows-240:251",
+        "AUTOLab+9aed6d7a+2023-11-16-14h-49m-23s_flows-250:261",
+        "AUTOLab+9aed6d7a+2023-11-16-14h-49m-23s_flows-260:271"
+      ]
+    },
+    {
+      "clip_keys": [
+        "55:66",
+        "65:76",
+        "75:86",
+        "85:96"
+      ],
+      "episode_id": "ILIAD+5e938e3b+2023-07-20-10h-26m-04s",
+      "est_movers": 257,
+      "est_p95_disp_cm": 5.69,
+      "lab": "ILIAD",
+      "official_test_chunks": 1,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/ILIAD+5e938e3b+2023-07-20-10h-26m-04s_flows.h5",
+      "starts": [
+        55,
+        65,
+        75,
+        85
+      ],
+      "wds_keys": [
+        "ILIAD+5e938e3b+2023-07-20-10h-26m-04s_flows-55:66",
+        "ILIAD+5e938e3b+2023-07-20-10h-26m-04s_flows-65:76",
+        "ILIAD+5e938e3b+2023-07-20-10h-26m-04s_flows-75:86",
+        "ILIAD+5e938e3b+2023-07-20-10h-26m-04s_flows-85:96"
+      ]
+    },
+    {
+      "clip_keys": [
+        "215:226",
+        "225:236",
+        "235:246",
+        "245:256"
+      ],
+      "episode_id": "ILIAD+5e938e3b+2023-07-28-10h-52m-09s",
+      "est_movers": 202,
+      "est_p95_disp_cm": 3.31,
+      "lab": "ILIAD",
+      "official_test_chunks": 1,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/ILIAD+5e938e3b+2023-07-28-10h-52m-09s_flows.h5",
+      "starts": [
+        215,
+        225,
+        235,
+        245
+      ],
+      "wds_keys": [
+        "ILIAD+5e938e3b+2023-07-28-10h-52m-09s_flows-215:226",
+        "ILIAD+5e938e3b+2023-07-28-10h-52m-09s_flows-225:236",
+        "ILIAD+5e938e3b+2023-07-28-10h-52m-09s_flows-235:246",
+        "ILIAD+5e938e3b+2023-07-28-10h-52m-09s_flows-245:256"
+      ]
+    },
+    {
+      "clip_keys": [
+        "120:131",
+        "130:141",
+        "140:151",
+        "150:161"
+      ],
+      "episode_id": "ILIAD+7ae1bcff+2023-05-23-19h-34m-48s",
+      "est_movers": 150,
+      "est_p95_disp_cm": 3.05,
+      "lab": "ILIAD",
+      "official_test_chunks": 2,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/ILIAD+7ae1bcff+2023-05-23-19h-34m-48s_flows.h5",
+      "starts": [
+        120,
+        130,
+        140,
+        150
+      ],
+      "wds_keys": [
+        "ILIAD+7ae1bcff+2023-05-23-19h-34m-48s_flows-120:131",
+        "ILIAD+7ae1bcff+2023-05-23-19h-34m-48s_flows-130:141",
+        "ILIAD+7ae1bcff+2023-05-23-19h-34m-48s_flows-140:151",
+        "ILIAD+7ae1bcff+2023-05-23-19h-34m-48s_flows-150:161"
+      ]
+    },
+    {
+      "clip_keys": [
+        "45:56",
+        "55:66",
+        "65:76",
+        "75:86"
+      ],
+      "episode_id": "IPRL+2fe9715d+2023-08-25-14h-16m-55s",
+      "est_movers": 150,
+      "est_p95_disp_cm": 3.62,
+      "lab": "IPRL",
+      "official_test_chunks": 2,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+2fe9715d+2023-08-25-14h-16m-55s_flows.h5",
+      "starts": [
+        45,
+        55,
+        65,
+        75
+      ],
+      "wds_keys": [
+        "IPRL+2fe9715d+2023-08-25-14h-16m-55s_flows-45:56",
+        "IPRL+2fe9715d+2023-08-25-14h-16m-55s_flows-55:66",
+        "IPRL+2fe9715d+2023-08-25-14h-16m-55s_flows-65:76",
+        "IPRL+2fe9715d+2023-08-25-14h-16m-55s_flows-75:86"
+      ]
+    },
+    {
+      "clip_keys": [
+        "80:91",
+        "90:101",
+        "100:111",
+        "110:121"
+      ],
+      "episode_id": "IPRL+5085c3ce+2023-10-22-13h-45m-36s",
+      "est_movers": 154,
+      "est_p95_disp_cm": 3.14,
+      "lab": "IPRL",
+      "official_test_chunks": 2,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+5085c3ce+2023-10-22-13h-45m-36s_flows.h5",
+      "starts": [
+        80,
+        90,
+        100,
+        110
+      ],
+      "wds_keys": [
+        "IPRL+5085c3ce+2023-10-22-13h-45m-36s_flows-80:91",
+        "IPRL+5085c3ce+2023-10-22-13h-45m-36s_flows-90:101",
+        "IPRL+5085c3ce+2023-10-22-13h-45m-36s_flows-100:111",
+        "IPRL+5085c3ce+2023-10-22-13h-45m-36s_flows-110:121"
+      ]
+    },
+    {
+      "clip_keys": [
+        "25:36",
+        "35:46",
+        "45:56",
+        "55:66"
+      ],
+      "episode_id": "IPRL+edf28ef3+2024-01-01-10h-34m-57s",
+      "est_movers": 285,
+      "est_p95_disp_cm": 5.78,
+      "lab": "IPRL",
+      "official_test_chunks": 2,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-10h-34m-57s_flows.h5",
+      "starts": [
+        25,
+        35,
+        45,
+        55
+      ],
+      "wds_keys": [
+        "IPRL+edf28ef3+2024-01-01-10h-34m-57s_flows-25:36",
+        "IPRL+edf28ef3+2024-01-01-10h-34m-57s_flows-35:46",
+        "IPRL+edf28ef3+2024-01-01-10h-34m-57s_flows-45:56",
+        "IPRL+edf28ef3+2024-01-01-10h-34m-57s_flows-55:66"
+      ]
+    },
+    {
+      "clip_keys": [
+        "205:216",
+        "215:226",
+        "225:236",
+        "235:246"
+      ],
+      "episode_id": "PennPAL+acda9df3+2023-07-19-16h-34m-09s",
+      "est_movers": 302,
+      "est_p95_disp_cm": 4.6,
+      "lab": "PennPAL",
+      "official_test_chunks": 1,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/PennPAL+acda9df3+2023-07-19-16h-34m-09s_flows.h5",
+      "starts": [
+        205,
+        215,
+        225,
+        235
+      ],
+      "wds_keys": [
+        "PennPAL+acda9df3+2023-07-19-16h-34m-09s_flows-205:216",
+        "PennPAL+acda9df3+2023-07-19-16h-34m-09s_flows-215:226",
+        "PennPAL+acda9df3+2023-07-19-16h-34m-09s_flows-225:236",
+        "PennPAL+acda9df3+2023-07-19-16h-34m-09s_flows-235:246"
+      ]
+    },
+    {
+      "clip_keys": [
+        "105:116",
+        "115:126",
+        "125:136",
+        "135:146"
+      ],
+      "episode_id": "PennPAL+c5f808b7+2023-06-16-16h-30m-33s",
+      "est_movers": 824,
+      "est_p95_disp_cm": 31.7,
+      "lab": "PennPAL",
+      "official_test_chunks": 1,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/PennPAL+c5f808b7+2023-06-16-16h-30m-33s_flows.h5",
+      "starts": [
+        105,
+        115,
+        125,
+        135
+      ],
+      "wds_keys": [
+        "PennPAL+c5f808b7+2023-06-16-16h-30m-33s_flows-105:116",
+        "PennPAL+c5f808b7+2023-06-16-16h-30m-33s_flows-115:126",
+        "PennPAL+c5f808b7+2023-06-16-16h-30m-33s_flows-125:136",
+        "PennPAL+c5f808b7+2023-06-16-16h-30m-33s_flows-135:146"
+      ]
+    },
+    {
+      "clip_keys": [
+        "60:71",
+        "70:81",
+        "80:91",
+        "90:101"
+      ],
+      "episode_id": "PennPAL+c5f808b7+2023-06-30-15h-43m-56s",
+      "est_movers": 404,
+      "est_p95_disp_cm": 5.31,
+      "lab": "PennPAL",
+      "official_test_chunks": 1,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/PennPAL+c5f808b7+2023-06-30-15h-43m-56s_flows.h5",
+      "starts": [
+        60,
+        70,
+        80,
+        90
+      ],
+      "wds_keys": [
+        "PennPAL+c5f808b7+2023-06-30-15h-43m-56s_flows-60:71",
+        "PennPAL+c5f808b7+2023-06-30-15h-43m-56s_flows-70:81",
+        "PennPAL+c5f808b7+2023-06-30-15h-43m-56s_flows-80:91",
+        "PennPAL+c5f808b7+2023-06-30-15h-43m-56s_flows-90:101"
+      ]
+    },
+    {
+      "clip_keys": [
+        "135:146",
+        "145:156",
+        "155:166",
+        "165:176"
+      ],
+      "episode_id": "PennPAL+c5f808b7+2023-10-24-17h-59m-26s",
+      "est_movers": 172,
+      "est_p95_disp_cm": 5.91,
+      "lab": "PennPAL",
+      "official_test_chunks": 1,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/PennPAL+c5f808b7+2023-10-24-17h-59m-26s_flows.h5",
+      "starts": [
+        135,
+        145,
+        155,
+        165
+      ],
+      "wds_keys": [
+        "PennPAL+c5f808b7+2023-10-24-17h-59m-26s_flows-135:146",
+        "PennPAL+c5f808b7+2023-10-24-17h-59m-26s_flows-145:156",
+        "PennPAL+c5f808b7+2023-10-24-17h-59m-26s_flows-155:166",
+        "PennPAL+c5f808b7+2023-10-24-17h-59m-26s_flows-165:176"
+      ]
+    },
+    {
+      "clip_keys": [
+        "10:21",
+        "20:31",
+        "30:41",
+        "40:51"
+      ],
+      "episode_id": "RAIL+d027f2ae+2023-08-07-15h-01m-50s",
+      "est_movers": 152,
+      "est_p95_disp_cm": 2.62,
+      "lab": "RAIL",
+      "official_test_chunks": 1,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+d027f2ae+2023-08-07-15h-01m-50s_flows.h5",
+      "starts": [
+        10,
+        20,
+        30,
+        40
+      ],
+      "wds_keys": [
+        "RAIL+d027f2ae+2023-08-07-15h-01m-50s_flows-10:21",
+        "RAIL+d027f2ae+2023-08-07-15h-01m-50s_flows-20:31",
+        "RAIL+d027f2ae+2023-08-07-15h-01m-50s_flows-30:41",
+        "RAIL+d027f2ae+2023-08-07-15h-01m-50s_flows-40:51"
+      ]
+    },
+    {
+      "clip_keys": [
+        "15:26",
+        "25:36",
+        "35:46",
+        "45:56"
+      ],
+      "episode_id": "REAL+4f8ca688+2023-05-27-11h-30m-12s",
+      "est_movers": 322,
+      "est_p95_disp_cm": 4.7,
+      "lab": "REAL",
+      "official_test_chunks": 1,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/REAL+4f8ca688+2023-05-27-11h-30m-12s_flows.h5",
+      "starts": [
+        15,
+        25,
+        35,
+        45
+      ],
+      "wds_keys": [
+        "REAL+4f8ca688+2023-05-27-11h-30m-12s_flows-15:26",
+        "REAL+4f8ca688+2023-05-27-11h-30m-12s_flows-25:36",
+        "REAL+4f8ca688+2023-05-27-11h-30m-12s_flows-35:46",
+        "REAL+4f8ca688+2023-05-27-11h-30m-12s_flows-45:56"
+      ]
+    },
+    {
+      "clip_keys": [
+        "60:71",
+        "70:81",
+        "80:91",
+        "90:101"
+      ],
+      "episode_id": "REAL+4f8ca688+2023-05-31-11h-05m-52s",
+      "est_movers": 482,
+      "est_p95_disp_cm": 3.73,
+      "lab": "REAL",
+      "official_test_chunks": 3,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/REAL+4f8ca688+2023-05-31-11h-05m-52s_flows.h5",
+      "starts": [
+        60,
+        70,
+        80,
+        90
+      ],
+      "wds_keys": [
+        "REAL+4f8ca688+2023-05-31-11h-05m-52s_flows-60:71",
+        "REAL+4f8ca688+2023-05-31-11h-05m-52s_flows-70:81",
+        "REAL+4f8ca688+2023-05-31-11h-05m-52s_flows-80:91",
+        "REAL+4f8ca688+2023-05-31-11h-05m-52s_flows-90:101"
+      ]
+    },
+    {
+      "clip_keys": [
+        "55:66",
+        "65:76",
+        "75:86",
+        "85:96"
+      ],
+      "episode_id": "REAL+4f8ca688+2023-05-31-11h-21m-41s",
+      "est_movers": 616,
+      "est_p95_disp_cm": 23.62,
+      "lab": "REAL",
+      "official_test_chunks": 1,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/REAL+4f8ca688+2023-05-31-11h-21m-41s_flows.h5",
+      "starts": [
+        55,
+        65,
+        75,
+        85
+      ],
+      "wds_keys": [
+        "REAL+4f8ca688+2023-05-31-11h-21m-41s_flows-55:66",
+        "REAL+4f8ca688+2023-05-31-11h-21m-41s_flows-65:76",
+        "REAL+4f8ca688+2023-05-31-11h-21m-41s_flows-75:86",
+        "REAL+4f8ca688+2023-05-31-11h-21m-41s_flows-85:96"
+      ]
+    },
+    {
+      "clip_keys": [
+        "340:351",
+        "350:361",
+        "360:371",
+        "370:381"
+      ],
+      "episode_id": "REAL+4f8ca688+2023-07-11-14h-24m-04s",
+      "est_movers": 390,
+      "est_p95_disp_cm": 14.49,
+      "lab": "REAL",
+      "official_test_chunks": 2,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/REAL+4f8ca688+2023-07-11-14h-24m-04s_flows.h5",
+      "starts": [
+        340,
+        350,
+        360,
+        370
+      ],
+      "wds_keys": [
+        "REAL+4f8ca688+2023-07-11-14h-24m-04s_flows-340:351",
+        "REAL+4f8ca688+2023-07-11-14h-24m-04s_flows-350:361",
+        "REAL+4f8ca688+2023-07-11-14h-24m-04s_flows-360:371",
+        "REAL+4f8ca688+2023-07-11-14h-24m-04s_flows-370:381"
+      ]
+    },
+    {
+      "clip_keys": [
+        "70:81",
+        "80:91",
+        "90:101",
+        "100:111"
+      ],
+      "episode_id": "REAL+4f8ca688+2023-08-31-14h-39m-21s",
+      "est_movers": 325,
+      "est_p95_disp_cm": 3.8,
+      "lab": "REAL",
+      "official_test_chunks": 1,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/REAL+4f8ca688+2023-08-31-14h-39m-21s_flows.h5",
+      "starts": [
+        70,
+        80,
+        90,
+        100
+      ],
+      "wds_keys": [
+        "REAL+4f8ca688+2023-08-31-14h-39m-21s_flows-70:81",
+        "REAL+4f8ca688+2023-08-31-14h-39m-21s_flows-80:91",
+        "REAL+4f8ca688+2023-08-31-14h-39m-21s_flows-90:101",
+        "REAL+4f8ca688+2023-08-31-14h-39m-21s_flows-100:111"
+      ]
+    },
+    {
+      "clip_keys": [
+        "180:191",
+        "190:201",
+        "200:211",
+        "210:221"
+      ],
+      "episode_id": "TRI+52ca9b6a+2023-11-01-16h-34m-24s",
+      "est_movers": 155,
+      "est_p95_disp_cm": 2.53,
+      "lab": "TRI",
+      "official_test_chunks": 3,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2023-11-01-16h-34m-24s_flows.h5",
+      "starts": [
+        180,
+        190,
+        200,
+        210
+      ],
+      "wds_keys": [
+        "TRI+52ca9b6a+2023-11-01-16h-34m-24s_flows-180:191",
+        "TRI+52ca9b6a+2023-11-01-16h-34m-24s_flows-190:201",
+        "TRI+52ca9b6a+2023-11-01-16h-34m-24s_flows-200:211",
+        "TRI+52ca9b6a+2023-11-01-16h-34m-24s_flows-210:221"
+      ]
+    },
+    {
+      "clip_keys": [
+        "180:191",
+        "190:201",
+        "200:211",
+        "210:221"
+      ],
+      "episode_id": "TRI+52ca9b6a+2024-01-25-16h-16m-10s",
+      "est_movers": 163,
+      "est_p95_disp_cm": 3.69,
+      "lab": "TRI",
+      "official_test_chunks": 2,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2024-01-25-16h-16m-10s_flows.h5",
+      "starts": [
+        180,
+        190,
+        200,
+        210
+      ],
+      "wds_keys": [
+        "TRI+52ca9b6a+2024-01-25-16h-16m-10s_flows-180:191",
+        "TRI+52ca9b6a+2024-01-25-16h-16m-10s_flows-190:201",
+        "TRI+52ca9b6a+2024-01-25-16h-16m-10s_flows-200:211",
+        "TRI+52ca9b6a+2024-01-25-16h-16m-10s_flows-210:221"
+      ]
+    },
+    {
+      "clip_keys": [
+        "90:101",
+        "100:111",
+        "110:121",
+        "120:131"
+      ],
+      "episode_id": "TRI+52ca9b6a+2024-01-25-16h-26m-24s",
+      "est_movers": 227,
+      "est_p95_disp_cm": 5.03,
+      "lab": "TRI",
+      "official_test_chunks": 4,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2024-01-25-16h-26m-24s_flows.h5",
+      "starts": [
+        90,
+        100,
+        110,
+        120
+      ],
+      "wds_keys": [
+        "TRI+52ca9b6a+2024-01-25-16h-26m-24s_flows-90:101",
+        "TRI+52ca9b6a+2024-01-25-16h-26m-24s_flows-100:111",
+        "TRI+52ca9b6a+2024-01-25-16h-26m-24s_flows-110:121",
+        "TRI+52ca9b6a+2024-01-25-16h-26m-24s_flows-120:131"
+      ]
+    },
+    {
+      "clip_keys": [
+        "55:66",
+        "65:76",
+        "75:86",
+        "85:96"
+      ],
+      "episode_id": "TRI+52ca9b6a+2024-01-30-10h-13m-34s",
+      "est_movers": 168,
+      "est_p95_disp_cm": 4.48,
+      "lab": "TRI",
+      "official_test_chunks": 2,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2024-01-30-10h-13m-34s_flows.h5",
+      "starts": [
+        55,
+        65,
+        75,
+        85
+      ],
+      "wds_keys": [
+        "TRI+52ca9b6a+2024-01-30-10h-13m-34s_flows-55:66",
+        "TRI+52ca9b6a+2024-01-30-10h-13m-34s_flows-65:76",
+        "TRI+52ca9b6a+2024-01-30-10h-13m-34s_flows-75:86",
+        "TRI+52ca9b6a+2024-01-30-10h-13m-34s_flows-85:96"
+      ]
+    },
+    {
+      "clip_keys": [
+        "20:31",
+        "30:41",
+        "40:51",
+        "50:61"
+      ],
+      "episode_id": "TRI+938130c4+2023-08-21-14h-24m-49s",
+      "est_movers": 219,
+      "est_p95_disp_cm": 5.58,
+      "lab": "TRI",
+      "official_test_chunks": 2,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+938130c4+2023-08-21-14h-24m-49s_flows.h5",
+      "starts": [
+        20,
+        30,
+        40,
+        50
+      ],
+      "wds_keys": [
+        "TRI+938130c4+2023-08-21-14h-24m-49s_flows-20:31",
+        "TRI+938130c4+2023-08-21-14h-24m-49s_flows-30:41",
+        "TRI+938130c4+2023-08-21-14h-24m-49s_flows-40:51",
+        "TRI+938130c4+2023-08-21-14h-24m-49s_flows-50:61"
+      ]
+    },
+    {
+      "clip_keys": [
+        "100:111",
+        "110:121",
+        "120:131",
+        "130:141"
+      ],
+      "episode_id": "WEIRD+f61abce9+2023-11-29-19h-24m-58s",
+      "est_movers": 371,
+      "est_p95_disp_cm": 11.52,
+      "lab": "WEIRD",
+      "official_test_chunks": 2,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/WEIRD+f61abce9+2023-11-29-19h-24m-58s_flows.h5",
+      "starts": [
+        100,
+        110,
+        120,
+        130
+      ],
+      "wds_keys": [
+        "WEIRD+f61abce9+2023-11-29-19h-24m-58s_flows-100:111",
+        "WEIRD+f61abce9+2023-11-29-19h-24m-58s_flows-110:121",
+        "WEIRD+f61abce9+2023-11-29-19h-24m-58s_flows-120:131",
+        "WEIRD+f61abce9+2023-11-29-19h-24m-58s_flows-130:141"
+      ]
+    },
+    {
+      "clip_keys": [
+        "65:76",
+        "75:86",
+        "85:96",
+        "95:106"
+      ],
+      "episode_id": "WEIRD+f61abce9+2023-11-29-19h-42m-42s",
+      "est_movers": 276,
+      "est_p95_disp_cm": 3.59,
+      "lab": "WEIRD",
+      "official_test_chunks": 1,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/WEIRD+f61abce9+2023-11-29-19h-42m-42s_flows.h5",
+      "starts": [
+        65,
+        75,
+        85,
+        95
+      ],
+      "wds_keys": [
+        "WEIRD+f61abce9+2023-11-29-19h-42m-42s_flows-65:76",
+        "WEIRD+f61abce9+2023-11-29-19h-42m-42s_flows-75:86",
+        "WEIRD+f61abce9+2023-11-29-19h-42m-42s_flows-85:96",
+        "WEIRD+f61abce9+2023-11-29-19h-42m-42s_flows-95:106"
+      ]
+    },
+    {
+      "clip_keys": [
+        "275:286",
+        "285:296",
+        "295:306",
+        "305:316"
+      ],
+      "episode_id": "WEIRD+f61abce9+2023-11-29-19h-59m-38s",
+      "est_movers": 158,
+      "est_p95_disp_cm": 2.76,
+      "lab": "WEIRD",
+      "official_test_chunks": 3,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/WEIRD+f61abce9+2023-11-29-19h-59m-38s_flows.h5",
+      "starts": [
+        275,
+        285,
+        295,
+        305
+      ],
+      "wds_keys": [
+        "WEIRD+f61abce9+2023-11-29-19h-59m-38s_flows-275:286",
+        "WEIRD+f61abce9+2023-11-29-19h-59m-38s_flows-285:296",
+        "WEIRD+f61abce9+2023-11-29-19h-59m-38s_flows-295:306",
+        "WEIRD+f61abce9+2023-11-29-19h-59m-38s_flows-305:316"
+      ]
+    },
+    {
+      "clip_keys": [
+        "375:386",
+        "385:396",
+        "395:406",
+        "405:416"
+      ],
+      "episode_id": "WEIRD+f61abce9+2023-12-06-18h-42m-27s",
+      "est_movers": 326,
+      "est_p95_disp_cm": 22.63,
+      "lab": "WEIRD",
+      "official_test_chunks": 2,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/WEIRD+f61abce9+2023-12-06-18h-42m-27s_flows.h5",
+      "starts": [
+        375,
+        385,
+        395,
+        405
+      ],
+      "wds_keys": [
+        "WEIRD+f61abce9+2023-12-06-18h-42m-27s_flows-375:386",
+        "WEIRD+f61abce9+2023-12-06-18h-42m-27s_flows-385:396",
+        "WEIRD+f61abce9+2023-12-06-18h-42m-27s_flows-395:406",
+        "WEIRD+f61abce9+2023-12-06-18h-42m-27s_flows-405:416"
+      ]
+    }
+  ],
+  "pure_train_episodes": {
+    "train": [
+      {
+        "2chunk": [
+          35,
+          40,
+          45,
+          50,
+          55,
+          65,
+          80,
+          90,
+          95,
+          100,
+          105,
+          110,
+          115,
+          120,
+          125,
+          175,
+          180,
+          185,
+          190
+        ],
+        "3chunk": [
+          35,
+          40,
+          45,
+          55,
+          80,
+          90,
+          95,
+          100,
+          105,
+          110,
+          115,
+          175,
+          180
+        ],
+        "4chunk": [
+          35,
+          45,
+          80,
+          90,
+          95,
+          100,
+          105
+        ],
+        "episode_id": "AUTOLab+7cb094d5+2023-12-13-23h-57m-33s",
+        "lab": "AUTOLab",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+7cb094d5+2023-12-13-23h-57m-33s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "AUTOLab+7cb094d5+2023-12-14-00h-31m-18s",
+        "lab": "AUTOLab",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+7cb094d5+2023-12-14-00h-31m-18s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "AUTOLab+7cb094d5+2023-12-14-00h-40m-49s",
+        "lab": "AUTOLab",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+7cb094d5+2023-12-14-00h-40m-49s_flows.h5"
+      },
+      {
+        "2chunk": [
+          15,
+          25,
+          85,
+          90
+        ],
+        "3chunk": [
+          15
+        ],
+        "4chunk": [],
+        "episode_id": "AUTOLab+7cb094d5+2023-12-14-00h-42m-09s",
+        "lab": "AUTOLab",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+7cb094d5+2023-12-14-00h-42m-09s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "AUTOLab+7cb094d5+2023-12-14-01h-03m-57s",
+        "lab": "AUTOLab",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+7cb094d5+2023-12-14-01h-03m-57s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          20,
+          30,
+          40,
+          55,
+          65,
+          70,
+          100,
+          105,
+          110,
+          120
+        ],
+        "3chunk": [
+          20,
+          30,
+          55,
+          100,
+          110
+        ],
+        "4chunk": [
+          20,
+          100
+        ],
+        "episode_id": "AUTOLab+7cb094d5+2023-12-14-01h-04m-57s",
+        "lab": "AUTOLab",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+7cb094d5+2023-12-14-01h-04m-57s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50
+        ],
+        "3chunk": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40
+        ],
+        "4chunk": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30
+        ],
+        "episode_id": "AUTOLab+7cb094d5+2023-12-14-01h-15m-28s",
+        "lab": "AUTOLab",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+7cb094d5+2023-12-14-01h-15m-28s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "AUTOLab+7cb094d5+2023-12-14-01h-17m-20s",
+        "lab": "AUTOLab",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+7cb094d5+2023-12-14-01h-17m-20s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          10,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95,
+          100,
+          105,
+          110,
+          115,
+          120,
+          125
+        ],
+        "3chunk": [
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95,
+          100,
+          105,
+          110,
+          115
+        ],
+        "4chunk": [
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95,
+          100,
+          105
+        ],
+        "episode_id": "AUTOLab+7cb094d5+2023-12-14-09h-30m-56s",
+        "lab": "AUTOLab",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+7cb094d5+2023-12-14-09h-30m-56s_flows.h5"
+      },
+      {
+        "2chunk": [
+          40,
+          50,
+          55,
+          60
+        ],
+        "3chunk": [
+          40,
+          50
+        ],
+        "4chunk": [
+          40
+        ],
+        "episode_id": "AUTOLab+7cb094d5+2023-12-14-09h-39m-18s",
+        "lab": "AUTOLab",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+7cb094d5+2023-12-14-09h-39m-18s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          85,
+          90,
+          95,
+          100,
+          105,
+          110,
+          140,
+          145,
+          150,
+          155,
+          165,
+          180,
+          190,
+          195,
+          200,
+          210,
+          220
+        ],
+        "3chunk": [
+          5,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          85,
+          90,
+          95,
+          100,
+          140,
+          145,
+          155,
+          180,
+          190,
+          200,
+          210
+        ],
+        "4chunk": [
+          5,
+          15,
+          20,
+          25,
+          30,
+          85,
+          90,
+          145,
+          180,
+          190,
+          200
+        ],
+        "episode_id": "AUTOLab+7cb094d5+2023-12-14-14h-13m-05s",
+        "lab": "AUTOLab",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+7cb094d5+2023-12-14-14h-13m-05s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          10
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "AUTOLab+9aed6d7a+2023-11-06-15h-46m-50s",
+        "lab": "AUTOLab",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+9aed6d7a+2023-11-06-15h-46m-50s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "AUTOLab+9aed6d7a+2023-11-06-15h-56m-54s",
+        "lab": "AUTOLab",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+9aed6d7a+2023-11-06-15h-56m-54s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          10,
+          15,
+          20,
+          25
+        ],
+        "3chunk": [
+          5,
+          10,
+          15
+        ],
+        "4chunk": [
+          5
+        ],
+        "episode_id": "AUTOLab+9aed6d7a+2023-11-06-16h-32m-16s",
+        "lab": "AUTOLab",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+9aed6d7a+2023-11-06-16h-32m-16s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          5,
+          10,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75
+        ],
+        "3chunk": [
+          0,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65
+        ],
+        "4chunk": [
+          35,
+          40,
+          45,
+          50,
+          55
+        ],
+        "episode_id": "AUTOLab+9aed6d7a+2023-11-11-17h-05m-40s",
+        "lab": "AUTOLab",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+9aed6d7a+2023-11-11-17h-05m-40s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "AUTOLab+9aed6d7a+2023-11-11-17h-55m-28s",
+        "lab": "AUTOLab",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+9aed6d7a+2023-11-11-17h-55m-28s_flows.h5"
+      },
+      {
+        "2chunk": [
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          80,
+          90,
+          95,
+          100
+        ],
+        "3chunk": [
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          70,
+          80,
+          90
+        ],
+        "4chunk": [
+          30,
+          35,
+          40,
+          45,
+          50,
+          60,
+          70,
+          80
+        ],
+        "episode_id": "AUTOLab+9aed6d7a+2023-11-16-16h-22m-17s",
+        "lab": "AUTOLab",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+9aed6d7a+2023-11-16-16h-22m-17s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          15,
+          30,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95
+        ],
+        "3chunk": [
+          5,
+          30,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85
+        ],
+        "4chunk": [
+          30,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75
+        ],
+        "episode_id": "AUTOLab+9aed6d7a+2023-11-16-16h-31m-01s",
+        "lab": "AUTOLab",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+9aed6d7a+2023-11-16-16h-31m-01s_flows.h5"
+      },
+      {
+        "2chunk": [
+          35,
+          40,
+          45
+        ],
+        "3chunk": [
+          35
+        ],
+        "4chunk": [],
+        "episode_id": "CLVR+236539bc+2023-06-20-03h-09m-22s",
+        "lab": "CLVR",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/CLVR+236539bc+2023-06-20-03h-09m-22s_flows.h5"
+      },
+      {
+        "2chunk": [
+          45,
+          50,
+          55,
+          65
+        ],
+        "3chunk": [
+          45,
+          55
+        ],
+        "4chunk": [
+          45
+        ],
+        "episode_id": "CLVR+236539bc+2023-06-20-03h-16m-11s",
+        "lab": "CLVR",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/CLVR+236539bc+2023-06-20-03h-16m-11s_flows.h5"
+      },
+      {
+        "2chunk": [
+          55,
+          70,
+          80
+        ],
+        "3chunk": [
+          70
+        ],
+        "4chunk": [],
+        "episode_id": "CLVR+236539bc+2023-08-06-22h-02m-27s",
+        "lab": "CLVR",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/CLVR+236539bc+2023-08-06-22h-02m-27s_flows.h5"
+      },
+      {
+        "2chunk": [
+          135
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "CLVR+236539bc+2023-08-06-22h-03m-16s",
+        "lab": "CLVR",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/CLVR+236539bc+2023-08-06-22h-03m-16s_flows.h5"
+      },
+      {
+        "2chunk": [
+          35,
+          45,
+          50,
+          55,
+          60,
+          65
+        ],
+        "3chunk": [
+          35,
+          45,
+          50,
+          55
+        ],
+        "4chunk": [
+          35,
+          45
+        ],
+        "episode_id": "GuptaLab+553d1bd5+2023-04-20-12h-58m-50s",
+        "lab": "GuptaLab",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/GuptaLab+553d1bd5+2023-04-20-12h-58m-50s_flows.h5"
+      },
+      {
+        "2chunk": [
+          25,
+          35,
+          45,
+          50,
+          55,
+          60
+        ],
+        "3chunk": [
+          25,
+          35,
+          45,
+          50
+        ],
+        "4chunk": [
+          25,
+          35
+        ],
+        "episode_id": "GuptaLab+553d1bd5+2023-04-20-12h-59m-23s",
+        "lab": "GuptaLab",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/GuptaLab+553d1bd5+2023-04-20-12h-59m-23s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          10,
+          15
+        ],
+        "3chunk": [
+          5
+        ],
+        "4chunk": [],
+        "episode_id": "GuptaLab+553d1bd5+2023-06-18-17h-17m-51s",
+        "lab": "GuptaLab",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/GuptaLab+553d1bd5+2023-06-18-17h-17m-51s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          10,
+          15
+        ],
+        "3chunk": [
+          5
+        ],
+        "4chunk": [],
+        "episode_id": "GuptaLab+553d1bd5+2023-06-18-17h-26m-06s",
+        "lab": "GuptaLab",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/GuptaLab+553d1bd5+2023-06-18-17h-26m-06s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          5,
+          10,
+          15,
+          25
+        ],
+        "3chunk": [
+          0,
+          5,
+          15
+        ],
+        "4chunk": [
+          5
+        ],
+        "episode_id": "GuptaLab+553d1bd5+2023-06-18-21h-35m-31s",
+        "lab": "GuptaLab",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/GuptaLab+553d1bd5+2023-06-18-21h-35m-31s_flows.h5"
+      },
+      {
+        "2chunk": [
+          85,
+          90,
+          95,
+          100,
+          105,
+          110,
+          115,
+          120,
+          125
+        ],
+        "3chunk": [
+          85,
+          90,
+          95,
+          100,
+          105,
+          110,
+          115
+        ],
+        "4chunk": [
+          85,
+          90,
+          95,
+          100,
+          105
+        ],
+        "episode_id": "ILIAD+50aee79f+2023-08-17-21h-28m-25s",
+        "lab": "ILIAD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/ILIAD+50aee79f+2023-08-17-21h-28m-25s_flows.h5"
+      },
+      {
+        "2chunk": [
+          70,
+          80,
+          115,
+          120,
+          125
+        ],
+        "3chunk": [
+          70,
+          115
+        ],
+        "4chunk": [],
+        "episode_id": "ILIAD+50aee79f+2023-08-18-10h-16m-14s",
+        "lab": "ILIAD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/ILIAD+50aee79f+2023-08-18-10h-16m-14s_flows.h5"
+      },
+      {
+        "2chunk": [
+          15,
+          75,
+          80
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "ILIAD+50aee79f+2023-08-19-11h-19m-07s",
+        "lab": "ILIAD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/ILIAD+50aee79f+2023-08-19-11h-19m-07s_flows.h5"
+      },
+      {
+        "2chunk": [
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95,
+          100,
+          105,
+          110,
+          115
+        ],
+        "3chunk": [
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95,
+          100,
+          105
+        ],
+        "4chunk": [
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95
+        ],
+        "episode_id": "ILIAD+5e938e3b+2023-07-17-12h-16m-00s",
+        "lab": "ILIAD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/ILIAD+5e938e3b+2023-07-17-12h-16m-00s_flows.h5"
+      },
+      {
+        "2chunk": [
+          10
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "ILIAD+5e938e3b+2023-07-17-15h-20m-45s",
+        "lab": "ILIAD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/ILIAD+5e938e3b+2023-07-17-15h-20m-45s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55
+        ],
+        "3chunk": [
+          30,
+          35,
+          40,
+          45
+        ],
+        "4chunk": [
+          30,
+          35
+        ],
+        "episode_id": "ILIAD+5e938e3b+2023-07-19-19h-57m-08s",
+        "lab": "ILIAD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/ILIAD+5e938e3b+2023-07-19-19h-57m-08s_flows.h5"
+      },
+      {
+        "2chunk": [
+          50
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "ILIAD+5e938e3b+2023-07-20-10h-34m-06s",
+        "lab": "ILIAD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/ILIAD+5e938e3b+2023-07-20-10h-34m-06s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45
+        ],
+        "3chunk": [
+          5,
+          15,
+          20,
+          25,
+          30,
+          35
+        ],
+        "4chunk": [
+          5,
+          15,
+          20,
+          25
+        ],
+        "episode_id": "ILIAD+5e938e3b+2023-07-20-10h-57m-26s",
+        "lab": "ILIAD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/ILIAD+5e938e3b+2023-07-20-10h-57m-26s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "ILIAD+5e938e3b+2023-07-20-12h-21m-14s",
+        "lab": "ILIAD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/ILIAD+5e938e3b+2023-07-20-12h-21m-14s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          30,
+          35,
+          40,
+          45,
+          50,
+          60,
+          70,
+          75
+        ],
+        "3chunk": [
+          30,
+          35,
+          40,
+          50,
+          60
+        ],
+        "4chunk": [
+          30,
+          40,
+          50
+        ],
+        "episode_id": "ILIAD+5e938e3b+2023-07-25-12h-16m-58s",
+        "lab": "ILIAD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/ILIAD+5e938e3b+2023-07-25-12h-16m-58s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          10
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "ILIAD+5e938e3b+2023-07-28-10h-46m-57s",
+        "lab": "ILIAD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/ILIAD+5e938e3b+2023-07-28-10h-46m-57s_flows.h5"
+      },
+      {
+        "2chunk": [
+          220,
+          340
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "ILIAD+7ae1bcff+2023-05-05-18h-10m-34s",
+        "lab": "ILIAD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/ILIAD+7ae1bcff+2023-05-05-18h-10m-34s_flows.h5"
+      },
+      {
+        "2chunk": [
+          100,
+          160,
+          170,
+          180
+        ],
+        "3chunk": [
+          160,
+          170
+        ],
+        "4chunk": [
+          160
+        ],
+        "episode_id": "ILIAD+7ae1bcff+2023-05-19-12h-55m-57s",
+        "lab": "ILIAD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/ILIAD+7ae1bcff+2023-05-19-12h-55m-57s_flows.h5"
+      },
+      {
+        "2chunk": [
+          140,
+          145,
+          225
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "ILIAD+7ae1bcff+2023-05-19-12h-58m-59s",
+        "lab": "ILIAD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/ILIAD+7ae1bcff+2023-05-19-12h-58m-59s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "ILIAD+7ae1bcff+2023-05-23-19h-27m-50s",
+        "lab": "ILIAD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/ILIAD+7ae1bcff+2023-05-23-19h-27m-50s_flows.h5"
+      },
+      {
+        "2chunk": [
+          95,
+          100,
+          105
+        ],
+        "3chunk": [
+          95
+        ],
+        "4chunk": [],
+        "episode_id": "ILIAD+7ae1bcff+2023-05-23-19h-33m-50s",
+        "lab": "ILIAD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/ILIAD+7ae1bcff+2023-05-23-19h-33m-50s_flows.h5"
+      },
+      {
+        "2chunk": [
+          60,
+          65,
+          70,
+          80,
+          95
+        ],
+        "3chunk": [
+          60,
+          70
+        ],
+        "4chunk": [
+          60
+        ],
+        "episode_id": "ILIAD+7ae1bcff+2023-05-24-18h-41m-48s",
+        "lab": "ILIAD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/ILIAD+7ae1bcff+2023-05-24-18h-41m-48s_flows.h5"
+      },
+      {
+        "2chunk": [
+          170,
+          175,
+          180,
+          185,
+          190,
+          195,
+          200,
+          210,
+          225,
+          235,
+          245,
+          255,
+          260,
+          265,
+          270
+        ],
+        "3chunk": [
+          170,
+          175,
+          180,
+          185,
+          190,
+          200,
+          225,
+          235,
+          245,
+          255,
+          260
+        ],
+        "4chunk": [
+          170,
+          175,
+          180,
+          190,
+          225,
+          235,
+          245
+        ],
+        "episode_id": "ILIAD+7ae1bcff+2023-05-24-18h-58m-21s",
+        "lab": "ILIAD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/ILIAD+7ae1bcff+2023-05-24-18h-58m-21s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "ILIAD+7ae1bcff+2023-05-30-16h-31m-12s",
+        "lab": "ILIAD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/ILIAD+7ae1bcff+2023-05-30-16h-31m-12s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "ILIAD+7ae1bcff+2023-06-03-19h-37m-01s",
+        "lab": "ILIAD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/ILIAD+7ae1bcff+2023-06-03-19h-37m-01s_flows.h5"
+      },
+      {
+        "2chunk": [
+          35,
+          45,
+          55,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95,
+          100,
+          150,
+          155,
+          160,
+          165,
+          170
+        ],
+        "3chunk": [
+          35,
+          45,
+          55,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          150,
+          155,
+          160
+        ],
+        "4chunk": [
+          35,
+          45,
+          55,
+          65,
+          70,
+          75,
+          80,
+          150
+        ],
+        "episode_id": "ILIAD+7ae1bcff+2023-06-04-20h-25m-47s",
+        "lab": "ILIAD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/ILIAD+7ae1bcff+2023-06-04-20h-25m-47s_flows.h5"
+      },
+      {
+        "2chunk": [
+          55,
+          65,
+          70,
+          75,
+          80,
+          110,
+          115
+        ],
+        "3chunk": [
+          55,
+          65,
+          70
+        ],
+        "4chunk": [
+          55
+        ],
+        "episode_id": "ILIAD+j807b3f8+2023-06-11-17h-31m-45s",
+        "lab": "ILIAD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/ILIAD+j807b3f8+2023-06-11-17h-31m-45s_flows.h5"
+      },
+      {
+        "2chunk": [
+          30,
+          40,
+          45,
+          50,
+          55
+        ],
+        "3chunk": [
+          30,
+          40,
+          45
+        ],
+        "4chunk": [
+          30
+        ],
+        "episode_id": "ILIAD+sbd7d2c6+2023-05-07-16h-31m-09s",
+        "lab": "ILIAD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/ILIAD+sbd7d2c6+2023-05-07-16h-31m-09s_flows.h5"
+      },
+      {
+        "2chunk": [
+          50,
+          60
+        ],
+        "3chunk": [
+          50
+        ],
+        "4chunk": [],
+        "episode_id": "IPRL+2fe9715d+2023-08-24-13h-13m-48s",
+        "lab": "IPRL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+2fe9715d+2023-08-24-13h-13m-48s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "IPRL+41a1536a+2023-10-30-18h-34m-52s",
+        "lab": "IPRL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+41a1536a+2023-10-30-18h-34m-52s_flows.h5"
+      },
+      {
+        "2chunk": [
+          45,
+          50,
+          55,
+          60,
+          65,
+          75,
+          85,
+          90,
+          115,
+          120
+        ],
+        "3chunk": [
+          45,
+          50,
+          55,
+          65,
+          75
+        ],
+        "4chunk": [
+          45,
+          55,
+          65
+        ],
+        "episode_id": "IPRL+41a1536a+2023-11-01-22h-56m-44s",
+        "lab": "IPRL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+41a1536a+2023-11-01-22h-56m-44s_flows.h5"
+      },
+      {
+        "2chunk": [
+          35,
+          45,
+          50,
+          55
+        ],
+        "3chunk": [
+          35,
+          45
+        ],
+        "4chunk": [
+          35
+        ],
+        "episode_id": "IPRL+41a1536a+2023-11-02-21h-24m-01s",
+        "lab": "IPRL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+41a1536a+2023-11-02-21h-24m-01s_flows.h5"
+      },
+      {
+        "2chunk": [
+          40
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "IPRL+7790ec0a+2023-04-19-19h-28m-59s",
+        "lab": "IPRL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-04-19-19h-28m-59s_flows.h5"
+      },
+      {
+        "2chunk": [
+          45,
+          50,
+          60,
+          70,
+          75,
+          85
+        ],
+        "3chunk": [
+          50,
+          60,
+          75
+        ],
+        "4chunk": [
+          50
+        ],
+        "episode_id": "IPRL+7790ec0a+2023-04-21-20h-44m-25s",
+        "lab": "IPRL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-04-21-20h-44m-25s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          45,
+          55,
+          60,
+          65,
+          70,
+          75
+        ],
+        "3chunk": [
+          45,
+          55,
+          60,
+          65
+        ],
+        "4chunk": [
+          45,
+          55
+        ],
+        "episode_id": "IPRL+7790ec0a+2023-05-05-16h-51m-39s",
+        "lab": "IPRL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-05-05-16h-51m-39s_flows.h5"
+      },
+      {
+        "2chunk": [
+          10,
+          20,
+          25,
+          30,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90
+        ],
+        "3chunk": [
+          10,
+          20,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80
+        ],
+        "4chunk": [
+          10,
+          55,
+          60,
+          65,
+          70
+        ],
+        "episode_id": "IPRL+7790ec0a+2023-06-30-17h-28m-48s",
+        "lab": "IPRL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-06-30-17h-28m-48s_flows.h5"
+      },
+      {
+        "2chunk": [
+          20,
+          30,
+          40
+        ],
+        "3chunk": [
+          20,
+          30
+        ],
+        "4chunk": [
+          20
+        ],
+        "episode_id": "IPRL+7790ec0a+2023-06-30-21h-23m-31s",
+        "lab": "IPRL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-06-30-21h-23m-31s_flows.h5"
+      },
+      {
+        "2chunk": [
+          45,
+          50
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "IPRL+7790ec0a+2023-06-30-21h-31m-27s",
+        "lab": "IPRL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-06-30-21h-31m-27s_flows.h5"
+      },
+      {
+        "2chunk": [
+          30,
+          40,
+          70,
+          80
+        ],
+        "3chunk": [
+          30,
+          70
+        ],
+        "4chunk": [],
+        "episode_id": "IPRL+7790ec0a+2023-07-01-19h-07m-09s",
+        "lab": "IPRL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-07-01-19h-07m-09s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          5
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "IPRL+edf28ef3+2023-12-18-16h-37m-51s",
+        "lab": "IPRL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-16h-37m-51s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "IPRL+edf28ef3+2023-12-18-17h-06m-09s",
+        "lab": "IPRL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-17h-06m-09s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "IPRL+edf28ef3+2023-12-18-17h-38m-38s",
+        "lab": "IPRL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-17h-38m-38s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          10,
+          15,
+          20,
+          30,
+          45
+        ],
+        "3chunk": [
+          5,
+          10,
+          20
+        ],
+        "4chunk": [
+          10
+        ],
+        "episode_id": "IPRL+edf28ef3+2023-12-18-17h-59m-35s",
+        "lab": "IPRL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-17h-59m-35s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "IPRL+edf28ef3+2023-12-18-18h-45m-51s",
+        "lab": "IPRL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-18h-45m-51s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "IPRL+edf28ef3+2023-12-18-19h-01m-22s",
+        "lab": "IPRL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-19h-01m-22s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          10,
+          80
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "IPRL+edf28ef3+2023-12-18-19h-29m-56s",
+        "lab": "IPRL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-19h-29m-56s_flows.h5"
+      },
+      {
+        "2chunk": [
+          10
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "IPRL+edf28ef3+2023-12-18-19h-30m-19s",
+        "lab": "IPRL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-18-19h-30m-19s_flows.h5"
+      },
+      {
+        "2chunk": [
+          15,
+          20
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "IPRL+edf28ef3+2023-12-19-09h-19m-31s",
+        "lab": "IPRL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-19-09h-19m-31s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95,
+          100,
+          105
+        ],
+        "3chunk": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95
+        ],
+        "4chunk": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85
+        ],
+        "episode_id": "IPRL+edf28ef3+2024-01-01-11h-06m-52s",
+        "lab": "IPRL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-01-11h-06m-52s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25
+        ],
+        "3chunk": [
+          0,
+          5,
+          10,
+          15
+        ],
+        "4chunk": [
+          0,
+          5
+        ],
+        "episode_id": "IPRL+edf28ef3+2024-01-02-12h-14m-54s",
+        "lab": "IPRL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2024-01-02-12h-14m-54s_flows.h5"
+      },
+      {
+        "2chunk": [
+          45,
+          55,
+          60,
+          65
+        ],
+        "3chunk": [
+          45,
+          55
+        ],
+        "4chunk": [
+          45
+        ],
+        "episode_id": "IRIS+7dfa2da3+2023-04-19-10h-13m-12s",
+        "lab": "IRIS",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+7dfa2da3+2023-04-19-10h-13m-12s_flows.h5"
+      },
+      {
+        "2chunk": [
+          25,
+          30,
+          35,
+          40
+        ],
+        "3chunk": [
+          25,
+          30
+        ],
+        "4chunk": [],
+        "episode_id": "IRIS+7dfa2da3+2023-05-18-15h-32m-12s",
+        "lab": "IRIS",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+7dfa2da3+2023-05-18-15h-32m-12s_flows.h5"
+      },
+      {
+        "2chunk": [
+          40,
+          50,
+          60
+        ],
+        "3chunk": [
+          40,
+          50
+        ],
+        "4chunk": [
+          40
+        ],
+        "episode_id": "IRIS+7dfa2da3+2023-06-08-15h-41m-27s",
+        "lab": "IRIS",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+7dfa2da3+2023-06-08-15h-41m-27s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          10,
+          20,
+          30,
+          35,
+          60,
+          70,
+          115,
+          120,
+          130,
+          140,
+          145,
+          150,
+          155,
+          160,
+          165,
+          170,
+          175,
+          180,
+          185,
+          190,
+          200
+        ],
+        "3chunk": [
+          10,
+          20,
+          60,
+          120,
+          130,
+          140,
+          145,
+          150,
+          155,
+          160,
+          165,
+          170,
+          175,
+          180,
+          190
+        ],
+        "4chunk": [
+          10,
+          120,
+          130,
+          140,
+          145,
+          150,
+          155,
+          160,
+          165,
+          170,
+          180
+        ],
+        "episode_id": "IRIS+85a5958f+2023-07-04-16h-40m-45s",
+        "lab": "IRIS",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+85a5958f+2023-07-04-16h-40m-45s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "IRIS+938130c4+2023-07-14-17h-38m-28s",
+        "lab": "IRIS",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+938130c4+2023-07-14-17h-38m-28s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "IRIS+938130c4+2023-07-14-17h-39m-52s",
+        "lab": "IRIS",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+938130c4+2023-07-14-17h-39m-52s_flows.h5"
+      },
+      {
+        "2chunk": [
+          10,
+          20,
+          25,
+          30,
+          35
+        ],
+        "3chunk": [
+          10,
+          20,
+          25
+        ],
+        "4chunk": [
+          10
+        ],
+        "episode_id": "IRIS+ef107c48+2023-03-02-21h-53m-36s",
+        "lab": "IRIS",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+ef107c48+2023-03-02-21h-53m-36s_flows.h5"
+      },
+      {
+        "2chunk": [
+          35,
+          45,
+          55
+        ],
+        "3chunk": [
+          35,
+          45
+        ],
+        "4chunk": [
+          35
+        ],
+        "episode_id": "PennPAL+acda9df3+2023-06-23-19h-45m-49s",
+        "lab": "PennPAL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/PennPAL+acda9df3+2023-06-23-19h-45m-49s_flows.h5"
+      },
+      {
+        "2chunk": [
+          90,
+          95,
+          100,
+          105,
+          110,
+          115,
+          120,
+          125,
+          135
+        ],
+        "3chunk": [
+          90,
+          95,
+          100,
+          105,
+          110,
+          115,
+          125
+        ],
+        "4chunk": [
+          90,
+          95,
+          100,
+          105,
+          115
+        ],
+        "episode_id": "PennPAL+acda9df3+2023-08-16-17h-31m-44s",
+        "lab": "PennPAL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/PennPAL+acda9df3+2023-08-16-17h-31m-44s_flows.h5"
+      },
+      {
+        "2chunk": [
+          55,
+          65,
+          70,
+          75
+        ],
+        "3chunk": [
+          55,
+          65
+        ],
+        "4chunk": [
+          55
+        ],
+        "episode_id": "PennPAL+c5f808b7+2023-10-01-17h-29m-45s",
+        "lab": "PennPAL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/PennPAL+c5f808b7+2023-10-01-17h-29m-45s_flows.h5"
+      },
+      {
+        "2chunk": [
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55
+        ],
+        "3chunk": [
+          20,
+          25,
+          30,
+          35,
+          40,
+          45
+        ],
+        "4chunk": [
+          20,
+          25,
+          30,
+          35
+        ],
+        "episode_id": "PennPAL+c5f808b7+2023-10-09-21h-56m-37s",
+        "lab": "PennPAL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/PennPAL+c5f808b7+2023-10-09-21h-56m-37s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "PennPAL+c5f808b7+2023-10-24-16h-54m-51s",
+        "lab": "PennPAL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/PennPAL+c5f808b7+2023-10-24-16h-54m-51s_flows.h5"
+      },
+      {
+        "2chunk": [
+          75,
+          80,
+          85,
+          90
+        ],
+        "3chunk": [
+          75,
+          80
+        ],
+        "4chunk": [],
+        "episode_id": "RAD+62828209+2023-11-26-16h-02m-18s",
+        "lab": "RAD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAD+62828209+2023-11-26-16h-02m-18s_flows.h5"
+      },
+      {
+        "2chunk": [
+          175,
+          185,
+          210,
+          215,
+          220,
+          265,
+          270,
+          420,
+          425,
+          505,
+          655,
+          665,
+          670,
+          675,
+          680,
+          780
+        ],
+        "3chunk": [
+          175,
+          210,
+          655,
+          665,
+          670
+        ],
+        "4chunk": [
+          655
+        ],
+        "episode_id": "RAD+c6cf6b42+2023-11-18-15h-46m-07s",
+        "lab": "RAD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAD+c6cf6b42+2023-11-18-15h-46m-07s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "RAIL+80edfcb1+2023-06-26-14h-02m-39s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+80edfcb1+2023-06-26-14h-02m-39s_flows.h5"
+      },
+      {
+        "2chunk": [
+          10
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "RAIL+80edfcb1+2023-06-30-15h-44m-41s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+80edfcb1+2023-06-30-15h-44m-41s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "RAIL+80edfcb1+2023-07-13-20h-23m-00s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+80edfcb1+2023-07-13-20h-23m-00s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "RAIL+80edfcb1+2023-07-13-20h-49m-11s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+80edfcb1+2023-07-13-20h-49m-11s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          10,
+          15,
+          20
+        ],
+        "3chunk": [
+          5,
+          10
+        ],
+        "4chunk": [],
+        "episode_id": "RAIL+80edfcb1+2023-07-13-21h-17m-42s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+80edfcb1+2023-07-13-21h-17m-42s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          10,
+          20
+        ],
+        "3chunk": [
+          10
+        ],
+        "4chunk": [],
+        "episode_id": "RAIL+80edfcb1+2023-07-13-21h-23m-30s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+80edfcb1+2023-07-13-21h-23m-30s_flows.h5"
+      },
+      {
+        "2chunk": [
+          30
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "RAIL+80edfcb1+2023-07-13-21h-46m-53s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+80edfcb1+2023-07-13-21h-46m-53s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "RAIL+80edfcb1+2023-07-14-12h-54m-27s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+80edfcb1+2023-07-14-12h-54m-27s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "RAIL+80edfcb1+2023-07-14-13h-02m-10s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+80edfcb1+2023-07-14-13h-02m-10s_flows.h5"
+      },
+      {
+        "2chunk": [
+          35
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "RAIL+80edfcb1+2023-07-14-13h-03m-05s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+80edfcb1+2023-07-14-13h-03m-05s_flows.h5"
+      },
+      {
+        "2chunk": [
+          10,
+          15,
+          25
+        ],
+        "3chunk": [
+          15
+        ],
+        "4chunk": [],
+        "episode_id": "RAIL+80edfcb1+2023-07-14-13h-06m-12s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+80edfcb1+2023-07-14-13h-06m-12s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          10,
+          15,
+          20,
+          25
+        ],
+        "3chunk": [
+          5,
+          10,
+          15
+        ],
+        "4chunk": [
+          5
+        ],
+        "episode_id": "RAIL+80edfcb1+2023-07-14-13h-15m-33s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+80edfcb1+2023-07-14-13h-15m-33s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          50,
+          60
+        ],
+        "3chunk": [
+          50
+        ],
+        "4chunk": [],
+        "episode_id": "RAIL+80edfcb1+2023-07-14-15h-39m-58s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+80edfcb1+2023-07-14-15h-39m-58s_flows.h5"
+      },
+      {
+        "2chunk": [
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          90,
+          95,
+          100,
+          105,
+          110,
+          115,
+          120,
+          125,
+          130,
+          135,
+          140,
+          150
+        ],
+        "3chunk": [
+          30,
+          35,
+          40,
+          45,
+          90,
+          95,
+          100,
+          105,
+          110,
+          115,
+          120,
+          125,
+          130,
+          140
+        ],
+        "4chunk": [
+          30,
+          35,
+          90,
+          95,
+          100,
+          105,
+          110,
+          115,
+          120,
+          130
+        ],
+        "episode_id": "RAIL+80edfcb1+2023-07-14-15h-43m-57s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+80edfcb1+2023-07-14-15h-43m-57s_flows.h5"
+      },
+      {
+        "2chunk": [
+          20,
+          25,
+          30,
+          35
+        ],
+        "3chunk": [
+          20,
+          25
+        ],
+        "4chunk": [],
+        "episode_id": "RAIL+80edfcb1+2023-07-14-15h-48m-06s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+80edfcb1+2023-07-14-15h-48m-06s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40
+        ],
+        "3chunk": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30
+        ],
+        "4chunk": [
+          5,
+          10,
+          15,
+          20
+        ],
+        "episode_id": "RAIL+80edfcb1+2023-07-14-16h-09m-02s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+80edfcb1+2023-07-14-16h-09m-02s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "RAIL+80edfcb1+2023-07-15-19h-08m-36s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+80edfcb1+2023-07-15-19h-08m-36s_flows.h5"
+      },
+      {
+        "2chunk": [
+          15,
+          30
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "RAIL+80edfcb1+2023-07-21-16h-34m-50s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+80edfcb1+2023-07-21-16h-34m-50s_flows.h5"
+      },
+      {
+        "2chunk": [
+          30,
+          35
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "RAIL+80edfcb1+2023-07-21-17h-40m-49s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+80edfcb1+2023-07-21-17h-40m-49s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "RAIL+80edfcb1+2023-07-21-18h-31m-45s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+80edfcb1+2023-07-21-18h-31m-45s_flows.h5"
+      },
+      {
+        "2chunk": [
+          10,
+          20,
+          25,
+          30,
+          35,
+          40,
+          65,
+          70
+        ],
+        "3chunk": [
+          10,
+          20,
+          25,
+          30
+        ],
+        "4chunk": [
+          10,
+          20
+        ],
+        "episode_id": "RAIL+ah6fcd56+2023-07-18-16h-56m-18s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+ah6fcd56+2023-07-18-16h-56m-18s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "RAIL+ah6fcd56+2023-07-18-17h-05m-42s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+ah6fcd56+2023-07-18-17h-05m-42s_flows.h5"
+      },
+      {
+        "2chunk": [
+          15,
+          40,
+          45,
+          50,
+          55
+        ],
+        "3chunk": [
+          40,
+          45
+        ],
+        "4chunk": [],
+        "episode_id": "RAIL+d027f2ae+2023-06-06-14h-32m-20s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+d027f2ae+2023-06-06-14h-32m-20s_flows.h5"
+      },
+      {
+        "2chunk": [
+          10,
+          40,
+          45
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "RAIL+d027f2ae+2023-06-08-10h-38m-32s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+d027f2ae+2023-06-08-10h-38m-32s_flows.h5"
+      },
+      {
+        "2chunk": [
+          10,
+          15,
+          40,
+          45
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "RAIL+d027f2ae+2023-06-08-12h-31m-42s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+d027f2ae+2023-06-08-12h-31m-42s_flows.h5"
+      },
+      {
+        "2chunk": [
+          35,
+          40
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "RAIL+d027f2ae+2023-06-22-16h-45m-04s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+d027f2ae+2023-06-22-16h-45m-04s_flows.h5"
+      },
+      {
+        "2chunk": [
+          50
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "RAIL+d027f2ae+2023-08-07-14h-40m-33s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+d027f2ae+2023-08-07-14h-40m-33s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "RAIL+d027f2ae+2023-08-07-17h-35m-12s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+d027f2ae+2023-08-07-17h-35m-12s_flows.h5"
+      },
+      {
+        "2chunk": [
+          15,
+          20,
+          25,
+          30,
+          35,
+          40
+        ],
+        "3chunk": [
+          15,
+          20,
+          25,
+          30
+        ],
+        "4chunk": [
+          15,
+          20
+        ],
+        "episode_id": "RAIL+d027f2ae+2023-09-20-18h-03m-09s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+d027f2ae+2023-09-20-18h-03m-09s_flows.h5"
+      },
+      {
+        "2chunk": [
+          35,
+          40,
+          50
+        ],
+        "3chunk": [
+          40
+        ],
+        "4chunk": [],
+        "episode_id": "RAIL+d027f2ae+2023-09-29-19h-53m-55s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+d027f2ae+2023-09-29-19h-53m-55s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40
+        ],
+        "3chunk": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30
+        ],
+        "4chunk": [
+          5,
+          10,
+          15,
+          20
+        ],
+        "episode_id": "RAIL+d027f2ae+2023-10-03-10h-11m-13s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+d027f2ae+2023-10-03-10h-11m-13s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35
+        ],
+        "3chunk": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25
+        ],
+        "4chunk": [
+          0,
+          5,
+          10,
+          15
+        ],
+        "episode_id": "RAIL+d027f2ae+2023-10-03-10h-24m-43s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+d027f2ae+2023-10-03-10h-24m-43s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          10,
+          20,
+          25,
+          30
+        ],
+        "3chunk": [
+          0,
+          10,
+          20
+        ],
+        "4chunk": [
+          0,
+          10
+        ],
+        "episode_id": "RAIL+d027f2ae+2023-10-03-10h-42m-53s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+d027f2ae+2023-10-03-10h-42m-53s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          30,
+          35,
+          40,
+          45
+        ],
+        "3chunk": [
+          30,
+          35
+        ],
+        "4chunk": [],
+        "episode_id": "RAIL+d027f2ae+2023-10-09-10h-48m-58s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+d027f2ae+2023-10-09-10h-48m-58s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          10
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "RAIL+d027f2ae+2023-11-06-10h-18m-57s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+d027f2ae+2023-11-06-10h-18m-57s_flows.h5"
+      },
+      {
+        "2chunk": [
+          20,
+          25
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "RAIL+d027f2ae+2023-11-07-10h-50m-55s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+d027f2ae+2023-11-07-10h-50m-55s_flows.h5"
+      },
+      {
+        "2chunk": [
+          10,
+          20,
+          25
+        ],
+        "3chunk": [
+          10
+        ],
+        "4chunk": [],
+        "episode_id": "RAIL+d027f2ae+2023-11-16-11h-07m-32s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+d027f2ae+2023-11-16-11h-07m-32s_flows.h5"
+      },
+      {
+        "2chunk": [
+          10,
+          20,
+          35,
+          45
+        ],
+        "3chunk": [
+          10,
+          35
+        ],
+        "4chunk": [],
+        "episode_id": "RAIL+daf8a660+2023-11-29-13h-19m-40s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+daf8a660+2023-11-29-13h-19m-40s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          10,
+          15,
+          20,
+          25
+        ],
+        "3chunk": [
+          5,
+          10,
+          15
+        ],
+        "4chunk": [
+          5
+        ],
+        "episode_id": "RAIL+daf8a660+2023-11-29-13h-23m-53s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+daf8a660+2023-11-29-13h-23m-53s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55
+        ],
+        "3chunk": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45
+        ],
+        "4chunk": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35
+        ],
+        "episode_id": "RAIL+eh61f232+2023-04-07-19h-54m-21s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+eh61f232+2023-04-07-19h-54m-21s_flows.h5"
+      },
+      {
+        "2chunk": [
+          15,
+          25,
+          30,
+          35,
+          40,
+          45
+        ],
+        "3chunk": [
+          15,
+          25,
+          30,
+          35
+        ],
+        "4chunk": [
+          15,
+          25
+        ],
+        "episode_id": "RAIL+eh61f232+2023-05-15-11h-20m-41s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+eh61f232+2023-05-15-11h-20m-41s_flows.h5"
+      },
+      {
+        "2chunk": [
+          15,
+          25,
+          30,
+          35
+        ],
+        "3chunk": [
+          15,
+          25
+        ],
+        "4chunk": [
+          15
+        ],
+        "episode_id": "RAIL+eh61f232+2023-05-15-11h-25m-42s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+eh61f232+2023-05-15-11h-25m-42s_flows.h5"
+      },
+      {
+        "2chunk": [
+          50,
+          85,
+          90,
+          95,
+          105
+        ],
+        "3chunk": [
+          85,
+          95
+        ],
+        "4chunk": [
+          85
+        ],
+        "episode_id": "RAIL+eh61f232+2023-09-19-12h-15m-38s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+eh61f232+2023-09-19-12h-15m-38s_flows.h5"
+      },
+      {
+        "2chunk": [
+          40,
+          45
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "RAIL+t3d58310+2023-05-19-15h-14m-12s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+t3d58310+2023-05-19-15h-14m-12s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          35,
+          40,
+          45,
+          50
+        ],
+        "3chunk": [
+          35,
+          40
+        ],
+        "4chunk": [],
+        "episode_id": "RAIL+t3d58310+2023-05-19-15h-42m-35s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+t3d58310+2023-05-19-15h-42m-35s_flows.h5"
+      },
+      {
+        "2chunk": [
+          35,
+          45,
+          50
+        ],
+        "3chunk": [
+          35
+        ],
+        "4chunk": [],
+        "episode_id": "RAIL+t3d58310+2023-05-19-16h-27m-11s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+t3d58310+2023-05-19-16h-27m-11s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          40,
+          45,
+          50,
+          55
+        ],
+        "3chunk": [
+          40,
+          45
+        ],
+        "4chunk": [],
+        "episode_id": "RAIL+t3d58310+2023-05-19-16h-39m-06s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+t3d58310+2023-05-19-16h-39m-06s_flows.h5"
+      },
+      {
+        "2chunk": [
+          15,
+          40,
+          45
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "RAIL+t3d58310+2023-05-20-14h-46m-25s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+t3d58310+2023-05-20-14h-46m-25s_flows.h5"
+      },
+      {
+        "2chunk": [
+          15,
+          20,
+          25,
+          30,
+          70
+        ],
+        "3chunk": [
+          15,
+          20
+        ],
+        "4chunk": [],
+        "episode_id": "RAIL+t3d58310+2023-05-20-14h-53m-06s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+t3d58310+2023-05-20-14h-53m-06s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          15
+        ],
+        "3chunk": [
+          5
+        ],
+        "4chunk": [],
+        "episode_id": "REAL+4f8ca688+2023-05-27-11h-56m-55s",
+        "lab": "REAL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/REAL+4f8ca688+2023-05-27-11h-56m-55s_flows.h5"
+      },
+      {
+        "2chunk": [
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          95,
+          110,
+          125,
+          155,
+          160,
+          165,
+          170,
+          175,
+          210,
+          240,
+          245,
+          250,
+          255,
+          260,
+          265,
+          270,
+          300,
+          305,
+          315,
+          325
+        ],
+        "3chunk": [
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          85,
+          155,
+          160,
+          165,
+          240,
+          245,
+          250,
+          255,
+          260,
+          305,
+          315
+        ],
+        "4chunk": [
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          75,
+          155,
+          240,
+          245,
+          250,
+          305
+        ],
+        "episode_id": "REAL+4f8ca688+2023-05-31-09h-58m-21s",
+        "lab": "REAL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/REAL+4f8ca688+2023-05-31-09h-58m-21s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "REAL+4f8ca688+2023-05-31-10h-47m-33s",
+        "lab": "REAL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/REAL+4f8ca688+2023-05-31-10h-47m-33s_flows.h5"
+      },
+      {
+        "2chunk": [
+          40,
+          50
+        ],
+        "3chunk": [
+          40
+        ],
+        "4chunk": [],
+        "episode_id": "REAL+4f8ca688+2023-08-29-14h-36m-57s",
+        "lab": "REAL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/REAL+4f8ca688+2023-08-29-14h-36m-57s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "REAL+4f8ca688+2023-08-31-13h-55m-32s",
+        "lab": "REAL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/REAL+4f8ca688+2023-08-31-13h-55m-32s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "REAL+4f8ca688+2023-08-31-14h-00m-21s",
+        "lab": "REAL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/REAL+4f8ca688+2023-08-31-14h-00m-21s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "REAL+4f8ca688+2023-08-31-14h-05m-33s",
+        "lab": "REAL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/REAL+4f8ca688+2023-08-31-14h-05m-33s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          5,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55
+        ],
+        "3chunk": [
+          30,
+          35,
+          40,
+          45
+        ],
+        "4chunk": [
+          30,
+          35
+        ],
+        "episode_id": "REAL+75b7b0f9+2023-06-23-16h-39m-41s",
+        "lab": "REAL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/REAL+75b7b0f9+2023-06-23-16h-39m-41s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "REAL+75b7b0f9+2023-06-23-16h-52m-50s",
+        "lab": "REAL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/REAL+75b7b0f9+2023-06-23-16h-52m-50s_flows.h5"
+      },
+      {
+        "2chunk": [
+          35,
+          45,
+          50
+        ],
+        "3chunk": [
+          35
+        ],
+        "4chunk": [],
+        "episode_id": "REAL+75b7b0f9+2023-06-23-16h-58m-51s",
+        "lab": "REAL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/REAL+75b7b0f9+2023-06-23-16h-58m-51s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "REAL+75b7b0f9+2023-06-23-17h-02m-24s",
+        "lab": "REAL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/REAL+75b7b0f9+2023-06-23-17h-02m-24s_flows.h5"
+      },
+      {
+        "2chunk": [
+          50,
+          55,
+          90,
+          95,
+          100,
+          105,
+          110,
+          115
+        ],
+        "3chunk": [
+          90,
+          95,
+          100,
+          105
+        ],
+        "4chunk": [
+          90,
+          95
+        ],
+        "episode_id": "REAL+75b7b0f9+2023-06-23-17h-04m-08s",
+        "lab": "REAL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/REAL+75b7b0f9+2023-06-23-17h-04m-08s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65
+        ],
+        "3chunk": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55
+        ],
+        "4chunk": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45
+        ],
+        "episode_id": "REAL+75b7b0f9+2023-09-10-11h-51m-10s",
+        "lab": "REAL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/REAL+75b7b0f9+2023-09-10-11h-51m-10s_flows.h5"
+      },
+      {
+        "2chunk": [
+          30,
+          35,
+          40,
+          45
+        ],
+        "3chunk": [
+          30,
+          35
+        ],
+        "4chunk": [],
+        "episode_id": "REAL+75b7b0f9+2023-09-10-11h-54m-56s",
+        "lab": "REAL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/REAL+75b7b0f9+2023-09-10-11h-54m-56s_flows.h5"
+      },
+      {
+        "2chunk": [
+          25,
+          35
+        ],
+        "3chunk": [
+          25
+        ],
+        "4chunk": [],
+        "episode_id": "REAL+75b7b0f9+2023-09-10-11h-58m-55s",
+        "lab": "REAL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/REAL+75b7b0f9+2023-09-10-11h-58m-55s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          10
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "REAL+75b7b0f9+2023-09-10-12h-08m-45s",
+        "lab": "REAL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/REAL+75b7b0f9+2023-09-10-12h-08m-45s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "REAL+75b7b0f9+2023-09-10-12h-17m-53s",
+        "lab": "REAL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/REAL+75b7b0f9+2023-09-10-12h-17m-53s_flows.h5"
+      },
+      {
+        "2chunk": [
+          45,
+          60
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "REAL+75b7b0f9+2023-09-10-12h-23m-46s",
+        "lab": "REAL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/REAL+75b7b0f9+2023-09-10-12h-23m-46s_flows.h5"
+      },
+      {
+        "2chunk": [
+          115,
+          130
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "REAL+9f2719b2+2023-05-12-14h-19m-52s",
+        "lab": "REAL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/REAL+9f2719b2+2023-05-12-14h-19m-52s_flows.h5"
+      },
+      {
+        "2chunk": [
+          20,
+          25,
+          30,
+          35
+        ],
+        "3chunk": [
+          20,
+          25
+        ],
+        "4chunk": [],
+        "episode_id": "REAL+de601749+2023-08-27-10h-39m-39s",
+        "lab": "REAL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/REAL+de601749+2023-08-27-10h-39m-39s_flows.h5"
+      },
+      {
+        "2chunk": [
+          10,
+          15
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "REAL+de601749+2023-12-14-14h-16m-47s",
+        "lab": "REAL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/REAL+de601749+2023-12-14-14h-16m-47s_flows.h5"
+      },
+      {
+        "2chunk": [
+          45,
+          50,
+          55
+        ],
+        "3chunk": [
+          45
+        ],
+        "4chunk": [],
+        "episode_id": "RPL+32cba90c+2023-11-30-21h-42m-12s",
+        "lab": "RPL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RPL+32cba90c+2023-11-30-21h-42m-12s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          5,
+          50,
+          55,
+          60,
+          65
+        ],
+        "3chunk": [
+          50,
+          55
+        ],
+        "4chunk": [],
+        "episode_id": "TRI+52ca9b6a+2023-11-01-17h-17m-53s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2023-11-01-17h-17m-53s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          5,
+          10,
+          20,
+          50,
+          55,
+          60,
+          65,
+          70
+        ],
+        "3chunk": [
+          0,
+          10,
+          50,
+          55,
+          60
+        ],
+        "4chunk": [
+          0,
+          50
+        ],
+        "episode_id": "TRI+52ca9b6a+2023-11-01-17h-23m-15s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2023-11-01-17h-23m-15s_flows.h5"
+      },
+      {
+        "2chunk": [
+          50,
+          60
+        ],
+        "3chunk": [
+          50
+        ],
+        "4chunk": [],
+        "episode_id": "TRI+52ca9b6a+2023-11-09-14h-23m-52s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2023-11-09-14h-23m-52s_flows.h5"
+      },
+      {
+        "2chunk": [
+          35,
+          40,
+          45,
+          50,
+          55,
+          60
+        ],
+        "3chunk": [
+          35,
+          40,
+          45,
+          50
+        ],
+        "4chunk": [
+          35,
+          40
+        ],
+        "episode_id": "TRI+52ca9b6a+2023-11-09-14h-48m-05s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2023-11-09-14h-48m-05s_flows.h5"
+      },
+      {
+        "2chunk": [
+          30,
+          35,
+          40
+        ],
+        "3chunk": [
+          30
+        ],
+        "4chunk": [],
+        "episode_id": "TRI+52ca9b6a+2023-11-09-14h-59m-22s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2023-11-09-14h-59m-22s_flows.h5"
+      },
+      {
+        "2chunk": [
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90
+        ],
+        "3chunk": [
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80
+        ],
+        "4chunk": [
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70
+        ],
+        "episode_id": "TRI+52ca9b6a+2023-11-09-15h-14m-58s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2023-11-09-15h-14m-58s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "TRI+52ca9b6a+2023-11-13-14h-51m-40s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2023-11-13-14h-51m-40s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          15,
+          20,
+          25,
+          30,
+          35
+        ],
+        "3chunk": [
+          5,
+          15,
+          20,
+          25
+        ],
+        "4chunk": [
+          5,
+          15
+        ],
+        "episode_id": "TRI+52ca9b6a+2023-11-13-15h-14m-52s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2023-11-13-15h-14m-52s_flows.h5"
+      },
+      {
+        "2chunk": [
+          10,
+          20,
+          25
+        ],
+        "3chunk": [
+          10
+        ],
+        "4chunk": [],
+        "episode_id": "TRI+52ca9b6a+2023-11-13-16h-03m-53s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2023-11-13-16h-03m-53s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          25,
+          30
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "TRI+52ca9b6a+2023-11-30-17h-06m-37s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2023-11-30-17h-06m-37s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "TRI+52ca9b6a+2023-12-04-10h-37m-24s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2023-12-04-10h-37m-24s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          5,
+          15,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55
+        ],
+        "3chunk": [
+          5,
+          15,
+          25,
+          30,
+          35,
+          40,
+          45
+        ],
+        "4chunk": [
+          5,
+          15,
+          25,
+          30,
+          35
+        ],
+        "episode_id": "TRI+52ca9b6a+2023-12-04-13h-43m-39s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2023-12-04-13h-43m-39s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65
+        ],
+        "3chunk": [
+          35,
+          40,
+          45,
+          50,
+          55
+        ],
+        "4chunk": [
+          35,
+          40,
+          45
+        ],
+        "episode_id": "TRI+52ca9b6a+2023-12-04-14h-07m-08s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2023-12-04-14h-07m-08s_flows.h5"
+      },
+      {
+        "2chunk": [
+          10,
+          40,
+          45,
+          50,
+          55,
+          60
+        ],
+        "3chunk": [
+          40,
+          45,
+          50
+        ],
+        "4chunk": [
+          40
+        ],
+        "episode_id": "TRI+52ca9b6a+2023-12-07-14h-31m-10s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2023-12-07-14h-31m-10s_flows.h5"
+      },
+      {
+        "2chunk": [
+          35,
+          40,
+          45,
+          55,
+          70
+        ],
+        "3chunk": [
+          35,
+          45
+        ],
+        "4chunk": [
+          35
+        ],
+        "episode_id": "TRI+52ca9b6a+2023-12-07-15h-38m-40s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2023-12-07-15h-38m-40s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          40,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80
+        ],
+        "3chunk": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          30,
+          40,
+          50,
+          55,
+          60,
+          65,
+          70
+        ],
+        "4chunk": [
+          0,
+          5,
+          10,
+          20,
+          30,
+          40,
+          50,
+          55,
+          60
+        ],
+        "episode_id": "TRI+52ca9b6a+2024-01-10-13h-24m-52s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2024-01-10-13h-24m-52s_flows.h5"
+      },
+      {
+        "2chunk": [
+          60
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "TRI+52ca9b6a+2024-01-11-14h-14m-22s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2024-01-11-14h-14m-22s_flows.h5"
+      },
+      {
+        "2chunk": [
+          30,
+          35,
+          40,
+          45,
+          50
+        ],
+        "3chunk": [
+          30,
+          35,
+          40
+        ],
+        "4chunk": [
+          30
+        ],
+        "episode_id": "TRI+52ca9b6a+2024-01-11-14h-19m-47s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2024-01-11-14h-19m-47s_flows.h5"
+      },
+      {
+        "2chunk": [
+          30,
+          45,
+          125,
+          130,
+          135
+        ],
+        "3chunk": [
+          125
+        ],
+        "4chunk": [],
+        "episode_id": "TRI+52ca9b6a+2024-01-11-14h-45m-14s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2024-01-11-14h-45m-14s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          15,
+          25,
+          30,
+          35,
+          40,
+          45
+        ],
+        "3chunk": [
+          5,
+          15,
+          25,
+          30,
+          35
+        ],
+        "4chunk": [
+          5,
+          15,
+          25
+        ],
+        "episode_id": "TRI+52ca9b6a+2024-01-11-15h-03m-01s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2024-01-11-15h-03m-01s_flows.h5"
+      },
+      {
+        "2chunk": [
+          15,
+          45
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "TRI+52ca9b6a+2024-01-11-15h-09m-08s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2024-01-11-15h-09m-08s_flows.h5"
+      },
+      {
+        "2chunk": [
+          85
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "TRI+52ca9b6a+2024-01-11-15h-14m-41s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2024-01-11-15h-14m-41s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "TRI+52ca9b6a+2024-01-16-11h-06m-06s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2024-01-16-11h-06m-06s_flows.h5"
+      },
+      {
+        "2chunk": [
+          25,
+          30,
+          35,
+          40,
+          90,
+          100,
+          110,
+          115
+        ],
+        "3chunk": [
+          25,
+          30,
+          90,
+          100
+        ],
+        "4chunk": [
+          90
+        ],
+        "episode_id": "TRI+52ca9b6a+2024-01-16-11h-23m-18s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2024-01-16-11h-23m-18s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          40,
+          45,
+          50,
+          175,
+          180,
+          185,
+          190,
+          195
+        ],
+        "3chunk": [
+          40,
+          175,
+          180,
+          185
+        ],
+        "4chunk": [
+          175
+        ],
+        "episode_id": "TRI+52ca9b6a+2024-01-16-11h-44m-44s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2024-01-16-11h-44m-44s_flows.h5"
+      },
+      {
+        "2chunk": [
+          110,
+          115,
+          125,
+          135,
+          165,
+          170,
+          175,
+          180
+        ],
+        "3chunk": [
+          115,
+          125,
+          165,
+          170
+        ],
+        "4chunk": [
+          115
+        ],
+        "episode_id": "TRI+52ca9b6a+2024-01-17-16h-30m-48s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2024-01-17-16h-30m-48s_flows.h5"
+      },
+      {
+        "2chunk": [
+          10,
+          70
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "TRI+52ca9b6a+2024-01-17-16h-42m-20s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2024-01-17-16h-42m-20s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          5,
+          15,
+          25,
+          30,
+          35,
+          40
+        ],
+        "3chunk": [
+          5,
+          15,
+          25,
+          30
+        ],
+        "4chunk": [
+          5,
+          15
+        ],
+        "episode_id": "TRI+52ca9b6a+2024-01-17-17h-23m-20s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2024-01-17-17h-23m-20s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          95,
+          100,
+          105,
+          110,
+          115
+        ],
+        "3chunk": [
+          95,
+          100,
+          105
+        ],
+        "4chunk": [
+          95
+        ],
+        "episode_id": "TRI+52ca9b6a+2024-01-18-10h-37m-16s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2024-01-18-10h-37m-16s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          55
+        ],
+        "3chunk": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          45
+        ],
+        "4chunk": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          35
+        ],
+        "episode_id": "TRI+52ca9b6a+2024-01-25-16h-05m-33s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2024-01-25-16h-05m-33s_flows.h5"
+      },
+      {
+        "2chunk": [
+          30,
+          40,
+          45,
+          50
+        ],
+        "3chunk": [
+          30,
+          40
+        ],
+        "4chunk": [
+          30
+        ],
+        "episode_id": "TRI+52ca9b6a+2024-01-30-11h-07m-38s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2024-01-30-11h-07m-38s_flows.h5"
+      },
+      {
+        "2chunk": [
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60
+        ],
+        "3chunk": [
+          25,
+          30,
+          35,
+          40,
+          45,
+          50
+        ],
+        "4chunk": [
+          25,
+          30,
+          35,
+          40
+        ],
+        "episode_id": "TRI+52ca9b6a+2024-01-30-11h-21m-54s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2024-01-30-11h-21m-54s_flows.h5"
+      },
+      {
+        "2chunk": [
+          50,
+          55,
+          60,
+          65,
+          75,
+          85
+        ],
+        "3chunk": [
+          50,
+          55,
+          65,
+          75
+        ],
+        "4chunk": [
+          55,
+          65
+        ],
+        "episode_id": "TRI+52ca9b6a+2024-01-30-11h-41m-54s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2024-01-30-11h-41m-54s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          5,
+          10,
+          15,
+          25,
+          35,
+          40,
+          45
+        ],
+        "3chunk": [
+          0,
+          5,
+          15,
+          25,
+          35
+        ],
+        "4chunk": [
+          5,
+          15,
+          25
+        ],
+        "episode_id": "TRI+52ca9b6a+2024-01-30-14h-35m-12s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2024-01-30-14h-35m-12s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45
+        ],
+        "3chunk": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35
+        ],
+        "4chunk": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25
+        ],
+        "episode_id": "TRI+52ca9b6a+2024-01-30-15h-16m-29s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2024-01-30-15h-16m-29s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          5,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95,
+          100,
+          105,
+          110,
+          115,
+          120,
+          125,
+          130,
+          135,
+          140,
+          145,
+          150,
+          155
+        ],
+        "3chunk": [
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95,
+          100,
+          105,
+          110,
+          115,
+          120,
+          125,
+          130,
+          135,
+          140,
+          145
+        ],
+        "4chunk": [
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95,
+          100,
+          105,
+          110,
+          115,
+          120,
+          125,
+          130,
+          135
+        ],
+        "episode_id": "TRI+938130c4+2023-08-07-14h-00m-56s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+938130c4+2023-08-07-14h-00m-56s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          40,
+          50,
+          55
+        ],
+        "3chunk": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          30,
+          40
+        ],
+        "4chunk": [
+          0,
+          5,
+          10,
+          20,
+          30
+        ],
+        "episode_id": "TRI+938130c4+2023-08-07-14h-17m-28s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+938130c4+2023-08-07-14h-17m-28s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          25,
+          30,
+          35,
+          40,
+          160,
+          165,
+          170
+        ],
+        "3chunk": [
+          25,
+          30,
+          160
+        ],
+        "4chunk": [],
+        "episode_id": "TRI+938130c4+2023-08-07-14h-27m-11s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+938130c4+2023-08-07-14h-27m-11s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50
+        ],
+        "3chunk": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40
+        ],
+        "4chunk": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30
+        ],
+        "episode_id": "TRI+938130c4+2023-08-07-14h-46m-58s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+938130c4+2023-08-07-14h-46m-58s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "TRI+938130c4+2023-08-07-15h-18m-27s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+938130c4+2023-08-07-15h-18m-27s_flows.h5"
+      },
+      {
+        "2chunk": [
+          120
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "TRI+938130c4+2023-08-07-15h-25m-28s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+938130c4+2023-08-07-15h-25m-28s_flows.h5"
+      },
+      {
+        "2chunk": [
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55
+        ],
+        "3chunk": [
+          25,
+          30,
+          35,
+          40,
+          45
+        ],
+        "4chunk": [
+          25,
+          30,
+          35
+        ],
+        "episode_id": "TRI+938130c4+2023-08-07-15h-30m-43s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+938130c4+2023-08-07-15h-30m-43s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          5,
+          10,
+          15
+        ],
+        "3chunk": [
+          0,
+          5
+        ],
+        "4chunk": [],
+        "episode_id": "TRI+938130c4+2023-08-07-15h-38m-59s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+938130c4+2023-08-07-15h-38m-59s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30
+        ],
+        "3chunk": [
+          0,
+          5,
+          10,
+          15,
+          20
+        ],
+        "4chunk": [
+          0,
+          5,
+          10
+        ],
+        "episode_id": "TRI+938130c4+2023-08-07-15h-42m-50s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+938130c4+2023-08-07-15h-42m-50s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "TRI+938130c4+2023-08-07-16h-09m-26s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+938130c4+2023-08-07-16h-09m-26s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55
+        ],
+        "3chunk": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45
+        ],
+        "4chunk": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35
+        ],
+        "episode_id": "TRI+938130c4+2023-08-07-16h-13m-43s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+938130c4+2023-08-07-16h-13m-43s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          5,
+          35
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "TRI+938130c4+2023-08-09-13h-46m-52s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+938130c4+2023-08-09-13h-46m-52s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          5,
+          10
+        ],
+        "3chunk": [
+          0
+        ],
+        "4chunk": [],
+        "episode_id": "TRI+938130c4+2023-08-09-13h-52m-27s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+938130c4+2023-08-09-13h-52m-27s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          5
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "TRI+938130c4+2023-08-09-13h-57m-48s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+938130c4+2023-08-09-13h-57m-48s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "TRI+938130c4+2023-08-09-14h-09m-04s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+938130c4+2023-08-09-14h-09m-04s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          15,
+          20,
+          25,
+          30,
+          35
+        ],
+        "3chunk": [
+          5,
+          15,
+          20,
+          25
+        ],
+        "4chunk": [
+          5,
+          15
+        ],
+        "episode_id": "TRI+938130c4+2023-08-09-14h-16m-40s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+938130c4+2023-08-09-14h-16m-40s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35
+        ],
+        "3chunk": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25
+        ],
+        "4chunk": [
+          0,
+          5,
+          10,
+          15
+        ],
+        "episode_id": "TRI+938130c4+2023-08-09-14h-39m-33s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+938130c4+2023-08-09-14h-39m-33s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "TRI+938130c4+2023-08-09-14h-39m-48s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+938130c4+2023-08-09-14h-39m-48s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          25,
+          30,
+          35
+        ],
+        "3chunk": [
+          25
+        ],
+        "4chunk": [],
+        "episode_id": "TRI+938130c4+2023-08-09-15h-20m-07s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+938130c4+2023-08-09-15h-20m-07s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          5,
+          70,
+          75
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "TRI+938130c4+2023-08-09-15h-21m-55s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+938130c4+2023-08-09-15h-21m-55s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          5,
+          10
+        ],
+        "3chunk": [
+          0
+        ],
+        "4chunk": [],
+        "episode_id": "TRI+938130c4+2023-08-09-15h-28m-19s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+938130c4+2023-08-09-15h-28m-19s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          5
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "TRI+938130c4+2023-08-09-16h-10m-44s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+938130c4+2023-08-09-16h-10m-44s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "TRI+938130c4+2023-08-21-14h-28m-52s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+938130c4+2023-08-21-14h-28m-52s_flows.h5"
+      },
+      {
+        "2chunk": [
+          50,
+          60,
+          65,
+          70,
+          100
+        ],
+        "3chunk": [
+          50,
+          60
+        ],
+        "4chunk": [
+          50
+        ],
+        "episode_id": "TRI+938130c4+2023-08-21-15h-01m-22s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+938130c4+2023-08-21-15h-01m-22s_flows.h5"
+      },
+      {
+        "2chunk": [
+          10
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "TRI+938130c4+2023-08-21-17h-35m-50s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+938130c4+2023-08-21-17h-35m-50s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          30,
+          70
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "TRI+938130c4+2023-08-21-17h-41m-28s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+938130c4+2023-08-21-17h-41m-28s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          10,
+          15,
+          20,
+          30,
+          40,
+          45,
+          50,
+          60,
+          70,
+          75
+        ],
+        "3chunk": [
+          5,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60
+        ],
+        "4chunk": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ],
+        "episode_id": "WEIRD+f61abce9+2023-11-29-19h-49m-04s",
+        "lab": "WEIRD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/WEIRD+f61abce9+2023-11-29-19h-49m-04s_flows.h5"
+      },
+      {
+        "2chunk": [
+          0,
+          5,
+          45,
+          55,
+          60,
+          65,
+          70,
+          80,
+          95
+        ],
+        "3chunk": [
+          45,
+          55,
+          60,
+          70
+        ],
+        "4chunk": [
+          45,
+          60
+        ],
+        "episode_id": "WEIRD+f61abce9+2023-11-29-19h-53m-37s",
+        "lab": "WEIRD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/WEIRD+f61abce9+2023-11-29-19h-53m-37s_flows.h5"
+      },
+      {
+        "2chunk": [
+          75
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "WEIRD+f61abce9+2023-11-29-19h-55m-19s",
+        "lab": "WEIRD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/WEIRD+f61abce9+2023-11-29-19h-55m-19s_flows.h5"
+      },
+      {
+        "2chunk": [
+          95,
+          100,
+          105,
+          110
+        ],
+        "3chunk": [
+          95,
+          100
+        ],
+        "4chunk": [],
+        "episode_id": "WEIRD+f61abce9+2023-11-29-20h-15m-37s",
+        "lab": "WEIRD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/WEIRD+f61abce9+2023-11-29-20h-15m-37s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "WEIRD+f61abce9+2023-12-06-18h-07m-31s",
+        "lab": "WEIRD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/WEIRD+f61abce9+2023-12-06-18h-07m-31s_flows.h5"
+      }
+    ],
+    "val": [
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "AUTOLab+9aed6d7a+2023-11-09-17h-27m-38s",
+        "lab": "AUTOLab",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+9aed6d7a+2023-11-09-17h-27m-38s_flows.h5"
+      },
+      {
+        "2chunk": [
+          285
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "ILIAD+50aee79f+2023-08-19-10h-54m-17s",
+        "lab": "ILIAD",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/ILIAD+50aee79f+2023-08-19-10h-54m-17s_flows.h5"
+      },
+      {
+        "2chunk": [
+          5,
+          10,
+          45,
+          80,
+          95,
+          105,
+          110
+        ],
+        "3chunk": [
+          95
+        ],
+        "4chunk": [],
+        "episode_id": "IPRL+2fe9715d+2023-08-22-20h-57m-12s",
+        "lab": "IPRL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+2fe9715d+2023-08-22-20h-57m-12s_flows.h5"
+      },
+      {
+        "2chunk": [
+          60,
+          65
+        ],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "IPRL+7790ec0a+2023-05-05-16h-55m-28s",
+        "lab": "IPRL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+7790ec0a+2023-05-05-16h-55m-28s_flows.h5"
+      },
+      {
+        "2chunk": [
+          50,
+          55,
+          60,
+          65
+        ],
+        "3chunk": [
+          50,
+          55
+        ],
+        "4chunk": [],
+        "episode_id": "IPRL+edf28ef3+2023-12-19-21h-14m-58s",
+        "lab": "IPRL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IPRL+edf28ef3+2023-12-19-21h-14m-58s_flows.h5"
+      },
+      {
+        "2chunk": [],
+        "3chunk": [],
+        "4chunk": [],
+        "episode_id": "IRIS+7dfa2da3+2023-06-12-14h-39m-05s",
+        "lab": "IRIS",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/IRIS+7dfa2da3+2023-06-12-14h-39m-05s_flows.h5"
+      },
+      {
+        "2chunk": [
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          70,
+          80,
+          85,
+          90,
+          95,
+          100,
+          105,
+          110
+        ],
+        "3chunk": [
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          60,
+          70,
+          80,
+          85,
+          90,
+          95,
+          100
+        ],
+        "4chunk": [
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          50,
+          60,
+          70,
+          80,
+          85,
+          90
+        ],
+        "episode_id": "PennPAL+c5f808b7+2023-10-01-17h-12m-15s",
+        "lab": "PennPAL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/PennPAL+c5f808b7+2023-10-01-17h-12m-15s_flows.h5"
+      },
+      {
+        "2chunk": [
+          45,
+          55
+        ],
+        "3chunk": [
+          45
+        ],
+        "4chunk": [],
+        "episode_id": "RAIL+d027f2ae+2023-08-07-14h-46m-34s",
+        "lab": "RAIL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/RAIL+d027f2ae+2023-08-07-14h-46m-34s_flows.h5"
+      },
+      {
+        "2chunk": [
+          25,
+          35,
+          40
+        ],
+        "3chunk": [
+          25
+        ],
+        "4chunk": [],
+        "episode_id": "REAL+de601749+2023-06-19-19h-37m-13s",
+        "lab": "REAL",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/REAL+de601749+2023-06-19-19h-37m-13s_flows.h5"
+      },
+      {
+        "2chunk": [
+          25,
+          35,
+          45,
+          55,
+          60,
+          65,
+          70,
+          80
+        ],
+        "3chunk": [
+          25,
+          35,
+          45,
+          55,
+          60,
+          70
+        ],
+        "4chunk": [
+          25,
+          35,
+          45,
+          60
+        ],
+        "episode_id": "TRI+938130c4+2023-08-21-14h-56m-21s",
+        "lab": "TRI",
+        "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+938130c4+2023-08-21-14h-56m-21s_flows.h5"
+      }
+    ]
+  },
+  "scaffold_train_clip": {
+    "clip_key": "15:26",
+    "episode_id": "AUTOLab+7cb094d5+2023-12-13-23h-57m-33s",
+    "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+7cb094d5+2023-12-13-23h-57m-33s_flows.h5",
+    "wds_key": "AUTOLab+7cb094d5+2023-12-13-23h-57m-33s_flows-15:26"
+  },
+  "schema_version": 1,
+  "seed": 42,
+  "stats": {
+    "dev_chains": 8,
+    "eval_chains": 32,
+    "eval_labs": [
+      "AUTOLab",
+      "ILIAD",
+      "IPRL",
+      "PennPAL",
+      "RAIL",
+      "REAL",
+      "TRI",
+      "WEIRD"
+    ],
+    "pure_train_episodes": 223,
+    "pure_val_episodes": 10,
+    "strict_official_3chunk_chains": 10,
+    "strict_official_4chunk_chains": 3
+  },
+  "strict_official_3chunk_chains": [
+    {
+      "clip_keys": [
+        "170:181",
+        "180:191",
+        "190:201"
+      ],
+      "episode_id": "AUTOLab+7cb094d5+2023-12-13-20h-30m-11s",
+      "est_movers": 220,
+      "est_p95_disp_cm": 3.57,
+      "lab": "AUTOLab",
+      "official_test_chunks": 3,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+7cb094d5+2023-12-13-20h-30m-11s_flows.h5",
+      "starts": [
+        170,
+        180,
+        190
+      ],
+      "wds_keys": [
+        "AUTOLab+7cb094d5+2023-12-13-20h-30m-11s_flows-170:181",
+        "AUTOLab+7cb094d5+2023-12-13-20h-30m-11s_flows-180:191",
+        "AUTOLab+7cb094d5+2023-12-13-20h-30m-11s_flows-190:201"
+      ]
+    },
+    {
+      "clip_keys": [
+        "180:191",
+        "190:201",
+        "200:211"
+      ],
+      "episode_id": "AUTOLab+7cb094d5+2023-12-13-20h-30m-11s",
+      "est_movers": 254,
+      "est_p95_disp_cm": 3.5,
+      "lab": "AUTOLab",
+      "official_test_chunks": 3,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+7cb094d5+2023-12-13-20h-30m-11s_flows.h5",
+      "starts": [
+        180,
+        190,
+        200
+      ],
+      "wds_keys": [
+        "AUTOLab+7cb094d5+2023-12-13-20h-30m-11s_flows-180:191",
+        "AUTOLab+7cb094d5+2023-12-13-20h-30m-11s_flows-190:201",
+        "AUTOLab+7cb094d5+2023-12-13-20h-30m-11s_flows-200:211"
+      ]
+    },
+    {
+      "clip_keys": [
+        "245:256",
+        "255:266",
+        "265:276"
+      ],
+      "episode_id": "AUTOLab+7cb094d5+2023-12-14-10h-40m-39s",
+      "est_movers": 756,
+      "est_p95_disp_cm": 25.7,
+      "lab": "AUTOLab",
+      "official_test_chunks": 3,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+7cb094d5+2023-12-14-10h-40m-39s_flows.h5",
+      "starts": [
+        245,
+        255,
+        265
+      ],
+      "wds_keys": [
+        "AUTOLab+7cb094d5+2023-12-14-10h-40m-39s_flows-245:256",
+        "AUTOLab+7cb094d5+2023-12-14-10h-40m-39s_flows-255:266",
+        "AUTOLab+7cb094d5+2023-12-14-10h-40m-39s_flows-265:276"
+      ]
+    },
+    {
+      "clip_keys": [
+        "230:241",
+        "240:251",
+        "250:261"
+      ],
+      "episode_id": "AUTOLab+9aed6d7a+2023-11-16-14h-49m-23s",
+      "est_movers": 160,
+      "est_p95_disp_cm": 2.79,
+      "lab": "AUTOLab",
+      "official_test_chunks": 3,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+9aed6d7a+2023-11-16-14h-49m-23s_flows.h5",
+      "starts": [
+        230,
+        240,
+        250
+      ],
+      "wds_keys": [
+        "AUTOLab+9aed6d7a+2023-11-16-14h-49m-23s_flows-230:241",
+        "AUTOLab+9aed6d7a+2023-11-16-14h-49m-23s_flows-240:251",
+        "AUTOLab+9aed6d7a+2023-11-16-14h-49m-23s_flows-250:261"
+      ]
+    },
+    {
+      "clip_keys": [
+        "240:251",
+        "250:261",
+        "260:271"
+      ],
+      "episode_id": "AUTOLab+9aed6d7a+2023-11-16-14h-49m-23s",
+      "est_movers": 145,
+      "est_p95_disp_cm": 2.64,
+      "lab": "AUTOLab",
+      "official_test_chunks": 3,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+9aed6d7a+2023-11-16-14h-49m-23s_flows.h5",
+      "starts": [
+        240,
+        250,
+        260
+      ],
+      "wds_keys": [
+        "AUTOLab+9aed6d7a+2023-11-16-14h-49m-23s_flows-240:251",
+        "AUTOLab+9aed6d7a+2023-11-16-14h-49m-23s_flows-250:261",
+        "AUTOLab+9aed6d7a+2023-11-16-14h-49m-23s_flows-260:271"
+      ]
+    },
+    {
+      "clip_keys": [
+        "60:71",
+        "70:81",
+        "80:91"
+      ],
+      "episode_id": "REAL+4f8ca688+2023-05-31-11h-05m-52s",
+      "est_movers": 472,
+      "est_p95_disp_cm": 3.68,
+      "lab": "REAL",
+      "official_test_chunks": 3,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/REAL+4f8ca688+2023-05-31-11h-05m-52s_flows.h5",
+      "starts": [
+        60,
+        70,
+        80
+      ],
+      "wds_keys": [
+        "REAL+4f8ca688+2023-05-31-11h-05m-52s_flows-60:71",
+        "REAL+4f8ca688+2023-05-31-11h-05m-52s_flows-70:81",
+        "REAL+4f8ca688+2023-05-31-11h-05m-52s_flows-80:91"
+      ]
+    },
+    {
+      "clip_keys": [
+        "180:191",
+        "190:201",
+        "200:211"
+      ],
+      "episode_id": "TRI+52ca9b6a+2023-11-01-16h-34m-24s",
+      "est_movers": 137,
+      "est_p95_disp_cm": 2.55,
+      "lab": "TRI",
+      "official_test_chunks": 3,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2023-11-01-16h-34m-24s_flows.h5",
+      "starts": [
+        180,
+        190,
+        200
+      ],
+      "wds_keys": [
+        "TRI+52ca9b6a+2023-11-01-16h-34m-24s_flows-180:191",
+        "TRI+52ca9b6a+2023-11-01-16h-34m-24s_flows-190:201",
+        "TRI+52ca9b6a+2023-11-01-16h-34m-24s_flows-200:211"
+      ]
+    },
+    {
+      "clip_keys": [
+        "90:101",
+        "100:111",
+        "110:121"
+      ],
+      "episode_id": "TRI+52ca9b6a+2024-01-25-16h-26m-24s",
+      "est_movers": 252,
+      "est_p95_disp_cm": 9.62,
+      "lab": "TRI",
+      "official_test_chunks": 3,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2024-01-25-16h-26m-24s_flows.h5",
+      "starts": [
+        90,
+        100,
+        110
+      ],
+      "wds_keys": [
+        "TRI+52ca9b6a+2024-01-25-16h-26m-24s_flows-90:101",
+        "TRI+52ca9b6a+2024-01-25-16h-26m-24s_flows-100:111",
+        "TRI+52ca9b6a+2024-01-25-16h-26m-24s_flows-110:121"
+      ]
+    },
+    {
+      "clip_keys": [
+        "100:111",
+        "110:121",
+        "120:131"
+      ],
+      "episode_id": "TRI+52ca9b6a+2024-01-25-16h-26m-24s",
+      "est_movers": 189,
+      "est_p95_disp_cm": 3.11,
+      "lab": "TRI",
+      "official_test_chunks": 3,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2024-01-25-16h-26m-24s_flows.h5",
+      "starts": [
+        100,
+        110,
+        120
+      ],
+      "wds_keys": [
+        "TRI+52ca9b6a+2024-01-25-16h-26m-24s_flows-100:111",
+        "TRI+52ca9b6a+2024-01-25-16h-26m-24s_flows-110:121",
+        "TRI+52ca9b6a+2024-01-25-16h-26m-24s_flows-120:131"
+      ]
+    },
+    {
+      "clip_keys": [
+        "275:286",
+        "285:296",
+        "295:306"
+      ],
+      "episode_id": "WEIRD+f61abce9+2023-11-29-19h-59m-38s",
+      "est_movers": 148,
+      "est_p95_disp_cm": 3.26,
+      "lab": "WEIRD",
+      "official_test_chunks": 3,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/WEIRD+f61abce9+2023-11-29-19h-59m-38s_flows.h5",
+      "starts": [
+        275,
+        285,
+        295
+      ],
+      "wds_keys": [
+        "WEIRD+f61abce9+2023-11-29-19h-59m-38s_flows-275:286",
+        "WEIRD+f61abce9+2023-11-29-19h-59m-38s_flows-285:296",
+        "WEIRD+f61abce9+2023-11-29-19h-59m-38s_flows-295:306"
+      ]
+    }
+  ],
+  "strict_official_4chunk_chains": [
+    {
+      "clip_keys": [
+        "170:181",
+        "180:191",
+        "190:201",
+        "200:211"
+      ],
+      "episode_id": "AUTOLab+7cb094d5+2023-12-13-20h-30m-11s",
+      "est_movers": 220,
+      "est_p95_disp_cm": 3.33,
+      "lab": "AUTOLab",
+      "official_test_chunks": 4,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+7cb094d5+2023-12-13-20h-30m-11s_flows.h5",
+      "starts": [
+        170,
+        180,
+        190,
+        200
+      ],
+      "wds_keys": [
+        "AUTOLab+7cb094d5+2023-12-13-20h-30m-11s_flows-170:181",
+        "AUTOLab+7cb094d5+2023-12-13-20h-30m-11s_flows-180:191",
+        "AUTOLab+7cb094d5+2023-12-13-20h-30m-11s_flows-190:201",
+        "AUTOLab+7cb094d5+2023-12-13-20h-30m-11s_flows-200:211"
+      ]
+    },
+    {
+      "clip_keys": [
+        "230:241",
+        "240:251",
+        "250:261",
+        "260:271"
+      ],
+      "episode_id": "AUTOLab+9aed6d7a+2023-11-16-14h-49m-23s",
+      "est_movers": 147,
+      "est_p95_disp_cm": 2.58,
+      "lab": "AUTOLab",
+      "official_test_chunks": 4,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/AUTOLab+9aed6d7a+2023-11-16-14h-49m-23s_flows.h5",
+      "starts": [
+        230,
+        240,
+        250,
+        260
+      ],
+      "wds_keys": [
+        "AUTOLab+9aed6d7a+2023-11-16-14h-49m-23s_flows-230:241",
+        "AUTOLab+9aed6d7a+2023-11-16-14h-49m-23s_flows-240:251",
+        "AUTOLab+9aed6d7a+2023-11-16-14h-49m-23s_flows-250:261",
+        "AUTOLab+9aed6d7a+2023-11-16-14h-49m-23s_flows-260:271"
+      ]
+    },
+    {
+      "clip_keys": [
+        "90:101",
+        "100:111",
+        "110:121",
+        "120:131"
+      ],
+      "episode_id": "TRI+52ca9b6a+2024-01-25-16h-26m-24s",
+      "est_movers": 227,
+      "est_p95_disp_cm": 5.03,
+      "lab": "TRI",
+      "official_test_chunks": 4,
+      "source_h5": "data/phase2/raw/restored/droid/flows-fs-optimized/TRI+52ca9b6a+2024-01-25-16h-26m-24s_flows.h5",
+      "starts": [
+        90,
+        100,
+        110,
+        120
+      ],
+      "wds_keys": [
+        "TRI+52ca9b6a+2024-01-25-16h-26m-24s_flows-90:101",
+        "TRI+52ca9b6a+2024-01-25-16h-26m-24s_flows-100:111",
+        "TRI+52ca9b6a+2024-01-25-16h-26m-24s_flows-110:121",
+        "TRI+52ca9b6a+2024-01-25-16h-26m-24s_flows-120:131"
+      ]
+    }
+  ]
+}

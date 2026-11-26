@@ -5,7 +5,7 @@ Interactive stage-by-stage workbooks pairing architecture summaries, engineering
 | Notebook | Stage | Status |
 | --- | --- | --- |
 | [`00_foundation_and_baselines.ipynb`](00_foundation_and_baselines.ipynb) | Stage 0: Foundation, Checkpoint Verification & Multi-Lab DROID Setup | **Verified Foundation** |
-| [`01_stageA_multichunk_diagnosis.ipynb`](01_stageA_multichunk_diagnosis.ipynb) | Stage A: Multi-Chunk Benchmark (`10–40` Steps) & Zero-Shot Drift Diagnosis | **Planned** |
+| [`01_stageA_multichunk_diagnosis.ipynb`](01_stageA_multichunk_diagnosis.ipynb) | Stage A: Multi-Chunk Benchmark (`10–40` Steps) & Zero-Shot Drift Diagnosis | **Completed** (`n=32` across 8 labs: `5.29 -> 7.37 cm` Mover L2, `1.16 -> 3.64 cm` Workspace Chamfer vs. `1.02 cm` Oracle; `cos(v_{10m}, dX) = -0.186`) |
 | [`02_stageB_contact_kinematic_state.ipynb`](02_stageB_contact_kinematic_state.ipynb) | Stage B: Kinematic Geometry & Contact-Coupling History Adapter | **Planned** |
 | [`03_stageC_recurrent_unrolled_rollout.ipynb`](03_stageC_recurrent_unrolled_rollout.ipynb) | Stage C: Gated Latent Carry-Over, Unrolled Training & `Single-Chunk FT` Control | **Planned** |
 | [`04_stageD_diffusion_policy_reranking.ipynb`](04_stageD_diffusion_policy_reranking.ipynb) | Stage D: Conditional `1D-UNet` Diffusion Policy & `Best-of-K` 3D Rollout Reranking | **Planned** |
