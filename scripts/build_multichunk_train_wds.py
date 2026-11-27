@@ -28,37 +28,50 @@ from scripts.build_multichunk_splits import (
 def _select_strided_chains(
     root: Path,
     episodes: list[dict],
-    num_chunks: int,
+    num_chunks: int | tuple[int, ...],
     max_per_ep: int | None,
     min_stride: int = 10,
 ) -> list[dict]:
-    """Select active strided M-chunk chains from pure episodes ordered by mover count."""
-    key = f"{num_chunks}chunk"
+    """Select active non-overlapping M-chunk chains (prioritizing longer horizons) ordered by mover count."""
+    horizons = (int(num_chunks),) if isinstance(num_chunks, int) else tuple(int(c) for c in num_chunks)
     selected: list[dict] = []
     for ep_row in episodes:
         hp = root / ep_row["source_h5"]
-        cands = []
-        for st in ep_row.get(key, []):
-            starts = [st + 10 * m for m in range(num_chunks)]
-            ok, mov, p95 = _inspect_chain_motion(hp, starts)
-            if ok:
-                cands.append((mov, p95, st))
-        cands.sort(key=lambda x: (-x[0], -x[1], x[2]))
-        picked = []
-        for mov, p95, st in cands:
-            if all(abs(st - pst) >= min_stride for _, _, pst in picked):
-                picked.append((mov, p95, st))
+        picked: list[tuple[int, int, float, int]] = []  # (len_chunks, mov, p95, start)
+        for nc in horizons:
             if max_per_ep is not None and len(picked) >= max_per_ep:
                 break
-        for mov, p95, st in picked:
-            starts = [st + 10 * m for m in range(num_chunks)]
+            key = f"{nc}chunk"
+            cands = []
+            for st in ep_row.get(key, []):
+                # Avoid re-picking sub-windows strictly contained inside already selected longer chains
+                if any(pst <= st < pst + pnc * 10 for pnc, _, _, pst in picked) or any(
+                    st <= pst < st + nc * 10 for pnc, _, _, pst in picked
+                ):
+                    continue
+                starts = [st + 10 * m for m in range(nc)]
+                ok, mov, p95 = _inspect_chain_motion(hp, starts)
+                if ok:
+                    cands.append((mov, p95, st))
+            cands.sort(key=lambda x: (-x[0], -x[1], x[2]))
+            for mov, p95, st in cands:
+                if any(pst <= st < pst + pnc * 10 for pnc, _, _, pst in picked) or any(
+                    st <= pst < st + nc * 10 for pnc, _, _, pst in picked
+                ):
+                    continue
+                if all(abs(st - pst) >= min_stride for _, _, _, pst in picked):
+                    picked.append((nc, mov, p95, st))
+                if max_per_ep is not None and len(picked) >= max_per_ep:
+                    break
+        for nc, mov, p95, st in picked:
+            starts = [st + 10 * m for m in range(nc)]
             ep = ep_row["episode_id"]
             selected.append(
                 {
                     "episode_id": ep,
                     "lab": ep_row["lab"],
                     "source_h5": ep_row["source_h5"],
-                    "num_chunks": num_chunks,
+                    "num_chunks": nc,
                     "starts": starts,
                     "clip_keys": [f"{s}:{s+11}" for s in starts],
                     "wds_keys": [f"{ep}_flows-{s}:{s+11}" for s in starts],
@@ -95,7 +108,7 @@ def _pick_disjoint_scaffold(
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--max-chains-per-train-ep", type=int, default=2)
+    parser.add_argument("--max-chains-per-train-ep", type=int, default=3)
     parser.add_argument("--skip-wds", action="store_true", help="Only write chain selection manifest.")
     args_cli = parser.parse_args()
 
@@ -124,13 +137,14 @@ def main() -> int:
     assert (train_ep_ids | val_ep_ids).isdisjoint(official_test_eps), "Pure train/val overlaps official test episodes!"
 
     train_chains = _select_strided_chains(
-        ROOT, pure_train_rows, num_chunks=3, max_per_ep=args_cli.max_chains_per_train_ep, min_stride=10
+        ROOT, pure_train_rows, num_chunks=(4, 3), max_per_ep=args_cli.max_chains_per_train_ep, min_stride=10
     )
-    val_chains_3 = _select_strided_chains(ROOT, pure_val_rows, num_chunks=3, max_per_ep=None, min_stride=10)
-    val_eps_with_3 = {c["episode_id"] for c in val_chains_3}
-    rem_val_rows = [r for r in pure_val_rows if r["episode_id"] not in val_eps_with_3]
-    val_chains_2 = _select_strided_chains(ROOT, rem_val_rows, num_chunks=2, max_per_ep=1, min_stride=10)
-    val_chains = val_chains_3 + val_chains_2
+    val_chains = _select_strided_chains(ROOT, pure_val_rows, num_chunks=(4, 3, 2), max_per_ep=2, min_stride=10)
+    train_4 = sum(1 for c in train_chains if c["num_chunks"] == 4)
+    train_3 = sum(1 for c in train_chains if c["num_chunks"] == 3)
+    val_4 = sum(1 for c in val_chains if c["num_chunks"] == 4)
+    val_3 = sum(1 for c in val_chains if c["num_chunks"] == 3)
+    val_2 = sum(1 for c in val_chains if c["num_chunks"] == 2)
 
     integrity_path = ensure_integrity_index(ROOT)
     valid_clips = json.loads(integrity_path.read_text(encoding="utf-8"))["valid_clips"]
@@ -146,12 +160,15 @@ def main() -> int:
         "train_chains": train_chains,
         "val_chains": val_chains,
         "stats": {
-            "train_3chunk_chains": len(train_chains),
+            "train_chains": len(train_chains),
+            "train_4chunk_chains": train_4,
+            "train_3chunk_chains": train_3,
             "train_unique_clips": len(used_train_wks),
             "train_labs": sorted({r["lab"] for r in train_chains}),
             "val_chains": len(val_chains),
-            "val_3chunk_chains": len(val_chains_3),
-            "val_2chunk_chains": len(val_chains_2),
+            "val_4chunk_chains": val_4,
+            "val_3chunk_chains": val_3,
+            "val_2chunk_chains": val_2,
             "val_unique_clips": len(used_val_wks),
             "val_labs": sorted({r["lab"] for r in val_chains}),
         },

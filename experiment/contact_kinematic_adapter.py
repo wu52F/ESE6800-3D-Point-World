@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+
 import torch
 import torch.nn as nn
 
@@ -467,8 +469,25 @@ def _rotate_xy_tensor(tensor: torch.Tensor, cos_a: float, sin_a: float) -> torch
     return out
 
 
+def _rotate_quat_z(quat_xyzw: torch.Tensor, angle_rad: float) -> torch.Tensor:
+    """Left-multiply quaternion `(..., 4)` `[qx, qy, qz, qw]` by `R_z(angle_rad)`."""
+    half = 0.5 * float(angle_rad)
+    cz = math.cos(half)
+    sz = math.sin(half)
+    qx, qy, qz, qw = quat_xyzw.unbind(dim=-1)
+    return torch.stack(
+        [
+            cz * qx - sz * qy,
+            sz * qx + cz * qy,
+            cz * qz + sz * qw,
+            cz * qw - sz * qz,
+        ],
+        dim=-1,
+    )
+
+
 def rotate_chunk_batch_z(batch: dict, angle_rad: float) -> dict:
-    """Apply exact world-frame Z-rotation to robot kinematics and chunk shift."""
+    """Apply exact world-frame Z-rotation to robot kinematics, EE pose, and chunk shift."""
     if abs(angle_rad) < 1e-8:
         return batch
     cos_a = float(torch.cos(torch.tensor(angle_rad)).item())
@@ -476,6 +495,11 @@ def rotate_chunk_batch_z(batch: dict, angle_rad: float) -> dict:
     out = dict(batch)
     out["robot_flows"] = _rotate_xy_tensor(batch["robot_flows"], cos_a, sin_a)
     out["__shift_amount__"] = _rotate_xy_tensor(batch["__shift_amount__"], cos_a, sin_a)
+    if "right_gripper_pose" in batch:
+        gp = batch["right_gripper_pose"].clone()
+        gp[..., :3] = _rotate_xy_tensor(gp[..., :3], cos_a, sin_a)
+        gp[..., 3:7] = _rotate_quat_z(gp[..., 3:7], angle_rad)
+        out["right_gripper_pose"] = gp
     rf = batch["robot_features"].clone()
     rf[..., 0:3] = _rotate_xy_tensor(rf[..., 0:3], cos_a, sin_a)
     rf[..., 6:9] = _rotate_xy_tensor(rf[..., 6:9], cos_a, sin_a)

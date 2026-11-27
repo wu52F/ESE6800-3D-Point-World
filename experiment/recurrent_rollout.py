@@ -17,6 +17,7 @@ from experiment.contact_kinematic_adapter import (
     init_contact_latch_state,
     transport_normals_kabsch_svd,
     _batched_min_dist_and_idx,
+    _rotate_quat_z,
 )
 from experiment.multichunk_advection import (
     SCENE_FEAT_GRIPPER_SLICE,
@@ -241,7 +242,14 @@ class RecurrentRolloutModule(nn.Module):
 class SingleChunkControlAdapter(nn.Module):
     """Parameter-matched single-chunk FT control (zero cross-chunk memory, T=10 supervision only)."""
 
-    def __init__(self, dim: int = 128, raw_dim: int = 31, pred_steps: int = 10, post_hidden: int = 240):
+    def __init__(
+        self,
+        dim: int = 128,
+        raw_dim: int = 31,
+        pred_steps: int = 10,
+        post_hidden: int = 240,
+        in_hidden: int = 192,
+    ):
         super().__init__()
         self.dim = int(dim)
         self.raw_dim = int(raw_dim)
@@ -250,9 +258,9 @@ class SingleChunkControlAdapter(nn.Module):
         self.in_mlp = nn.Sequential(
             nn.Linear(self.dim + self.raw_dim, self.dim),
             nn.SiLU(),
-            nn.Linear(self.dim, 192),
+            nn.Linear(self.dim, int(in_hidden)),
             nn.SiLU(),
-            nn.Linear(192, self.dim),
+            nn.Linear(int(in_hidden), self.dim),
             nn.SiLU(),
         )
         self.in_zero_proj = nn.Linear(self.dim, self.dim)
@@ -337,6 +345,11 @@ def rotate_single_clip_batch_z(batch: dict[str, Any], angle_rad: float) -> dict[
     for k in ("scene_flows", "gt_scene_flows", "robot_flows", "__shift_amount__"):
         if k in batch:
             out[k] = _rot(batch[k])
+    if "right_gripper_pose" in batch:
+        gp = batch["right_gripper_pose"].clone()
+        gp[..., :3] = _rot(gp[..., :3])
+        gp[..., 3:7] = _rotate_quat_z(gp[..., 3:7], angle_rad)
+        out["right_gripper_pose"] = gp
     if "scene_features" in batch:
         sf = batch["scene_features"].clone()
         sf[..., SCENE_FEAT_XYZ_SLICE] = _rot(sf[..., SCENE_FEAT_XYZ_SLICE])

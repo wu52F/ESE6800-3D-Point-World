@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evaluate Stage C Recurrent Rollout vs Single-Chunk FT Control, Stage B, Stage A, and Oracle (10-40 steps)."""
+"""Evaluate Stage C-v2 (Implicit-Mesh Object-Slot SE(3) + Action XAttn) vs Stage C-v1, Control, Stage B/A, and Oracles."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+import random
 import sys
 
 os.environ.setdefault("MPLCONFIGDIR", "/tmp/mpl")
@@ -40,6 +41,11 @@ from experiment.multichunk_advection import (
     stitch_multichunk_gt_dense,
     uncenter_to_world,
 )
+from experiment.object_slot_se3 import (
+    ObjectSlotSE3RolloutModule,
+    rollout_chain_stageC_v2,
+    solve_matched_control_dims,
+)
 from experiment.pointworld_adapter import load_model, model_inputs
 from experiment.query_points import compute_min_dist_to_robot_chunked
 from experiment.recurrent_rollout import (
@@ -58,8 +64,10 @@ ALL_MODES = [
     "pretrained_zero_shot_ar",
     "stageB_svd_contact_frozen",
     "single_chunk_ft_zero_shot_ar",
-    "stageC_unrolled_no_gru",
-    "stageC_recurrent_unrolled",
+    "stageC_no_slot_xattn",
+    "stageC_object_slot_se3",
+    "stageC_v1_pointwise_gru",
+    "pretrained_fresh_cam_cum_ref",
     "oracle_fresh_camera_upper_bound",
 ]
 
@@ -69,9 +77,11 @@ MODE_LABELS = {
     "pretrained_zero_shot_ar": "Stage A: Pretrained Zero-Shot AR",
     "stageB_svd_contact_frozen": "Stage B: Frozen PTv3 + SVD + Contact",
     "single_chunk_ft_zero_shot_ar": "Control: Single-Chunk FT + Zero-Shot AR",
-    "stageC_unrolled_no_gru": "Ablation: Stage C w/o GRU Latent",
-    "stageC_recurrent_unrolled": "Ours Stage C: GRU Latent + Snap-Back",
-    "oracle_fresh_camera_upper_bound": "Oracle Fresh-Camera (Upper Ref)",
+    "stageC_no_slot_xattn": "Stage C-v2 Ablation: w/o Slot SE(3) & XAttn",
+    "stageC_object_slot_se3": "Stage C-v2 Variant: Object-Slot SE(3) + XAttn",
+    "stageC_v1_pointwise_gru": "Ours Stage C-v1: Point-Wise GRU (Champion)",
+    "pretrained_fresh_cam_cum_ref": "FreshCam Cumulative Ref* (4 Fresh Cams)",
+    "oracle_fresh_camera_upper_bound": "Oracle Fresh-Camera 1-Chunk Reset*",
 }
 
 METRIC_KEYS = [
@@ -153,9 +163,9 @@ def _score_chain_preds(
 
 @torch.no_grad()
 def _prepare_eval_contexts(model, groups: list[tuple[str, list[dict], dict[str, dict], int]]) -> dict:
-    """Precompute GT stitches, t=0 DINOv3, k-NN graphs, and pristine Stage A/B/Oracle baselines."""
+    """Precompute GT stitches, t=0 DINOv3, k-NN graphs, Stage A/B, FreshCam_Cum, and Oracle Reset."""
     sb_cfg = json.loads((ROOT / "configs/stageB_contact.json").read_text(encoding="utf-8"))
-    sb_payload = torch.load(ROOT / sb_cfg["checkpoint_out"], map_location="cuda")
+    sb_payload = torch.load(ROOT / sb_cfg["checkpoint_out"], map_location="cuda", weights_only=False)
     sb_adapter = BoundaryStateAdapter(
         desc_dim=int(sb_payload["desc_dim"]),
         num_bases=int(sb_payload.get("num_bases", 2)),
@@ -201,6 +211,7 @@ def _prepare_eval_contexts(model, groups: list[tuple[str, list[dict], dict[str, 
                     "truncated_hold_10",
                     "pretrained_zero_shot_ar",
                     "stageB_svd_contact_frozen",
+                    "pretrained_fresh_cam_cum_ref",
                     "oracle_fresh_camera_upper_bound",
                 ]
                 preds = {mk: {10: pred_w10} for mk in base_modes}
@@ -208,6 +219,7 @@ def _prepare_eval_contexts(model, groups: list[tuple[str, list[dict], dict[str, 
                 ora_preds = {}
 
                 cur_a = pred_w10
+                cur_fresh_cum = pred_w10.clone()
                 seq_b, norm_b = pred_w0_seq, normals0
                 latch_b = init_contact_latch_state(Ns0, pred_w10.device)
 
@@ -257,6 +269,11 @@ def _prepare_eval_contexts(model, groups: list[tuple[str, list[dict], dict[str, 
                         vm & (gt_dm.norm(dim=-1) <= 0.015),
                     )
 
+                    wm0 = uncenter_to_world(bm["scene_flows"][0, 0], bm["__shift_amount__"][0])
+                    _, nn_i = torch.cdist(gt_d["gt_trajs"][m][0], wm0).min(dim=1)
+                    cur_fresh_cum = cur_fresh_cum + ora_d[nn_i]
+                    preds["pretrained_fresh_cam_cum_ref"][H] = cur_fresh_cum
+
                 base_metrics = _score_chain_preds(
                     preds, ora_preds, gt_a, gt_d, r_all_world, ws_init_mask0, base_modes, M
                 )
@@ -287,27 +304,42 @@ def _eval_adapted_mode(
     rollout_mode: str,
     groups: list[tuple[str, list[dict], dict[str, dict], int]],
     contexts: dict,
+    rollout_fn: str = "v2",
 ) -> None:
     adapter.eval()
     with DeterministicSparseConvolution(model):
-        for gname, chains, batches_by_key, _ in groups:
-            for idx, rec in enumerate(contexts[gname]):
+        for gname, _, batches_by_key, _ in groups:
+            for rec in contexts[gname]:
                 M = rec["M"]
                 cbs = [_to_cuda(batches_by_key[wk]) for wk in rec["wds_keys"]]
                 dino0 = rec["dino0"].cuda()
                 in0 = model_inputs(cbs[0], torch.arange(cbs[0]["scene_flows"].shape[2], device="cuda"))
-                preds_list, stats = rollout_chain_stageC(
-                    model,
-                    adapter,
-                    rollout_mode,
-                    in0,
-                    dino0,
-                    rec["knn_idx"].cuda(),
-                    cbs,
-                    self_rollout_prob=1.0,
-                    use_bf16=True,
-                    require_grad=False,
-                )
+                if rollout_fn == "v2":
+                    preds_list, stats = rollout_chain_stageC_v2(
+                        model,
+                        adapter,
+                        rollout_mode,
+                        in0,
+                        dino0,
+                        rec["knn_idx"].cuda(),
+                        cbs,
+                        self_rollout_prob=1.0,
+                        use_bf16=True,
+                        require_grad=False,
+                    )
+                else:
+                    preds_list, stats = rollout_chain_stageC(
+                        model,
+                        adapter,
+                        rollout_mode,
+                        in0,
+                        dino0,
+                        rec["knn_idx"].cuda(),
+                        cbs,
+                        self_rollout_prob=1.0,
+                        use_bf16=True,
+                        require_grad=False,
+                    )
                 preds_dict = {10 * (m + 1): preds_list[m][10] for m in range(M)}
                 scored = _score_chain_preds(
                     {mode_eval: preds_dict},
@@ -320,15 +352,23 @@ def _eval_adapted_mode(
                     M,
                 )
                 rec["metrics"][mode_eval] = scored[mode_eval]
-                rec.setdefault("z_gate_means", {})[mode_eval] = stats["z_gate_mean"]
+                rec.setdefault("extra_stats", {})[mode_eval] = {
+                    "z_gate_mean": stats.get("z_gate_mean", []),
+                    "gamma_mean": stats.get("gamma_mean", []),
+                    "omega_mean": stats.get("omega_mean", []),
+                    "g_slot_mean": stats.get("g_slot_mean", []),
+                    "wsum_mean": stats.get("wsum_mean", []),
+                }
 
 
 def _summarize_group(chain_records: list[dict]) -> tuple[dict, list[dict]]:
     M = chain_records[0]["M"]
     horizons = [10 * (m + 1) for m in range(M)]
     agg = {mode: {str(H): {mk: [] for mk in METRIC_KEYS} for H in horizons} for mode in ALL_MODES}
-    lab_breakdown = defaultdict(lambda: {"stageA_tm30": [], "ctrl_tm30": [], "ours_tm30": [], "ctrl_ws30": [], "ours_ws30": [], "ours_tm40": [], "ctrl_tm40": []})
-    z_gate_all = []
+    lab_breakdown = defaultdict(
+        lambda: {"stageA_tm30": [], "ctrl_tm30": [], "v1_tm30": [], "ours_tm30": [], "ctrl_ws30": [], "v1_ws30": [], "ours_ws30": [], "ours_tm40": [], "ctrl_tm40": [], "v1_tm40": []}
+    )
+    z_gate_all, gamma_all, omega_all, gslot_all, wsum_all = [], [], [], [], []
     per_chain = []
 
     for rec in chain_records:
@@ -340,21 +380,33 @@ def _summarize_group(chain_records: list[dict]) -> tuple[dict, list[dict]]:
                     v = rec["metrics"][mode][hs][mk]
                     if v is not None:
                         agg[mode][hs][mk].append(v)
-        z_gate_all.extend(rec.get("z_gate_means", {}).get("stageC_recurrent_unrolled", []))
+        st_ours = rec.get("extra_stats", {}).get("stageC_object_slot_se3", {})
+        z_gate_all.extend(st_ours.get("z_gate_mean", []))
+        gamma_all.extend(st_ours.get("gamma_mean", []))
+        omega_all.extend(st_ours.get("omega_mean", []))
+        gslot_all.extend(st_ours.get("g_slot_mean", []))
+        wsum_all.extend(st_ours.get("wsum_mean", []))
+
         lab = rec["lab"]
         if 30 in horizons:
             for dst, mode, mk in [
                 ("stageA_tm30", "pretrained_zero_shot_ar", "true_mover_l2_cm"),
                 ("ctrl_tm30", "single_chunk_ft_zero_shot_ar", "true_mover_l2_cm"),
-                ("ours_tm30", "stageC_recurrent_unrolled", "true_mover_l2_cm"),
+                ("v1_tm30", "stageC_v1_pointwise_gru", "true_mover_l2_cm"),
+                ("ours_tm30", "stageC_object_slot_se3", "true_mover_l2_cm"),
                 ("ctrl_ws30", "single_chunk_ft_zero_shot_ar", "workspace_chamfer_cm"),
-                ("ours_ws30", "stageC_recurrent_unrolled", "workspace_chamfer_cm"),
+                ("v1_ws30", "stageC_v1_pointwise_gru", "workspace_chamfer_cm"),
+                ("ours_ws30", "stageC_object_slot_se3", "workspace_chamfer_cm"),
             ]:
                 val = rec["metrics"][mode]["30"][mk]
                 if val is not None:
                     lab_breakdown[lab][dst].append(val)
         if 40 in horizons:
-            for dst, mode in [("ctrl_tm40", "single_chunk_ft_zero_shot_ar"), ("ours_tm40", "stageC_recurrent_unrolled")]:
+            for dst, mode in [
+                ("ctrl_tm40", "single_chunk_ft_zero_shot_ar"),
+                ("v1_tm40", "stageC_v1_pointwise_gru"),
+                ("ours_tm40", "stageC_object_slot_se3"),
+            ]:
                 val = rec["metrics"][mode]["40"]["true_mover_l2_cm"]
                 if val is not None:
                     lab_breakdown[lab][dst].append(val)
@@ -366,7 +418,7 @@ def _summarize_group(chain_records: list[dict]) -> tuple[dict, list[dict]]:
     comp_table = []
     if 40 in horizons:
         for mode in ALL_MODES:
-            star = "*" if mode == "oracle_fresh_camera_upper_bound" else ""
+            star = "*" if mode in ("oracle_fresh_camera_upper_bound", "pretrained_fresh_cam_cum_ref") else ""
             cols = [MODE_LABELS[mode]]
             for H in (10, 20, 30, 40):
                 val = summary[mode][str(H)]["true_mover_l2_cm"]["mean"]
@@ -381,6 +433,10 @@ def _summarize_group(chain_records: list[dict]) -> tuple[dict, list[dict]]:
         "summary": summary,
         "comparison_table": comp_table,
         "z_gate_mean_overall": float(np.mean(z_gate_all)) if z_gate_all else None,
+        "gamma_mean_overall": float(np.mean(gamma_all)) if gamma_all else None,
+        "omega_mean_overall": float(np.mean(omega_all)) if omega_all else None,
+        "g_slot_mean_overall": float(np.mean(gslot_all)) if gslot_all else None,
+        "wsum_mean_overall": float(np.mean(wsum_all)) if wsum_all else None,
         "lab_breakdown": {
             lab: {k: float(np.mean(v)) for k, v in d.items() if v}
             for lab, d in sorted(lab_breakdown.items())
@@ -399,12 +455,22 @@ def _plot_figures(eval_out: dict, fig1: Path, fig2: Path) -> None:
         ("pretrained_zero_shot_ar", "Stage A: Zero-Shot AR", "#DC2626", "-", "o"),
         ("stageB_svd_contact_frozen", "Stage B: Frozen SVD + Contact", "#EA580C", "-.", "^"),
         ("single_chunk_ft_zero_shot_ar", "Control: Single-Chunk FT AR", "#7C3AED", "--", "D"),
-        ("stageC_unrolled_no_gru", "Stage C w/o GRU Latent", "#0284C7", ":", "v"),
-        ("stageC_recurrent_unrolled", "Ours Stage C: GRU + Snap-Back", "#2563EB", "-", "P"),
-        ("oracle_fresh_camera_upper_bound", "Oracle Fresh Camera*", "#0F766E", ":", "*"),
+        ("stageC_object_slot_se3", "Stage C-v2: Object-Slot SE(3)", "#0284C7", ":", "v"),
+        ("stageC_v1_pointwise_gru", "Ours C-v1: Point-Wise GRU (Champion)", "#1D4ED8", "-", "P"),
+        ("pretrained_fresh_cam_cum_ref", "FreshCam Cumulative Ref*", "#059669", "-.", "X"),
+        ("oracle_fresh_camera_upper_bound", "Oracle Fresh Camera Reset*", "#0F766E", ":", "*"),
     ]
+    annotate_modes = {
+        "pretrained_zero_shot_ar",
+        "single_chunk_ft_zero_shot_ar",
+        "stageB_svd_contact_frozen",
+        "stageC_v1_pointwise_gru",
+        "stageC_object_slot_se3",
+        "pretrained_fresh_cam_cum_ref",
+        "oracle_fresh_camera_upper_bound",
+    }
 
-    fig, axes = plt.subplots(2, 2, figsize=(13.8, 9.4), dpi=220)
+    fig, axes = plt.subplots(2, 2, figsize=(14.2, 9.6), dpi=220)
     panels = [
         (axes[0, 0], "true_mover_l2_cm", "True Object Mover $L_2$ (cm)", "A. Fixed-Cohort True Object Movers ($\\Delta_{40} > 5$ cm)"),
         (axes[0, 1], "workspace_chamfer_cm", "0.25 m Workspace Chamfer (cm)", "B. Correspondence-Free Workspace Chamfer (10–40 Steps)"),
@@ -419,13 +485,13 @@ def _plot_figures(eval_out: dict, fig1: Path, fig2: Path) -> None:
             his = [summary[mode][hs[i]][mk]["ci_high"] - means[i] for i in range(4)]
             ax.errorbar(
                 horizons, means, yerr=[los, his], label=label, color=color,
-                linestyle=ls, marker=marker, markersize=6.0, linewidth=2.1, capsize=3.2, alpha=0.95,
+                linestyle=ls, marker=marker, markersize=6.0, linewidth=2.1, capsize=3.0, alpha=0.95,
             )
-            if mode in ("pretrained_zero_shot_ar", "stageB_svd_contact_frozen", "single_chunk_ft_zero_shot_ar", "stageC_recurrent_unrolled", "oracle_fresh_camera_upper_bound"):
+            if mode in annotate_modes:
                 end_pts.append((means[-1], color, mode))
 
         end_pts.sort(key=lambda x: x[0])
-        min_gap = max(0.32, (max(p[0] for p in end_pts) - min(p[0] for p in end_pts)) * 0.13)
+        min_gap = max(0.28, (max(p[0] for p in end_pts) - min(p[0] for p in end_pts)) * 0.11)
         placed_y = []
         for val, color, _ in end_pts:
             y_pos = val
@@ -435,10 +501,10 @@ def _plot_figures(eval_out: dict, fig1: Path, fig2: Path) -> None:
             placed_y.append(y_pos)
             ax.annotate(
                 f"{val:.2f}", xy=(horizons[-1], val), xytext=(horizons[-1] + 1.0, y_pos),
-                fontsize=8.5, fontweight="bold", color=color, va="center", ha="left",
+                fontsize=8.2, fontweight="bold", color=color, va="center", ha="left",
                 arrowprops=dict(arrowstyle="-", color=color, lw=0.7, alpha=0.55) if abs(y_pos - val) > 0.05 else None,
             )
-        ax.set_xlim(7.5, 45.8)
+        ax.set_xlim(7.5, 46.2)
         ax.set_xticks(horizons)
         ax.set_xticklabels([f"{h}\n({h//10}c)" for h in horizons])
         ax.set_ylabel(ylabel)
@@ -446,40 +512,42 @@ def _plot_figures(eval_out: dict, fig1: Path, fig2: Path) -> None:
         ax.grid(True, linestyle="--", alpha=0.35)
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
-    axes[0, 0].legend(loc="upper left", fontsize=7.9, frameon=True, framealpha=0.92)
+    axes[0, 0].legend(loc="upper left", fontsize=7.6, frameon=True, framealpha=0.92)
     fig1.parent.mkdir(parents=True, exist_ok=True)
     fig.tight_layout()
     fig.savefig(fig1, bbox_inches="tight", pad_inches=0.14)
     plt.close(fig)
 
     # Figure 2: De-Confounded Progression & Per-Lab Breakdown
-    fig, axes = plt.subplots(1, 2, figsize=(14.4, 5.3), dpi=220)
+    fig, axes = plt.subplots(1, 2, figsize=(15.0, 5.5), dpi=220)
     bar_modes = [
         ("pretrained_zero_shot_ar", "Stage A\nZero-Shot"),
         ("stageB_svd_contact_frozen", "Stage B\nFrozen PTv3"),
         ("single_chunk_ft_zero_shot_ar", "Control\n1-Chunk FT"),
-        ("stageC_unrolled_no_gru", "Stage C\nw/o GRU"),
-        ("stageC_recurrent_unrolled", "Ours Stage C\nGRU+Unroll"),
-        ("oracle_fresh_camera_upper_bound", "Oracle Fresh\nCamera*"),
+        ("stageC_no_slot_xattn", "C-v2 Abl.\nNo Slot"),
+        ("stageC_object_slot_se3", "C-v2 Var.\nSlot SE(3)"),
+        ("stageC_v1_pointwise_gru", "Ours C-v1\nChampion"),
+        ("pretrained_fresh_cam_cum_ref", "FreshCam\nCum Ref*"),
+        ("oracle_fresh_camera_upper_bound", "Oracle\nReset*"),
     ]
     x = np.arange(len(bar_modes))
-    w = 0.34
+    w = 0.35
     tm30 = [summary[m]["30"]["true_mover_l2_cm"]["mean"] for m, _ in bar_modes]
     tm40 = [summary[m]["40"]["true_mover_l2_cm"]["mean"] for m, _ in bar_modes]
 
     ax = axes[0]
     b1 = ax.bar(x - w / 2, tm30, width=w, color="#60A5FA", label="30 Steps (3 Chunks)")
-    b2 = ax.bar(x + w / 2, tm40, width=w, color="#1D4ED8", label="40 Steps (4 Chunks, Extrapolation)")
+    b2 = ax.bar(x + w / 2, tm40, width=w, color="#1D4ED8", label="40 Steps (4 Chunks)")
     for bars in (b1, b2):
         for bar in bars:
             h_v = bar.get_height()
-            ax.text(bar.get_x() + bar.get_width() / 2, h_v + 0.18, f"{h_v:.2f}", ha="center", va="bottom", fontsize=7.9)
+            ax.text(bar.get_x() + bar.get_width() / 2, h_v + 0.18, f"{h_v:.2f}", ha="center", va="bottom", fontsize=7.5)
     ax.set_xticks(x)
-    ax.set_xticklabels([lbl for _, lbl in bar_modes], fontsize=8.5)
-    ax.set_ylim(0.0, max(tm40) * 1.26)
+    ax.set_xticklabels([lbl for _, lbl in bar_modes], fontsize=7.9)
+    ax.set_ylim(0.0, max(tm40) * 1.28)
     ax.set_ylabel("Fixed-Cohort True Object Mover $L_2$ (cm)")
-    ax.set_title("A. De-Confounded Progression on True Object Movers (n=32)", fontweight="bold", pad=10)
-    ax.legend(loc="upper right", fontsize=8.4, frameon=True)
+    ax.set_title("A. De-Confounded Progression & FreshCam Ceiling (n=32)", fontweight="bold", pad=10)
+    ax.legend(loc="upper right", fontsize=8.2, frameon=True)
     ax.grid(True, axis="y", linestyle="--", alpha=0.35)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
@@ -488,19 +556,21 @@ def _plot_figures(eval_out: dict, fig1: Path, fig2: Path) -> None:
     lb = eval_out["primary_eval"]["lab_breakdown"]
     labs = sorted(lb.keys())
     xl = np.arange(len(labs))
-    wl = 0.26
+    wl = 0.21
     sA_vals = [lb[l]["stageA_tm30"] for l in labs]
     ctrl_vals = [lb[l]["ctrl_tm30"] for l in labs]
+    v1_vals = [lb[l]["v1_tm30"] for l in labs]
     ours_vals = [lb[l]["ours_tm30"] for l in labs]
-    ax2.bar(xl - wl, sA_vals, width=wl, color="#DC2626", label="Stage A Zero-Shot @30")
-    ax2.bar(xl, ctrl_vals, width=wl, color="#7C3AED", label="Single-Chunk FT Control @30")
-    ax2.bar(xl + wl, ours_vals, width=wl, color="#2563EB", label="Ours Stage C @30")
+    ax2.bar(xl - 1.5 * wl, sA_vals, width=wl, color="#DC2626", label="Stage A Zero-Shot @30")
+    ax2.bar(xl - 0.5 * wl, ctrl_vals, width=wl, color="#7C3AED", label="Control FT @30")
+    ax2.bar(xl + 0.5 * wl, ours_vals, width=wl, color="#0284C7", label="C-v2 Slot SE(3) @30")
+    ax2.bar(xl + 1.5 * wl, v1_vals, width=wl, color="#1D4ED8", label="Ours C-v1 Champion @30")
     ax2.set_xticks(xl)
     ax2.set_xticklabels(labs, rotation=20, ha="right", fontsize=8.5)
-    ax2.set_ylim(0.0, max(sA_vals + ctrl_vals + ours_vals) * 1.28)
+    ax2.set_ylim(0.0, max(sA_vals + ctrl_vals + v1_vals + ours_vals) * 1.32)
     ax2.set_ylabel("30-Step True Object Mover $L_2$ (cm)")
-    ax2.set_title("B. Per-Lab 30-Step True Object Mover Error Across 8 Held-Out Labs", fontweight="bold", pad=10)
-    ax2.legend(loc="upper right", fontsize=8.2, frameon=True)
+    ax2.set_title("B. Per-Lab 30-Step True Object Mover Error (8 Held-Out Labs)", fontweight="bold", pad=10)
+    ax2.legend(loc="upper right", fontsize=7.8, ncol=2, frameon=True)
     ax2.grid(True, axis="y", linestyle="--", alpha=0.35)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
@@ -517,6 +587,13 @@ def main() -> int:
     cli = parser.parse_args()
 
     cfg = json.loads((ROOT / cli.config if not cli.config.is_absolute() else cli.config).read_text(encoding="utf-8"))
+    seed = int(cfg["seed"])
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
+
     eval_path = ROOT / cfg["output_summary"]
     fig1 = ROOT / "results/figures/stageC_horizon_rollout_curves.png"
     fig2 = ROOT / "results/figures/stageC_control_and_snapback_analysis.png"
@@ -544,36 +621,58 @@ def main() -> int:
         ("strict_official_4chunk", splits["strict_official_4chunk_chains"], eval_batches, 4),
     ]
 
-    print("Evaluating pristine baselines (Stage A, Stage B, Oracle) ...", flush=True)
+    print("Evaluating pristine baselines (Stage A, Stage B, FreshCam_Cum*, Oracle Reset*) ...", flush=True)
     contexts = _prepare_eval_contexts(model, groups)
 
-    # Inject LoRA/Norm/FiLM adaptation and evaluate Control, No-GRU ablation, and Full Stage C
     inject_ptv3_lightweight_adaptation(
         model,
         lora_rank=int(cfg["ptv3_lightweight_adaptation"]["lora_rank"]),
         unfreeze_norm_and_film=bool(cfg["ptv3_lightweight_adaptation"]["unfreeze_norm_and_film"]),
     )
 
-    ctrl_ckpt = torch.load(ROOT / cfg["control_checkpoint_out"], map_location="cuda")
+    v1_ctrl_path = ROOT / "checkpoints/stageC/single_chunk_ft_control.pt"
+    ctrl_ckpt = torch.load(v1_ctrl_path, map_location="cuda", weights_only=False)
     load_backbone_trainable_state(model, ctrl_ckpt["backbone_state"])
-    ctrl_adapter = SingleChunkControlAdapter(dim=int(cfg["predictor_dim"]), raw_dim=31, pred_steps=10, post_hidden=240).cuda()
+    ctrl_adapter = SingleChunkControlAdapter(
+        dim=int(cfg["predictor_dim"]),
+        raw_dim=31,
+        pred_steps=10,
+        post_hidden=240,
+        in_hidden=192,
+    ).cuda()
     ctrl_adapter.load_state_dict(ctrl_ckpt["adapter_state"])
-    print("Evaluating Single-Chunk FT Control ...", flush=True)
-    _eval_adapted_mode(model, ctrl_adapter, "single_chunk_ft_zero_shot_ar", "single_chunk_ft", groups, contexts)
+    print("Evaluating Single-Chunk FT Control (v1 521k, matched 0.50% to Champion C-v1) ...", flush=True)
+    _eval_adapted_mode(model, ctrl_adapter, "single_chunk_ft_zero_shot_ar", "single_chunk_ft", groups, contexts, rollout_fn="v1")
 
-    rec_ckpt = torch.load(ROOT / cfg["checkpoint_out"], map_location="cuda")
-    load_backbone_trainable_state(model, rec_ckpt["backbone_state"])
-    rec_adapter = RecurrentRolloutModule(
+    v1_path = ROOT / cfg.get("v1_baseline_checkpoint", "checkpoints/stageC/pointwise_gru_v1.pt")
+    v1_ckpt = torch.load(v1_path, map_location="cuda", weights_only=False)
+    load_backbone_trainable_state(model, v1_ckpt["backbone_state"])
+    v1_adapter = RecurrentRolloutModule(
         dim=int(cfg["predictor_dim"]),
         contact_dim=26,
         num_bases=2,
         pred_steps=10,
         gate_bias_init=float(cfg["recurrent_fusion"]["zero_init_gate_bias"]),
     ).cuda()
-    rec_adapter.load_state_dict(rec_ckpt["adapter_state"])
-    print("Evaluating Stage C w/o GRU Ablation & Full Stage C ...", flush=True)
-    _eval_adapted_mode(model, rec_adapter, "stageC_unrolled_no_gru", "recurrent_no_gru_ablation", groups, contexts)
-    _eval_adapted_mode(model, rec_adapter, "stageC_recurrent_unrolled", "recurrent", groups, contexts)
+    v1_adapter.load_state_dict(v1_ckpt["adapter_state"])
+    print("Evaluating archived Stage C-v1 Point-Wise GRU ...", flush=True)
+    _eval_adapted_mode(model, v1_adapter, "stageC_v1_pointwise_gru", "recurrent", groups, contexts, rollout_fn="v1")
+
+    v2_ckpt = torch.load(ROOT / cfg["checkpoint_out"], map_location="cuda", weights_only=False)
+    load_backbone_trainable_state(model, v2_ckpt["backbone_state"])
+    v2_adapter = ObjectSlotSE3RolloutModule(
+        dim=int(cfg["predictor_dim"]),
+        slot_dim=int(cfg.get("slot_dim", 96)),
+        num_slots=int(cfg.get("num_slots", 32)),
+        contact_dim=26,
+        num_bases=3,
+        pred_steps=10,
+        gate_bias_init=float(cfg["recurrent_fusion"]["zero_init_gate_bias"]),
+    ).cuda()
+    v2_adapter.load_state_dict(v2_ckpt["adapter_state"])
+    print("Evaluating Stage C-v2 No-XAttn Ablation & Full Object-Slot SE(3) + Action XAttn ...", flush=True)
+    _eval_adapted_mode(model, v2_adapter, "stageC_no_slot_xattn", "object_slot_no_xattn", groups, contexts, rollout_fn="v2")
+    _eval_adapted_mode(model, v2_adapter, "stageC_object_slot_se3", "object_slot_se3", groups, contexts, rollout_fn="v2")
 
     dev_sum, dev_per = _summarize_group(contexts["dev"])
     prim_sum, prim_per = _summarize_group(contexts["primary_eval"])
@@ -582,8 +681,10 @@ def main() -> int:
 
     train_meta = json.loads((ROOT / "results/stageC/train_summary.json").read_text(encoding="utf-8"))
 
+    v1_train_meta = json.loads((ROOT / "results/stageC/pointwise_gru_v1_eval.json").read_text(encoding="utf-8")).get("train_meta", {})
+
     dev_out = {
-        "schema_version": 1,
+        "schema_version": 2,
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "seed": cfg["seed"],
         **dev_sum,
@@ -594,11 +695,14 @@ def main() -> int:
     dev_path.write_text(json.dumps(dev_out, indent=2) + "\n", encoding="utf-8")
 
     eval_out = {
-        "schema_version": 1,
+        "schema_version": 2,
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "seed": cfg["seed"],
         "config": cfg,
         "train_meta": {
+            "v1_param_parity_rel_diff": v1_train_meta.get("param_parity_rel_diff", 0.005),
+            "v1_recurrent": v1_train_meta.get("recurrent", {}),
+            "v1_control": v1_train_meta.get("control", {}),
             "param_parity_rel_diff": train_meta["param_parity_rel_diff"],
             "recurrent": {k: v for k, v in train_meta["recurrent"].items() if k != "history"},
             "control": {k: v for k, v in train_meta["control"].items() if k != "history"},
@@ -613,7 +717,7 @@ def main() -> int:
     eval_path.write_text(json.dumps(eval_out, indent=2) + "\n", encoding="utf-8")
 
     _plot_figures(eval_out, fig1, fig2)
-    print("\nStage C Primary Unseen 8-Lab Eval (True Mover L2 + Workspace Chamfer):")
+    print("\nStage C-v2 Primary Unseen 8-Lab Eval (True Mover L2 + Workspace Chamfer):")
     for row in prim_sum["comparison_table"]:
         print(" | ".join(row))
     print(f"\nSaved {eval_path}, {dev_path}, {fig1}, {fig2}")

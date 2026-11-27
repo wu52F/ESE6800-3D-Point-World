@@ -1,10 +1,12 @@
 {
-  "stage": "stageC_recurrent_unrolled_rollout",
+  "stage": "stageC_object_slot_se3_rollout",
   "seed": 42,
   "checkpoint_variant": "small",
   "predictor_dim": 128,
+  "slot_dim": 96,
+  "num_slots": 32,
   "recurrent_fusion": {
-    "cell_type": "gru_gated_residual",
+    "cell_type": "persistent_slot_se3_and_additive_gru",
     "source_tensor": "padded_scene_feat",
     "zero_init_gate_bias": -3.0
   },
@@ -14,22 +16,25 @@
     "l2_sp_anchor_weight": 0.001
   },
   "unrolled_rollout_training": {
-    "unroll_chunks": 3,
+    "unroll_chunks": "3_and_4",
     "detach_interchunk_coordinates": true,
     "differentiable_latent_backprop": true,
     "snap_back_target": true,
     "scheduled_sampling_start_prob": 0.0,
     "scheduled_sampling_end_prob": 1.0,
-    "epochs": 12,
+    "epochs": 10,
     "lr": 0.0002
   },
   "deconfounded_control": {
     "name": "single_chunk_ft_zero_shot_ar",
     "match_trainable_params": true,
     "match_train_episodes_and_steps": true,
-    "unroll_chunks": 1
+    "unroll_chunks": 1,
+    "post_hidden": 452,
+    "in_hidden": 352
   },
-  "checkpoint_out": "checkpoints/stageC/recurrent_multichunk_adapter.pt",
-  "control_checkpoint_out": "checkpoints/stageC/single_chunk_ft_control.pt",
+  "checkpoint_out": "checkpoints/stageC/object_slot_se3_adapter.pt",
+  "v1_baseline_checkpoint": "checkpoints/stageC/pointwise_gru_v1.pt",
+  "control_checkpoint_out": "checkpoints/stageC/single_chunk_ft_control_v2.pt",
   "output_summary": "results/stageC/recurrent_rollout_eval.json"
 }
