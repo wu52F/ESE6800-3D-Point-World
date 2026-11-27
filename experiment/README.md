@@ -14,6 +14,6 @@ Project-owned Python implementations; high-level architecture lives in [`../docs
 | `instrumentation.py` | Stage 0 | Diagnostic hooks for sparse rows, unique voxels, and `PTv3` windows |
 | `notebook_utils.py` | Shared | Stdlib-only root discovery, formatted tables, timestamp formatting, config sync summary, and `.venv` CLI runner |
 | `multichunk_advection.py` | **Stage A** | World-frame coordinate un-shifting/re-centering, $t=0$ `DINOv3` advection, `dist2robot` recomputation, stitched GT tracking, bidirectional 3D Chamfer, and boundary cosine auditing |
-| `contact_kinematics.py` *(planned)* | **Stage B** | Local $k$-NN SVD normal rotation + `ContactHistoryEncoder` (gripper proximity, co-motion consistency, latch indicator) |
-| `recurrent_rollout.py` *(planned)* | **Stage C** | 128-D `GRU`-gated latent carry-over (`padded_scene_feat`), detached-coordinate unrolled snap-back training, and `Single-Chunk FT` control |
+| `contact_kinematic_adapter.py` | **Stage B** | Rigid-RMSE-gated $k$-NN Kabsch SVD normals (CPU LAPACK), persistent `ContactLatchState`, physical-scale descriptors (`ContactHistory` vs `NaiveVelocity`), and Zero-Linear `BoundaryStateAdapter` |
+| `recurrent_rollout.py` | **Stage C** | `128-D` additive `GRU`-gated latent carry-over (`padded_scene_feat`), rank-8 `PTv3` LoRA + Norm/FiLM + `L2-SP`, detached-coord snap-back training, and `Single-Chunk FT` control |
 | `diffusion_reranker.py` *(planned)* | **Stage D** | Multi-view external `DINOv3` + proprioception `1D-UNet` Conditional Diffusion Policy and 3-chunk `Best-of-K` rollout reranker |

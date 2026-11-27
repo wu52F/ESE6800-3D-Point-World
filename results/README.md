@@ -10,6 +10,8 @@ The [overview notebook](../docs/overview.ipynb#artifacts) and [stage notebooks](
 | [Viewer regression](phase2/viewer_smoke.json) | Viser lifecycle tests and interactive serving/shutdown check |
 | [Original repeatability](phase3/repeatability_original.json) · [coalesced repeatability](phase3/repeatability_coalesced.json) | One-clip original-path hash race diagnosis vs. deterministic coalesced outputs |
 | [Stage A dev](stageA/multichunk_dev.json) · [Stage A diagnosis](stageA/multichunk_diagnosis.json) | 8-dev / 32-eval unseen multi-lab 4-chunk (`10–40` steps) benchmark, `strict_official` subsets, and quasi-static velocity cosine audit |
+| [Stage B train](stageB/train_summary.json) · [Stage B dev](stageB/contact_kinematic_dev.json) · [Stage B eval](stageB/contact_kinematic_eval.json) | Frozen-`PTv3` Stage B training (`171` `pure_train` chains across 13 labs) & `10–40` step ablation benchmark (`SVD+Contact`, `ContactOnly`, `NaiveVelocity`, `SVDOnly`) |
+| [Stage C train](stageC/train_summary.json) · [Stage C dev](stageC/recurrent_rollout_dev.json) · [Stage C eval](stageC/recurrent_rollout_eval.json) | `GRU`-gated latent carry-over (`padded_scene_feat`) + unrolled snap-back training (`518k` params) vs. matched `Single-Chunk FT` control (`521k` params) across `10–40` steps (`n=32`) |
 | [Figures](figures/) · [tables](tables/) | Experiment plots and summary tables promoted per stage |
 
 Keep heavy prediction arrays, intermediate renders, and raw logs under `outputs/` and `logs/`. Promote compact, traceable JSON summaries (with seeds, revisions, hashes, and evaluation metrics) into `results/`.

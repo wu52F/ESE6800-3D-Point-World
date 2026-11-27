@@ -88,16 +88,28 @@ def build_advected_chunk_inputs(
         .view(1, -1)
         .expand(Ns, -1)
     )
-    d2r_steps = [
-        compute_min_dist_to_robot_chunked(
-            sc_cent,
-            rc_cent[t],
-            robot_exists=next_batch["robot_exists"][0, t],
-            chunk_size=2048,
-        )
-        for t in range(T)
-    ]
-    raw_sf[0, :, SCENE_FEAT_DIST2ROBOT_SLICE] = torch.stack(d2r_steps, dim=-1)
+    r_ex = next_batch["robot_exists"][0].bool()
+    nr = rc_cent.shape[1]
+    if Ns * nr <= 2_500_000 and r_ex.all(dim=1).any():
+        dists = torch.cdist(sc_cent.unsqueeze(0).expand(T, -1, -1), rc_cent)  # (T, Ns, Nr)
+        valid_r = r_ex.unsqueeze(1).expand(-1, Ns, -1)
+        dists = dists.masked_fill(~valid_r, float("inf"))
+        d2r_mat = dists.min(dim=-1).values  # (T, Ns)
+        empty_t = ~r_ex.any(dim=1)
+        if empty_t.any():
+            d2r_mat = torch.where(empty_t.unsqueeze(1), torch.zeros_like(d2r_mat), d2r_mat)
+        raw_sf[0, :, SCENE_FEAT_DIST2ROBOT_SLICE] = d2r_mat.transpose(0, 1)
+    else:
+        d2r_steps = [
+            compute_min_dist_to_robot_chunked(
+                sc_cent,
+                rc_cent[t],
+                robot_exists=r_ex[t],
+                chunk_size=2048,
+            )
+            for t in range(T)
+        ]
+        raw_sf[0, :, SCENE_FEAT_DIST2ROBOT_SLICE] = torch.stack(d2r_steps, dim=-1)
 
     model._current_domain_indices = torch.tensor(
         [model._domain_to_index[d] for d in next_batch["__domain__"]],
@@ -246,6 +258,78 @@ def stitch_multichunk_gt(
         "boundary_v3": boundary_v3,
         "semi_oracle_c0_idx": semi_oracle_c0_idx,
         "semi_oracle_valid": semi_oracle_valid,
+    }
+
+
+def stitch_multichunk_gt_dense(
+    chunk_batches: list[dict],
+    match_radius_m: float = 0.025,
+    true_mover_threshold_m: float = 0.05,
+    static_threshold_m: float = 0.015,
+) -> dict:
+    """Stitch full `(11, Ns0, 3)` GT trajectories per chunk for dense supervision and fixed-cohort audit."""
+    M = len(chunk_batches)
+    w_chunks = []
+    v_chunks = []
+    for b in chunk_batches:
+        shift = b["__shift_amount__"][0].float()
+        w_chunks.append(uncenter_to_world(b["gt_scene_flows"][0], shift))
+        v_chunks.append(_valid_chunk_end_mask(b))
+
+    Ns0 = w_chunks[0].shape[1]
+    device = w_chunks[0].device
+
+    alive = v_chunks[0].clone()
+    gt_trajs = [w_chunks[0].clone()]
+    gt_positions = {0: w_chunks[0][0].clone(), 10: w_chunks[0][10].clone()}
+    alive_at_h = {10: alive.clone()}
+
+    for m in range(1, M):
+        valid_m_idx = torch.where(v_chunks[m])[0]
+        cur_end = gt_positions[10 * m]
+        traj_m = cur_end.unsqueeze(0).expand(w_chunks[m].shape[0], -1, -1).clone()
+        new_alive = alive.clone()
+
+        alive_idx = torch.where(alive)[0]
+        if alive_idx.numel() > 0 and valid_m_idx.numel() > 0:
+            d, nn = torch.cdist(cur_end[alive_idx], w_chunks[m][0, valid_m_idx]).min(dim=1)
+            ok = d < match_radius_m
+            ok_idx = alive_idx[ok]
+            fail_idx = alive_idx[~ok]
+            j_match = valid_m_idx[nn[ok]]
+            delta_seq = w_chunks[m][:, j_match] - w_chunks[m][0:1, j_match]
+            traj_m[:, ok_idx] = cur_end[ok_idx].unsqueeze(0) + delta_seq
+            new_alive[fail_idx] = False
+        else:
+            new_alive.zero_()
+
+        gt_trajs.append(traj_m)
+        alive = new_alive
+        gt_positions[10 * (m + 1)] = traj_m[-1].clone()
+        alive_at_h[10 * (m + 1)] = alive.clone()
+
+    all_alive = alive_at_h[10 * M]
+    disp_full = (gt_positions[10 * M] - gt_positions[0]).norm(dim=-1)
+    true_mover_mask = all_alive & (disp_full > true_mover_threshold_m)
+    mover_mask_at_h = {}
+    static_mask_at_h = {}
+    for m in range(M):
+        H = 10 * (m + 1)
+        al = alive_at_h[H]
+        disp = (gt_positions[H] - gt_positions[0]).norm(dim=-1)
+        mover_mask_at_h[H] = al & (disp > static_threshold_m)
+        static_mask_at_h[H] = al & (disp <= static_threshold_m)
+
+    return {
+        "w_chunks": w_chunks,
+        "v_chunks": v_chunks,
+        "gt_trajs": gt_trajs,
+        "gt_positions": gt_positions,
+        "alive_at_h": alive_at_h,
+        "all_alive": all_alive,
+        "true_mover_mask": true_mover_mask,
+        "mover_mask_at_h": mover_mask_at_h,
+        "static_mask_at_h": static_mask_at_h,
     }
 
 
