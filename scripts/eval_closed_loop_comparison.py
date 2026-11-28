@@ -395,9 +395,9 @@ def _run_closed_loop_mpc_for_mode(
 
 
 def _plot_closed_loop_comparison(out: dict, fig_path: Path) -> None:
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9.8})
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 13.0})
     fig_path.parent.mkdir(parents=True, exist_ok=True)
-    fig, axes = plt.subplots(1, 2, figsize=(14.0, 5.2), dpi=300)
+    fig, axes = plt.subplots(1, 2, figsize=(14.4, 5.8), dpi=300)
 
     # Panel A: Setup A Excess Drift Rejection (%) removing 1-Chunk Fresh-Camera intrinsic error
     ax = axes[0]
@@ -418,21 +418,22 @@ def _plot_closed_loop_comparison(out: dict, fig_path: Path) -> None:
     ]
     orig_ws = [0.0, 0.0, sa["orig_pw_periodic_post20"]["excess_ws_chamfer_rejection_pct"]]
 
-    b1 = ax.bar(x - 1.5 * w, orig_stat, width=w * 0.9, color="#FCA5A5", edgecolor="#991B1B", label="Original PW — Static Drift Rejected %")
-    b2 = ax.bar(x - 0.5 * w, ours_stat, width=w * 0.9, color="#1D4ED8", edgecolor="#0F172A", label="Ours GRU+Latch — Static Drift Rejected %")
-    b3 = ax.bar(x + 0.5 * w, orig_ws, width=w * 0.9, color="#FDE68A", edgecolor="#92400E", label="Original PW — Chamfer Drift Rejected %")
-    b4 = ax.bar(x + 1.5 * w, ours_ws, width=w * 0.9, color="#0EA5E9", edgecolor="#0F172A", label="Ours GRU+Latch — Chamfer Drift Rejected %")
+    b1 = ax.bar(x - 1.5 * w, orig_stat, width=w * 0.9, color="#FCA5A5", edgecolor="#991B1B", label="Original PW \u2014 Static Drift Rejected %")
+    b2 = ax.bar(x - 0.5 * w, ours_stat, width=w * 0.9, color="#1D4ED8", edgecolor="#0F172A", label="Ours GRU+Latch \u2014 Static Drift Rejected %")
+    b3 = ax.bar(x + 0.5 * w, orig_ws, width=w * 0.9, color="#FDE68A", edgecolor="#92400E", label="Original PW \u2014 Chamfer Drift Rejected %")
+    b4 = ax.bar(x + 1.5 * w, ours_ws, width=w * 0.9, color="#0EA5E9", edgecolor="#0F172A", label="Ours GRU+Latch \u2014 Chamfer Drift Rejected %")
     for bars in (b1, b2, b3, b4):
         for r in bars:
             v = r.get_height()
             if v > 1.0:
-                ax.text(r.get_x() + r.get_width() / 2, v + 1.5, f"{v:.0f}%", ha="center", va="bottom", fontsize=7.6, fontweight="bold")
+                ax.text(r.get_x() + r.get_width() / 2, v + 1.6, f"{v:.0f}%", ha="center", va="bottom", fontsize=11.2, fontweight="bold")
     ax.set_xticks(x)
-    ax.set_xticklabels(cats, fontsize=8.8)
-    ax.set_ylim(0.0, 115.0)
-    ax.set_ylabel("Excess Multi-Chunk Drift Rejected vs 1-Chunk Floor (%)")
-    ax.set_title("A. World-Model Excess Error Rejection (Open vs Closed-Loop)", fontweight="bold", pad=10)
-    ax.legend(loc="upper left", fontsize=7.5, frameon=True)
+    ax.set_xticklabels(cats, fontsize=11.8)
+    ax.set_ylim(0.0, 128.0)
+    ax.set_ylabel("Excess Multi-Chunk Drift Rejected (%)", fontsize=13.5)
+    ax.set_title("A. World-Model Excess Error Rejection", fontsize=14.8, fontweight="bold", pad=10)
+    ax.tick_params(axis="y", labelsize=12.5)
+    ax.legend(loc="upper left", fontsize=10.8, frameon=True)
     ax.grid(True, axis="y", linestyle="--", alpha=0.35)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
@@ -444,9 +445,9 @@ def _plot_closed_loop_comparison(out: dict, fig_path: Path) -> None:
         ("direct_openloop", "Direct Policy\n(No WM)"),
         ("short10_mpc", "10-Step\nMPC*"),
         ("orig_pw_openloop", "Orig PW\nOpen-Loop"),
-        ("orig_pw_mpc", "Orig PW\nMPC* (t=0,10,20)"),
+        ("orig_pw_mpc", "Orig PW\nMPC*"),
         ("ours_openloop", "Ours\nOpen-Loop"),
-        ("ours_mpc", "Ours\nMPC* (t=0,10,20)"),
+        ("ours_mpc", "Ours\nMPC*"),
     ]
     x2 = np.arange(len(rows))
     gap_v = [sb[k]["optimality_gap_closure_pct"] for k, _ in rows]
@@ -457,19 +458,20 @@ def _plot_closed_loop_comparison(out: dict, fig_path: Path) -> None:
     for bars in (g_bars, s_bars):
         for r in bars:
             v = r.get_height()
-            ax2.text(r.get_x() + r.get_width() / 2, max(v, 0.0) + 1.5, f"{v:.1f}%", ha="center", va="bottom", fontsize=7.6, fontweight="bold")
+            ax2.text(r.get_x() + r.get_width() / 2, max(v, 0.0) + 1.6, f"{v:.1f}%", ha="center", va="bottom", fontsize=10.0, fontweight="bold")
     ax2.set_xticks(x2)
-    ax2.set_xticklabels([n for _, n in rows], fontsize=8.0)
-    ax2.set_ylim(min(-15.0, min(gap_v) - 5.0), max(80.0, max(gap_v + suc_v) + 16.0))
+    ax2.set_xticklabels([n for _, n in rows], fontsize=11.2)
+    ax2.set_ylim(min(-15.0, min(gap_v) - 5.0), max(88.0, max(gap_v + suc_v) + 22.0))
     ax2.axhline(0.0, color="#64748B", linewidth=0.9)
-    ax2.set_ylabel("Standardized Performance Rate (%)")
-    ax2.set_title("B. Fair Open-Loop vs Closed-Loop Planner Comparison (n=32)", fontweight="bold", pad=10)
-    ax2.legend(loc="upper left", fontsize=8.0, frameon=True)
+    ax2.set_ylabel("Standardized Performance Rate (%)", fontsize=13.5)
+    ax2.set_title("B. Open-Loop vs Closed-Loop Planner (n=32)", fontsize=14.8, fontweight="bold", pad=10)
+    ax2.tick_params(axis="y", labelsize=12.5)
+    ax2.legend(loc="upper left", fontsize=11.0, frameon=True)
     ax2.grid(True, axis="y", linestyle="--", alpha=0.35)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
 
-    fig.tight_layout()
+    fig.tight_layout(w_pad=1.8)
     fig.savefig(fig_path, bbox_inches="tight", pad_inches=0.14)
     plt.close(fig)
 
@@ -478,7 +480,16 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=ROOT / "configs/stageD_reranker.json")
     parser.add_argument("--stagec-config", type=Path, default=ROOT / "configs/stageC_recurrent.json")
+    parser.add_argument("--plot-only", action="store_true")
     cli = parser.parse_args()
+
+    if cli.plot_only:
+        out_path = ROOT / "results/stageD/closed_loop_comparison.json"
+        fig_path = ROOT / "results/figures/closed_loop_system_comparison.png"
+        out_json = json.loads(out_path.read_text(encoding="utf-8"))
+        _plot_closed_loop_comparison(out_json, fig_path)
+        print(f"Replotted {fig_path}")
+        return 0
 
     cfg = json.loads((ROOT / cli.config if not cli.config.is_absolute() else cli.config).read_text(encoding="utf-8"))
     sc_cfg = json.loads((ROOT / cli.stagec_config if not cli.stagec_config.is_absolute() else cli.stagec_config).read_text(encoding="utf-8"))

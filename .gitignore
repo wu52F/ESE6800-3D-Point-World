@@ -43,7 +43,8 @@ build/
 dist/
 wandb/
 
-# Report build intermediates; keep source and selected final PDFs eligible.
+# Report build intermediates and local LaTeX staging folder; keep source and selected final PDFs eligible.
+/report/latex_report/
 /report/**/*.aux
 /report/**/*.bbl
 /report/**/*.blg

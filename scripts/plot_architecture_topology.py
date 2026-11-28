@@ -1,614 +1,346 @@
 #!/usr/bin/env python3
-"""Generate publication-grade PNG architecture topology figures under docs/.
+"""Generate mainstream robotics-paper style architecture diagrams under docs/.
 
 Outputs:
-    docs/topology_comparison.png      -- Original Zero-Shot Multi-Chunk AR vs. Our Recurrent Contact-Aware Rollout & Reranker
-    docs/topology_modules_detail.png  -- Detailed data flow across Stages A, B, C, and D
-
-Usage:
-    MPLCONFIGDIR=/tmp/mpl .venv/bin/python scripts/plot_architecture_topology.py
+    docs/topology_comparison.png      -- Unified PointWorld backbone with magnifying callouts (1)(2)(3)
+    docs/topology_modules_detail.png  -- Three-panel intuitive explanation of Stage B, C, and D mechanisms
 """
 
+from __future__ import annotations
+
+import io
 import os
 from pathlib import Path
 
 os.environ.setdefault("MPLCONFIGDIR", "/tmp/mpl")
 
+import h5py
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+from matplotlib.offsetbox import AnnotationBbox, OffsetImage
+from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch
+import numpy as np
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_COMP = ROOT / "docs" / "topology_comparison.png"
 OUT_DETAIL = ROOT / "docs" / "topology_modules_detail.png"
+H5_DIR = ROOT / "data/phase2/raw/restored/droid/flows-fs-optimized"
 
 
-def draw_zone(ax, x, y, w, h, title, subtitle, bg, border, title_size=10.5, sub_size=8.4):
-    zone = FancyBboxPatch(
-        (x, y),
-        w,
-        h,
-        boxstyle="round,pad=0.02,rounding_size=0.18",
-        facecolor=bg,
-        edgecolor=border,
-        linewidth=1.6,
-        linestyle="--",
-        zorder=1,
+def _load_h5_thumb(ep: str, start: int, size: tuple[int, int] = (220, 124)) -> np.ndarray | None:
+    p = H5_DIR / f"{ep}_flows.h5"
+    if not p.exists():
+        return None
+    try:
+        with h5py.File(p, "r") as f:
+            ck = f"{start}:{start + 11}"
+            cams = sorted([k for k in f[ck].keys() if k.startswith("camera_")])
+            im = Image.open(io.BytesIO(bytes(f[ck][cams[0]]["initial_rgb"][0]))).convert("RGB")
+            return np.asarray(im.resize(size, Image.Resampling.BICUBIC), dtype=np.uint8)
+    except Exception:
+        return None
+
+
+def _add_thumb(ax, img_arr: np.ndarray | None, x: float, y: float, zoom: float = 0.38, border: str = "#CBD5E1") -> None:
+    if img_arr is None:
+        return
+    ib = OffsetImage(img_arr, zoom=zoom)
+    ab = AnnotationBbox(
+        ib, (x, y), frameon=True, pad=0.14,
+        bboxprops=dict(edgecolor=border, linewidth=1.3, facecolor="#FFFFFF", boxstyle="round,pad=0.06"),
+        zorder=7,
     )
-    ax.add_patch(zone)
-    ax.text(
-        x + 0.24,
-        y + h - 0.27,
-        title,
-        ha="left",
-        va="center",
-        fontsize=title_size,
-        fontweight="bold",
-        color=border,
-        zorder=2,
+    ax.add_artist(ab)
+
+
+def _rbox(
+    ax, x: float, y: float, w: float, h: float,
+    fc: str = "#FFFFFF", ec: str = "#CBD5E1", lw: float = 1.6, ls: str = "-", r: float = 0.16, zorder: int = 2,
+) -> None:
+    patch = FancyBboxPatch(
+        (x, y), w, h, boxstyle=f"round,pad=0.02,rounding_size={r}",
+        facecolor=fc, edgecolor=ec, linewidth=lw, linestyle=ls, zorder=zorder,
     )
-    if subtitle:
-        ax.text(
-            x + 0.24,
-            y + h - 0.56,
-            subtitle,
-            ha="left",
-            va="center",
-            fontsize=sub_size,
-            color="#475569",
-            zorder=2,
-        )
+    ax.add_patch(patch)
 
 
-def draw_box(
-    ax,
-    x,
-    y,
-    w,
-    h,
-    title,
-    body="",
-    facecolor="#FFFFFF",
-    edgecolor="#334155",
-    title_color="#0F172A",
-    body_color="#334155",
-    lw=1.5,
-    badge=None,
-    badge_bg="#1E293B",
-    title_size=9.2,
-    body_size=7.9,
-    title_y_frac=0.70,
-    body_y_frac=0.31,
-):
-    box = FancyBboxPatch(
-        (x, y),
-        w,
-        h,
-        boxstyle="round,pad=0.02,rounding_size=0.13",
-        facecolor=facecolor,
-        edgecolor=edgecolor,
-        linewidth=lw,
-        zorder=3,
-    )
-    ax.add_patch(box)
-    if body:
-        ax.text(
-            x + w / 2,
-            y + h * title_y_frac,
-            title,
-            ha="center",
-            va="center",
-            fontsize=title_size,
-            fontweight="bold",
-            color=title_color,
-            zorder=4,
-        )
-        ax.text(
-            x + w / 2,
-            y + h * body_y_frac,
-            body,
-            ha="center",
-            va="center",
-            fontsize=body_size,
-            color=body_color,
-            linespacing=1.28,
-            zorder=4,
-        )
-    else:
-        ax.text(
-            x + w / 2,
-            y + h / 2,
-            title,
-            ha="center",
-            va="center",
-            fontsize=title_size,
-            fontweight="bold",
-            color=title_color,
-            zorder=4,
-        )
-    if badge:
-        bw = max(0.82, 0.11 * len(badge) + 0.24)
-        bh = 0.27
-        bx = x + w - bw - 0.08
-        by = y + h - bh / 2
-        bpatch = FancyBboxPatch(
-            (bx, by),
-            bw,
-            bh,
-            boxstyle="round,pad=0.01,rounding_size=0.08",
-            facecolor=badge_bg,
-            edgecolor="none",
-            zorder=5,
-        )
-        ax.add_patch(bpatch)
-        ax.text(
-            bx + bw / 2,
-            by + bh / 2,
-            badge,
-            ha="center",
-            va="center",
-            fontsize=7.0,
-            fontweight="bold",
-            color="#FFFFFF",
-            zorder=6,
-        )
+def _pill(ax, x: float, y: float, text: str, bg: str, fg: str = "#FFFFFF", fs: float = 8.4, w_pad: float = 0.18) -> None:
+    w = max(0.75, 0.105 * len(text) + w_pad)
+    h = 0.30
+    _rbox(ax, x, y, w, h, fc=bg, ec="none", lw=0.0, r=0.12, zorder=8)
+    ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs, fontweight="bold", color=fg, zorder=9)
 
 
-def draw_arrow(
-    ax,
-    p1,
-    p2,
-    color="#334155",
-    lw=1.6,
-    style="-|>",
-    rad=0.0,
-    linestyle="-",
-    label=None,
-    label_offset=(0.0, 0.16),
-    label_size=7.7,
-):
-    arr = FancyArrowPatch(
-        p1,
-        p2,
-        connectionstyle=f"arc3,rad={rad}",
-        arrowstyle=style,
-        mutation_scale=12,
-        linewidth=lw,
-        linestyle=linestyle,
-        color=color,
-        zorder=4,
-    )
-    ax.add_patch(arr)
+def _num_circle(ax, cx: float, cy: float, num: str, bg: str, r: float = 0.19) -> None:
+    ax.add_patch(Circle((cx, cy), r, facecolor=bg, edgecolor="#FFFFFF", linewidth=1.6, zorder=9))
+    ax.text(cx, cy, num, ha="center", va="center", fontsize=9.8, fontweight="bold", color="#FFFFFF", zorder=10)
+
+
+def _arrow(
+    ax, p1: tuple[float, float], p2: tuple[float, float], color: str = "#475569",
+    lw: float = 1.8, rad: float = 0.0, ls: str = "-", label: str | None = None,
+    l_off: tuple[float, float] = (0.0, 0.16), ls_fs: float = 8.2, zorder: int = 6,
+) -> None:
+    ax.add_patch(FancyArrowPatch(
+        p1, p2, connectionstyle=f"arc3,rad={rad}", arrowstyle="-|>", mutation_scale=13,
+        linewidth=lw, linestyle=ls, color=color, zorder=zorder,
+    ))
     if label:
-        mx = 0.5 * (p1[0] + p2[0]) + label_offset[0]
-        my = 0.5 * (p1[1] + p2[1]) + label_offset[1]
+        mx = 0.5 * (p1[0] + p2[0]) + l_off[0]
+        my = 0.5 * (p1[1] + p2[1]) + l_off[1]
         ax.text(
-            mx,
-            my,
-            label,
-            ha="center",
-            va="center",
-            fontsize=label_size,
-            color=color,
-            fontweight="bold",
-            bbox=dict(boxstyle="round,pad=0.12", facecolor="#FFFFFF", edgecolor="none", alpha=0.88),
-            zorder=6,
+            mx, my, label, ha="center", va="center", fontsize=ls_fs, fontweight="bold", color=color,
+            bbox=dict(boxstyle="round,pad=0.14", facecolor="#FFFFFF", edgecolor="none", alpha=0.92), zorder=10,
         )
 
 
 def build_comparison_figure() -> None:
-    fig, ax = plt.subplots(figsize=(16.5, 9.4), dpi=220)
+    """Option (a): Original PointWorld Backbone in center with zoom-in callout boxes (1)(2)(3)."""
+    fig, ax = plt.subplots(figsize=(16.5, 9.2), dpi=240)
     ax.set_xlim(0, 16.5)
-    ax.set_ylim(0, 9.4)
+    ax.set_ylim(0, 9.2)
     ax.axis("off")
+    fig.patch.set_facecolor("#FFFFFF")
 
+    thumb_obs = _load_h5_thumb("REAL+4f8ca688+2023-05-31-11h-21m-41s", 55, (230, 129))
+    thumb_goal = _load_h5_thumb("REAL+4f8ca688+2023-05-31-11h-21m-41s", 95, (230, 129))
+
+    # Top Title Banner
     ax.text(
-        8.25,
-        9.08,
-        "System Topology: Original Zero-Shot Autoregressive PointWorld vs. Recurrent Contact-Aware Rollout & Reranking",
-        ha="center",
-        va="center",
-        fontsize=12.6,
-        fontweight="bold",
-        color="#0F172A",
+        8.25, 8.85,
+        "System Architecture: Pretrained PointWorld Backbone + Long-Horizon & Closed-Loop Upgrades",
+        ha="center", va="center", fontsize=14.0, fontweight="bold", color="#0F172A",
+    )
+    ax.text(
+        8.25, 8.50,
+        "Preserves pretrained weights while resolving cross-chunk forgetting via (1) Contact Latch + Normal Transport, (2) Gated GRU Memory, and (3) Goal-Conditioned Diffusion MPC",
+        ha="center", va="center", fontsize=9.8, color="#475569",
     )
 
-    # Top Zone: Original PointWorld Zero-Shot Multi-Chunk AR
-    draw_zone(
-        ax,
-        0.25,
-        5.15,
-        16.0,
-        3.55,
-        "A. Original Pretrained PointWorld — Memoryless Zero-Shot Multi-Chunk Rollout (Trained Single-Chunk T = 10)",
-        "Chains 10-step chunks without recurrent state or contact history; drift snowballs across 20 -> 30 -> 40 steps when no intermediate RGB-D exists.",
-        bg="#FFF8F6",
-        border="#B91C1C",
-    )
+    # ---- TOP LEFT CALLOUT (1): Contact Latch & Rigid Normal Transport ----
+    _rbox(ax, 0.35, 5.75, 7.65, 2.38, fc="#FFFBEB", ec="#D97706", lw=1.8, r=0.18, zorder=2)
+    _num_circle(ax, 0.72, 7.82, "1", "#D97706")
+    ax.text(1.02, 7.82, "Contact-Kinematic Boundary (Stage B)", ha="left", va="center", fontsize=10.6, fontweight="bold", color="#92400E")
+    _pill(ax, 6.22, 7.66, "Zero-Init Residual", "#B45309", fs=7.8, w_pad=0.14)
 
-    draw_box(
-        ax,
-        0.55,
-        5.55,
-        2.55,
-        2.15,
-        "Initial Capture ($t = 0$)",
-        "External RGB-D $I_0, D_0$\n3D Scene Cloud $\\mathcal{P}_0$\n30-Step Actions $\\mathcal{R}_{0:30}$",
-        facecolor="#F8FAFC",
-        edgecolor="#64748B",
-    )
-    draw_box(
-        ax,
-        3.50,
-        5.55,
-        2.65,
-        2.15,
-        "Chunk 1 ($t = 0 \\to 10$)",
-        "DINOv3 $\\mathbf{h}^{\\mathrm{vis}}_0$ + Raw $\\mathbf{f}_0$\nPTv3 Backbone ($D = 128$)\nPred $\\hat{\\mathcal{P}}_{10}$ (Err $\\approx 5.2$ cm)",
-        facecolor="#FFFFFF",
-        edgecolor="#475569",
-    )
-    draw_box(
-        ax,
-        6.55,
-        5.55,
-        2.95,
-        2.15,
-        "Memoryless Handoff",
-        "Drops Latent State $\\mathbf{h}^{\\mathrm{lat}}_{10}$\nNo Contact/Latch Memory\nStale Normals $\\mathbf{n}_0$ & Drift $\\mathbf{e}_{10}$",
-        facecolor="#FEE2E2",
-        edgecolor="#DC2626",
-        title_color="#991B1B",
-        badge="BOTTLENECK",
-        badge_bg="#DC2626",
-    )
-    draw_box(
-        ax,
-        9.90,
-        5.55,
-        2.80,
-        2.15,
-        "Chunks 2–3 ($t = 10 \\to 30$)",
-        "Re-runs Stateless PTv3\nGripper-Object Desync\n$\\hat{\\mathcal{P}}_{20}$ ($9.5$ cm) $\\to \\hat{\\mathcal{P}}_{30}$ ($12.4$ cm)",
-        facecolor="#FEF2F2",
-        edgecolor="#DC2626",
-    )
-    draw_box(
-        ax,
-        13.10,
-        5.55,
-        2.90,
-        2.15,
-        "Long-Horizon Planning",
-        "30-Step Error $\\approx$ Zero-Motion\nNoisy Candidate Scoring\nDegrades Multi-Stage Ranking",
-        facecolor="#FEE2E2",
-        edgecolor="#991B1B",
-        title_color="#7F1D1D",
-    )
+    _rbox(ax, 0.58, 6.00, 3.45, 1.45, fc="#FFFFFF", ec="#F59E0B", lw=1.3, r=0.12, zorder=3)
+    ax.text(2.30, 7.18, "Gated Rigid Normal Transport", ha="center", va="center", fontsize=9.5, fontweight="bold", color="#78350F", zorder=4)
+    ax.text(2.30, 6.55, "Rotates local surface normals via k-NN SVD\nonly where motion near arm is low-RMSE rigid\n(protects static background tables)", ha="center", va="center", fontsize=8.0, color="#475569", linespacing=1.3, zorder=4)
 
-    draw_arrow(ax, (3.10, 6.62), (3.50, 6.62))
-    draw_arrow(ax, (6.15, 6.62), (6.55, 6.62), color="#DC2626", label="$\\hat{\\mathcal{P}}_{10}$ only")
-    draw_arrow(ax, (9.50, 6.62), (9.90, 6.62), color="#DC2626")
-    draw_arrow(ax, (12.70, 6.62), (13.10, 6.62), color="#991B1B")
+    _rbox(ax, 4.28, 6.00, 3.50, 1.45, fc="#FFFFFF", ec="#F59E0B", lw=1.3, r=0.12, zorder=3)
+    ax.text(6.03, 7.18, "Hysteresis Contact Latch", ha="center", va="center", fontsize=9.5, fontweight="bold", color="#78350F", zorder=4)
+    ax.text(6.03, 6.55, "Latches points grasped with gripper closed\nand holds link-attachment lag across chunks\nRejects 81-95% excess static drift", ha="center", va="center", fontsize=8.0, color="#475569", linespacing=1.3, zorder=4)
 
-    # Bottom Zone: Our Co-Designed System
-    draw_zone(
-        ax,
-        0.25,
-        0.35,
-        16.0,
-        4.45,
-        "B. Proposed System — Contact-Aware Recurrent Multi-Chunk Rollout + Conditional Diffusion Policy Reranker",
-        "Preserves frozen DINOv3 visual semantics while carrying kinematic contact history & 128-D PTv3 latents across chunks for Best-of-K planning.",
-        bg="#F0FDF4",
-        border="#15803D",
-    )
+    # ---- TOP RIGHT CALLOUT (2): Cross-Chunk Gated GRU & Snap-Back ----
+    _rbox(ax, 8.50, 5.75, 7.65, 2.38, fc="#ECFDF5", ec="#059669", lw=1.8, r=0.18, zorder=2)
+    _num_circle(ax, 8.87, 7.82, "2", "#059669")
+    ax.text(9.17, 7.82, "Gated GRU & Snap-Back (Stage C)", ha="left", va="center", fontsize=10.6, fontweight="bold", color="#065F46")
+    _pill(ax, 14.32, 7.66, "LoRA r=8 + GRU", "#047857", fs=7.8, w_pad=0.14)
 
-    draw_box(
-        ax,
-        0.55,
-        1.15,
-        2.55,
-        2.65,
-        "Scene & Action Proposals",
-        "External RGB-D $I_0$ (Once)\nDINOv3 $\\mathbf{h}^{\\mathrm{vis}}_0$ Cached\nDiffusion Policy ($K = 16$)\n$\\mathcal{A}^{(k)}_{0:30} \\rightarrow \\mathrm{FK}(\\mathcal{R}^{(k)}_{0:30})$",
-        facecolor="#EFF6FF",
-        edgecolor="#1D4ED8",
-        badge="STAGE D",
-        badge_bg="#1D4ED8",
-    )
-    draw_box(
-        ax,
-        3.50,
-        1.15,
-        2.75,
-        2.65,
-        "World-Frame Advection",
-        "Un-shift $\\mathcal{P}^{\\mathrm{w}} = \\mathcal{P}^{\\mathrm{c}} - \\mathbf{s}_m$\nAdvect $\\mathbf{h}^{\\mathrm{vis}}_0$ Without Camera\nRecompute $\\mathrm{dist2robot}_{10m}$\n$k$-NN SVD Normal $R_m \\mathbf{n}_{m-1}$",
-        facecolor="#ECFEFF",
-        edgecolor="#0E7490",
-        badge="STAGE A/B",
-        badge_bg="#0E7490",
-    )
-    draw_box(
-        ax,
-        6.65,
-        1.15,
-        2.85,
-        2.65,
-        "Contact-Coupling State",
-        "Trailing Robot Proximity $d^{\\min}_i$\nCo-Motion $\\|\\Delta\\hat{\\mathbf{x}}_i - \\Delta\\mathbf{r}_{\\mathrm{nn}}\\|_2$\nGripper Latch Indicator $g_i$\nZero-Init Residual $\\mathbf{c}_{10m}$",
-        facecolor="#FEFCE8",
-        edgecolor="#B45309",
-        badge="STAGE B",
-        badge_bg="#B45309",
-    )
-    draw_box(
-        ax,
-        9.90,
-        1.15,
-        2.95,
-        2.65,
-        "Recurrent Unrolled PTv3",
-        "Carry $\\mathbf{h}^{\\mathrm{lat}}_{10m} \\in \\mathbb{R}^{N_s \\times 128}$\nGRU Gate + Lightweight LoRA/FiLM\nDetached-Coord Rollout Loss\nSnap-Back $\\mathbf{X}^{\\mathrm{GT}}_{20} - \\mathrm{sg}(\\hat{\\mathbf{X}}_{10})$",
-        facecolor="#DCFCE7",
-        edgecolor="#15803D",
-        badge="STAGE C",
-        badge_bg="#15803D",
-    )
-    draw_box(
-        ax,
-        13.25,
-        1.15,
-        2.75,
-        2.65,
-        "Best-of-$K$ 3D Reranker",
-        "Rollout $K = 16$ Candidates\nto $H = 20 / 30 / 40$ Steps\n3D Goal Cost $\\mathcal{J}(\\hat{\\mathcal{P}}^{(k)}_H, \\mathcal{G})$\nSelect Optimal Action $k^*$",
-        facecolor="#EEF2FF",
-        edgecolor="#4338CA",
-        badge="STAGE D",
-        badge_bg="#4338CA",
-    )
+    _rbox(ax, 8.75, 6.00, 3.45, 1.45, fc="#FFFFFF", ec="#10B981", lw=1.3, r=0.12, zorder=3)
+    ax.text(10.47, 7.18, "128-D Latent Carry-Over", ha="center", va="center", fontsize=9.5, fontweight="bold", color="#064E3B", zorder=4)
+    ax.text(10.47, 6.55, "Carries decoder features across chunk walls\nReset/Update gates filter stale traces\n(no full memory reset at step 10, 20, 30)", ha="center", va="center", fontsize=8.0, color="#475569", linespacing=1.3, zorder=4)
 
-    draw_arrow(ax, (3.10, 2.48), (3.50, 2.48), color="#1D4ED8", label="$K$ trajs")
-    draw_arrow(ax, (6.25, 2.48), (6.65, 2.48), color="#0E7490")
-    draw_arrow(ax, (9.50, 2.48), (9.90, 2.48), color="#B45309", label="$+\\mathbf{c}_{10m}$")
-    draw_arrow(ax, (12.85, 2.48), (13.25, 2.48), color="#15803D", label="$\\hat{\\mathcal{P}}^{(k)}_{30}$")
-    # Recurrent loop arrow from Recurrent PTv3 back to Advection for next chunk m -> m+1
-    draw_arrow(
-        ax,
-        (11.35, 1.15),
-        (4.85, 1.15),
-        color="#15803D",
-        lw=1.8,
-        rad=-0.16,
-        label="Autoregressive Chunk Loop ($m = 1 \\to 2 \\to 3 \\to 4$): Advect $\\hat{\\mathcal{P}}_{10m}$ + Carry Latent $\\mathbf{h}^{\\mathrm{lat}}_{10m}$",
-        label_offset=(0.0, -0.46),
-        label_size=8.0,
-    )
+    _rbox(ax, 12.45, 6.00, 3.48, 1.45, fc="#FFFFFF", ec="#10B981", lw=1.3, r=0.12, zorder=3)
+    ax.text(14.19, 7.18, "Detached-Coord Snap-Back", ha="center", va="center", fontsize=9.5, fontweight="bold", color="#064E3B", zorder=4)
+    ax.text(14.19, 6.55, "Stops gradients across discrete voxel grid;\nbackprops latents & pulls lagged points\nMatches 4-chunk FreshCam* mover", ha="center", va="center", fontsize=8.0, color="#475569", linespacing=1.3, zorder=4)
+
+    # ---- CENTER MAIN PIPELINE: Original PointWorld Backbone ----
+    _rbox(ax, 0.35, 3.15, 15.80, 2.08, fc="#F8FAFC", ec="#64748B", lw=1.8, r=0.18, zorder=2)
+    ax.text(0.58, 4.98, "Pretrained PointWorld World-Model Backbone (3D Point-Flow Predictor)", ha="left", va="center", fontsize=10.6, fontweight="bold", color="#1E293B")
+    _pill(ax, 13.70, 4.82, "Single-Chunk T=10 Prior", "#475569", fs=7.8, w_pad=0.14)
+
+    # 5 Backbone blocks left -> right (clean thumbnail on left, zero text overlap!)
+    _rbox(ax, 0.58, 3.40, 2.85, 1.32, fc="#FFFFFF", ec="#94A3B8", lw=1.4, r=0.12, zorder=3)
+    _add_thumb(ax, thumb_obs, 1.15, 4.06, zoom=0.25, border="#94A3B8")
+    ax.text(2.58, 4.32, "t=0 Obs\n+ Actions", ha="center", va="center", fontsize=9.0, fontweight="bold", color="#0F172A", zorder=4)
+    ax.text(2.58, 3.74, "RGB-D P0\n+ Robot R", ha="center", va="center", fontsize=7.9, color="#475569", zorder=4)
+
+    _rbox(ax, 3.80, 3.40, 2.45, 1.32, fc="#EFF6FF", ec="#60A5FA", lw=1.4, r=0.12, zorder=3)
+    ax.text(5.02, 4.36, "DINOv3 ViT-L/16", ha="center", va="center", fontsize=9.5, fontweight="bold", color="#1E3A8A", zorder=4)
+    ax.text(5.02, 3.82, "Frozen, cached once\nat t=0 (128-D semantics)", ha="center", va="center", fontsize=8.0, color="#3B82F6", zorder=4)
+
+    _rbox(ax, 6.65, 3.40, 2.75, 1.32, fc="#FFFFFF", ec="#475569", lw=1.5, r=0.12, zorder=3)
+    ax.text(8.02, 4.36, "Boundary Advection\n& State Fusion", ha="center", va="center", fontsize=9.4, fontweight="bold", color="#0F172A", zorder=4)
+    ax.text(8.02, 3.74, "Re-center P + dist2robot\n+ (1) Latch & (2) GRU", ha="center", va="center", fontsize=8.0, color="#475569", zorder=4)
+
+    _rbox(ax, 9.85, 3.40, 2.95, 1.32, fc="#F1F5F9", ec="#334155", lw=1.5, r=0.12, zorder=3)
+    ax.text(11.32, 4.36, "PTv3 Sparse 3D U-Net", ha="center", va="center", fontsize=9.5, fontweight="bold", color="#0F172A", zorder=4)
+    ax.text(11.32, 3.80, "1.5 cm Deterministic Voxels\nFrozen Base + Rank-8 LoRA", ha="center", va="center", fontsize=8.0, color="#334155", zorder=4)
+
+    _rbox(ax, 13.25, 3.40, 2.65, 1.32, fc="#FFFFFF", ec="#475569", lw=1.5, r=0.12, zorder=3)
+    ax.text(14.57, 4.36, "10-Step 3D Flow Head", ha="center", va="center", fontsize=9.4, fontweight="bold", color="#0F172A", zorder=4)
+    ax.text(14.57, 3.78, "Predicts dX_{1:10} + log_var\n128-D Latent to next chunk", ha="center", va="center", fontsize=8.0, color="#475569", zorder=4)
+
+    _arrow(ax, (3.43, 4.06), (3.80, 4.06), "#475569")
+    _arrow(ax, (6.25, 4.06), (6.65, 4.06), "#475569")
+    _arrow(ax, (9.40, 4.06), (9.85, 4.06), "#475569")
+    _arrow(ax, (12.80, 4.06), (13.25, 4.06), "#475569")
+
+    # Dotted callout connectors from (1) & (2) down to exact insertion points on Backbone
+    _arrow(ax, (4.30, 5.75), (7.60, 4.74), "#D97706", lw=1.8, ls="--", rad=-0.08, label="Injected @ chunk start")
+    _arrow(ax, (14.40, 4.74), (12.30, 5.75), "#059669", lw=1.8, ls="--", rad=0.10, label="Extract h_lat")
+    _arrow(ax, (10.50, 5.75), (8.45, 4.74), "#059669", lw=1.8, ls="-", rad=0.08, label="GRU-gated fusion", l_off=(-0.45, 0.16))
+
+    # ---- BOTTOM CALLOUT (3): Goal-Conditioned Diffusion Policy & Physical Reranker ----
+    _rbox(ax, 0.35, 0.35, 15.80, 2.25, fc="#EEF2FF", ec="#4F46E5", lw=1.8, r=0.18, zorder=2)
+    _num_circle(ax, 0.72, 2.28, "3", "#4F46E5")
+    ax.text(1.02, 2.28, "Goal-Conditioned Diffusion Policy & Closed-Loop Physical Reranker (Stage D)", ha="left", va="center", fontsize=10.8, fontweight="bold", color="#312E81")
+    _pill(ax, 13.15, 2.13, "On-Manifold K=16 + MPC*", "#4338CA", fs=7.8, w_pad=0.14)
+
+    _rbox(ax, 0.58, 0.56, 3.80, 1.42, fc="#FFFFFF", ec="#818CF8", lw=1.3, r=0.12, zorder=3)
+    _add_thumb(ax, thumb_goal, 1.15, 1.24, zoom=0.25, border="#818CF8")
+    ax.text(3.04, 1.66, "Goal & History Tokens", ha="center", va="center", fontsize=9.2, fontweight="bold", color="#312E81", zorder=4)
+    ax.text(3.04, 1.06, "P_goal vs P_0 -> M_src, M_tgt\n+ 6-frame proprio history", ha="center", va="center", fontsize=8.0, color="#475569", linespacing=1.28, zorder=4)
+
+    _rbox(ax, 4.78, 0.56, 3.45, 1.42, fc="#FFFFFF", ec="#6366F1", lw=1.4, r=0.12, zorder=3)
+    ax.text(6.50, 1.66, "1D-UNet Diffusion Proposals", ha="center", va="center", fontsize=9.4, fontweight="bold", color="#312E81", zorder=4)
+    ax.text(6.50, 1.06, "Spatial + Goal Cross-Attention\nSamples K=16 multimodal\n30-step candidate trajectories", ha="center", va="center", fontsize=8.0, color="#475569", linespacing=1.28, zorder=4)
+
+    _rbox(ax, 8.70, 0.56, 3.40, 1.42, fc="#FFFFFF", ec="#4F46E5", lw=1.4, r=0.12, zorder=3)
+    ax.text(10.40, 1.66, "Batched 3-Chunk Imagination", ha="center", va="center", fontsize=9.4, fontweight="bold", color="#312E81", zorder=4)
+    ax.text(10.40, 1.06, "Evaluates all K=16 rollouts\nin parallel (3.59 GB VRAM)\nPer-sample grid isolation", ha="center", va="center", fontsize=8.0, color="#475569", linespacing=1.28, zorder=4)
+
+    _rbox(ax, 12.50, 0.56, 3.42, 1.42, fc="#E0E7FF", ec="#4338CA", lw=1.5, r=0.12, zorder=3)
+    ax.text(14.21, 1.66, "Goal Cost Selection & MPC*", ha="center", va="center", fontsize=9.4, fontweight="bold", color="#1E1B4B", zorder=4)
+    ax.text(14.21, 1.06, "Pre-contact + Goal Coverage\n55.5% Gap Closure | 43.8% Succ@15\nRe-plans on new camera @ t=10,20", ha="center", va="center", fontsize=8.0, color="#312E81", linespacing=1.28, zorder=4)
+
+    _arrow(ax, (4.38, 1.27), (4.78, 1.27), "#4F46E5")
+    _arrow(ax, (8.23, 1.27), (8.70, 1.27), "#4F46E5", label="K=16", l_off=(0.0, 0.24))
+    _arrow(ax, (12.10, 1.27), (12.50, 1.27), "#4338CA")
+
+    # Connect Stage D <-> World Model Backbone cleanly without crossing boxes
+    _arrow(ax, (6.00, 1.98), (2.40, 3.40), "#4F46E5", lw=1.7, ls="-", rad=0.06, label="K candidate actions R", l_off=(-0.2, 0.16))
+    _arrow(ax, (14.40, 3.40), (10.75, 1.98), "#4F46E5", lw=1.7, ls="-", rad=-0.06, label="30-step predicted clouds P_30", l_off=(0.25, 0.16))
 
     OUT_COMP.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUT_COMP, bbox_inches="tight", pad_inches=0.14)
+    fig.savefig(OUT_COMP, bbox_inches="tight", pad_inches=0.12)
     plt.close(fig)
 
 
 def build_detail_figure() -> None:
-    fig, ax = plt.subplots(figsize=(16.5, 10.6), dpi=220)
+    """Three-panel intuitive mechanism figure translating core techniques without dense equations."""
+    fig, ax = plt.subplots(figsize=(16.5, 10.0), dpi=240)
     ax.set_xlim(0, 16.5)
-    ax.set_ylim(0, 10.6)
+    ax.set_ylim(0, 10.0)
     ax.axis("off")
+    fig.patch.set_facecolor("#FFFFFF")
 
     ax.text(
-        8.25,
-        10.28,
-        "Detailed Stage-by-Stage Module Architecture & Scientific Control Design (Stages A–D)",
-        ha="center",
-        va="center",
-        fontsize=12.6,
-        fontweight="bold",
-        color="#0F172A",
+        8.25, 9.65,
+        "Module Mechanics: Physical Intuition Behind Long-Horizon Memory & Goal-Conditioned Planning",
+        ha="center", va="center", fontsize=13.8, fontweight="bold", color="#0F172A",
+    )
+    ax.text(
+        8.25, 9.30,
+        "How each component solves a concrete physical failure mode observed across unseen DROID tabletop manipulation tasks",
+        ha="center", va="center", fontsize=9.6, color="#475569",
     )
 
-    # Quadrant 1 (Top-Left): Stage A
-    draw_zone(
-        ax,
-        0.25,
-        5.45,
-        7.85,
-        4.50,
-        "Stage A — Multi-Lab Benchmark & Zero-Shot Advection Diagnosis",
-        "8 DROID shards (13 labs) | Official test split + expert_confidence + 3D Chamfer",
-        bg="#F8FAFC",
-        border="#0E7490",
-    )
-    draw_box(
-        ax,
-        0.50,
-        7.45,
-        3.45,
-        1.65,
-        "Coordinate & Visual Persistence",
-        "World frame $\\mathbf{X}^{\\mathrm{w}}_t = \\mathbf{X}^{\\mathrm{c}}_t - \\mathbf{s}_m$\nCache $t=0$ DINOv3 $\\mathbf{h}^{\\mathrm{vis}}_0 \\in \\mathbb{R}^{N_s \\times 128}$\nRe-center with $\\mathcal{R}_{10m}$ at each chunk",
-        facecolor="#FFFFFF",
-        edgecolor="#0E7490",
-    )
-    draw_box(
-        ax,
-        4.35,
-        7.45,
-        3.50,
-        1.65,
-        "Drift & Quasi-Static Audit",
-        "Measure $H \\in \\{10, 20, 30, 40\\}$ drift\nVerify $\\cos(\\mathbf{v}_{10}, \\Delta\\mathbf{X}^{\\mathrm{GT}}_{10\\to 20}) < 0$\nCompare vs. Fresh-Camera Ceiling",
-        facecolor="#ECFEFF",
-        edgecolor="#0E7490",
-    )
-    draw_box(
-        ax,
-        0.50,
-        5.70,
-        7.35,
-        1.35,
-        "Dual Leak-Free Evaluation Protocol (Unseen Official Test Episodes)",
-        "1) Stitched Mover $L_2$ Error (cm) on confidence-verified active tracks ($\\|\\Delta\\mathbf{X}\\|_2 > 1.5$ cm)\n2) Full-Cloud Bidirectional 3D Chamfer Distance (cm) against ground-truth chunk point clouds",
-        facecolor="#F1F5F9",
-        edgecolor="#475569",
-    )
-    draw_arrow(ax, (3.95, 8.28), (4.35, 8.28), color="#0E7490")
+    # ---- PANEL A (Left Top): Contact Latch Hysteresis & Rigid Normal Transport ----
+    _rbox(ax, 0.35, 5.10, 7.70, 3.85, fc="#FFFBEB", ec="#D97706", lw=1.8, r=0.18)
+    _num_circle(ax, 0.72, 8.64, "1", "#D97706")
+    ax.text(1.02, 8.64, "Panel A — Quasi-Static Physics & Contact Latch (Stage B)", ha="left", va="center", fontsize=10.8, fontweight="bold", color="#92400E")
 
-    # Quadrant 2 (Top-Right): Stage B
-    draw_zone(
-        ax,
-        8.40,
-        5.45,
-        7.85,
-        4.50,
-        "Stage B — Kinematic Geometry & Contact-Coupling History Adapter",
-        "Replaces naive Newton velocity with quasi-static gripper-object attachment cues",
-        bg="#FFFBEB",
-        border="#B45309",
-    )
-    draw_box(
-        ax,
-        8.65,
-        7.45,
-        3.45,
-        1.65,
-        "Exact Kinematic Transport",
-        "Local $k$-NN Kabsch SVD Rotation\n$\\mathbf{n}^{(m)}_i = R^{\\mathrm{SVD}}_i \\mathbf{n}^{(m-1)}_i$\nExact $\\mathrm{dist2robot}(\\hat{\\mathcal{P}}_{10m}, \\mathcal{R}_{10m:10(m+1)})$",
-        facecolor="#FFFFFF",
-        edgecolor="#B45309",
-    )
-    draw_box(
-        ax,
-        12.50,
-        7.45,
-        3.50,
-        1.65,
-        "ContactHistoryEncoder ($\\mathbf{c}_{10m}$)",
-        "Min dist $\\min_{t \\in [7..10]} d^{\\mathrm{rob}}_i(t)$\nCo-motion $\\exp(-\\|\\Delta\\hat{\\mathbf{x}}_i - \\Delta\\mathbf{r}_{\\mathrm{nn}}\\|_2 / \\tau)$\nGripper close-latch & displacement",
-        facecolor="#FEF3C7",
-        edgecolor="#B45309",
-    )
-    draw_box(
-        ax,
-        8.65,
-        5.70,
-        7.35,
-        1.35,
-        "Zero-Initialized Residual Injection (Frozen PTv3 & DINOv3)",
-        "$\\tilde{\\mathbf{h}}^{\\mathrm{in}}_{10m} = \\mathrm{SceneProj}(\\mathbf{h}^{\\mathrm{vis}}_0, \\mathbf{f}^{\\mathrm{kin}}_{10m}) + \\alpha \\cdot \\mathrm{MLP}_{\\mathrm{contact}}(\\mathbf{c}_{10m}), \\quad \\alpha_{\\mathrm{init}} = 0$\nIsolates explicit physical contact-state gain vs. naive velocity ablation ($\\mathbf{v}_{10}$)",
-        facecolor="#FFFFFF",
-        edgecolor="#92400E",
-    )
-    draw_arrow(ax, (12.10, 8.28), (12.50, 8.28), color="#B45309")
+    # 3 Clean intuitive cards inside Panel A
+    _rbox(ax, 0.58, 6.72, 3.52, 1.62, fc="#FFFFFF", ec="#F59E0B", lw=1.3, r=0.12)
+    ax.text(2.34, 8.05, "Why Velocity Extrapolation Fails", ha="center", va="center", fontsize=9.4, fontweight="bold", color="#78350F")
+    ax.text(2.34, 7.36, "7.5 Hz tabletop manipulation is friction-\ndominated (cos = -0.173 < 0 at boundaries).\nObjects follow the NEXT gripper move,\nnot past inertial momentum.", ha="center", va="center", fontsize=8.3, color="#475569", linespacing=1.28)
 
-    # Quadrant 3 (Bottom-Left): Stage C
-    draw_zone(
-        ax,
-        0.25,
-        0.45,
-        7.85,
-        4.65,
-        "Stage C — Gated Latent Carry-Over & Unrolled Rollout Training",
-        "Backpropagates through 128-D PTv3 latents while detaching non-differentiable voxel coords",
-        bg="#F0FDF4",
-        border="#15803D",
-        title_size=9.9,
-    )
-    draw_box(
-        ax,
-        0.50,
-        2.55,
-        3.45,
-        1.70,
-        "GRU-Gated Latent Carry-Over",
-        "Extract PTv3 $\\mathbf{h}^{\\mathrm{lat}}_{10m} \\in \\mathbb{R}^{N_s \\times 128}$\nGate $\\mathbf{z}_m = \\sigma(W_z [\\tilde{\\mathbf{h}}^{\\mathrm{in}}_{10m}, \\mathbf{h}^{\\mathrm{lat}}_{10m}])$\nFuse $(1 - \\mathbf{z}_m)\\tilde{\\mathbf{h}}^{\\mathrm{in}} + \\mathbf{z}_m \\mathrm{MLP}(\\mathbf{h}^{\\mathrm{lat}})$",
-        facecolor="#DCFCE7",
-        edgecolor="#15803D",
-    )
-    draw_box(
-        ax,
-        4.35,
-        2.55,
-        3.50,
-        1.70,
-        "2/3-Chunk Unrolled Snap-Back",
-        "Coords $\\hat{\\mathbf{X}}_{10m} \\leftarrow \\mathrm{sg}(\\hat{\\mathbf{X}}_{10m})$ (Sched. Samp.)\nTarget $\\Delta\\mathbf{X}^* = \\mathbf{X}^{\\mathrm{GT}}_{10(m+1)} - \\mathrm{sg}(\\hat{\\mathbf{X}}_{10m})$\nPulls lagging grasped points back",
-        facecolor="#FFFFFF",
-        edgecolor="#15803D",
-    )
-    draw_box(
-        ax,
-        0.50,
-        0.70,
-        7.35,
-        1.50,
-        "De-Confounded Scientific Control: Single-Chunk FT vs. Multi-Chunk Unrolled",
-        "Control trains the EXACT same PTv3 Norm/FiLM/LoRA budget solely on 1-chunk ($T=10$) DROID loss.\nComparing Stage C against Single-Chunk FT + Zero-Shot AR isolates true multi-chunk state gain.",
-        facecolor="#ECFDF5",
-        edgecolor="#047857",
-        badge="CRITICAL CONTROL",
-        badge_bg="#047857",
-    )
-    draw_arrow(ax, (3.95, 3.40), (4.35, 3.40), color="#15803D")
+    _rbox(ax, 4.30, 6.72, 3.52, 1.62, fc="#FFFFFF", ec="#F59E0B", lw=1.3, r=0.12)
+    ax.text(6.06, 8.05, "3-Gate Rigid Normal Rotation", ha="center", va="center", fontsize=9.4, fontweight="bold", color="#78350F")
+    ax.text(6.06, 7.36, "Rotate point normal via 16-NN Kabsch SVD\nONLY when: (i) within 12 cm of arm,\n(ii) moved >= 2.5 cm, (iii) rigid fit < 1 cm.\nBlocks noisy drift corruption on tables.", ha="center", va="center", fontsize=8.3, color="#475569", linespacing=1.28)
 
-    # Quadrant 4 (Bottom-Right): Stage D
-    draw_zone(
-        ax,
-        8.40,
-        0.45,
-        7.85,
-        4.65,
-        "Stage D — Conditional Diffusion Policy & Best-of-K Reranking",
-        "External-camera visuomotor policy generates multimodal 30-step actions; WM selects Top-1",
-        bg="#EEF2FF",
-        border="#4338CA",
-        title_size=9.9,
+    _rbox(ax, 0.58, 5.30, 7.24, 1.22, fc="#FEF3C7", ec="#D97706", lw=1.4, r=0.12)
+    ax.text(4.20, 6.26, "Schmitt-Trigger Contact Latch State Machine", ha="center", va="center", fontsize=9.6, fontweight="bold", color="#78350F")
+    # Mini state boxes inside Latch
+    _rbox(ax, 0.80, 5.46, 1.95, 0.56, fc="#FFFFFF", ec="#B45309", lw=1.2, r=0.08)
+    ax.text(1.77, 5.74, "Close + Co-Moving\n-> Latch ON", ha="center", va="center", fontsize=8.0, fontweight="bold", color="#0F172A")
+    _rbox(ax, 3.22, 5.46, 2.05, 0.56, fc="#FFFFFF", ec="#B45309", lw=1.2, r=0.08)
+    ax.text(4.24, 5.74, "Gripper Closed:\nHold Link Lag (0.95x)", ha="center", va="center", fontsize=8.0, fontweight="bold", color="#92400E")
+    _rbox(ax, 5.75, 5.46, 1.85, 0.56, fc="#FFFFFF", ec="#B45309", lw=1.2, r=0.08)
+    ax.text(6.67, 5.74, "Gripper Opens:\nFast Release (0.15x)", ha="center", va="center", fontsize=8.0, fontweight="bold", color="#0F172A")
+    _arrow(ax, (2.75, 5.74), (3.22, 5.74), "#B45309", lw=1.5)
+    _arrow(ax, (5.27, 5.74), (5.75, 5.74), "#B45309", lw=1.5)
+
+    # ---- PANEL B (Right Top): Cross-Chunk Gated GRU & Snap-Back ----
+    _rbox(ax, 8.45, 5.10, 7.70, 3.85, fc="#ECFDF5", ec="#059669", lw=1.8, r=0.18)
+    _num_circle(ax, 8.82, 8.64, "2", "#059669")
+    ax.text(9.12, 8.64, "Panel B — Cross-Chunk GRU Memory & Snap-Back (Stage C)", ha="left", va="center", fontsize=10.8, fontweight="bold", color="#065F46")
+
+    # Flow boxes in Panel B
+    _rbox(ax, 8.68, 7.05, 2.05, 1.25, fc="#FFFFFF", ec="#10B981", lw=1.3, r=0.12)
+    ax.text(9.70, 7.98, "Chunk m-1 PTv3", ha="center", va="center", fontsize=9.2, fontweight="bold", color="#064E3B")
+    ax.text(9.70, 7.45, "128-D Interaction\nLatent h_lat + X_hat", ha="center", va="center", fontsize=8.1, color="#475569")
+
+    _rbox(ax, 11.20, 7.05, 2.35, 1.25, fc="#D1FAE5", ec="#059669", lw=1.4, r=0.12)
+    ax.text(12.37, 7.98, "Gated GRU Bridge", ha="center", va="center", fontsize=9.2, fontweight="bold", color="#065F46")
+    ax.text(12.37, 7.45, "Reset Gate (forget old)\nUpdate Gate (bias=-3.0\n-> safe 4.7% start)", ha="center", va="center", fontsize=7.9, color="#064E3B")
+
+    _rbox(ax, 14.00, 7.05, 1.92, 1.25, fc="#FFFFFF", ec="#10B981", lw=1.3, r=0.12)
+    ax.text(14.96, 7.98, "Chunk m PTv3", ha="center", va="center", fontsize=9.2, fontweight="bold", color="#064E3B")
+    ax.text(14.96, 7.45, "LoRA r=8 + L2-SP\nContinues rollout", ha="center", va="center", fontsize=8.1, color="#475569")
+
+    _arrow(ax, (10.73, 7.67), (11.20, 7.67), "#059669", lw=1.6)
+    _arrow(ax, (13.55, 7.67), (14.00, 7.67), "#059669", lw=1.6)
+
+    _rbox(ax, 8.68, 5.30, 3.55, 1.48, fc="#FFFFFF", ec="#10B981", lw=1.3, r=0.12)
+    ax.text(10.45, 6.48, "Detached-Coord Snap-Back", ha="center", va="center", fontsize=9.3, fontweight="bold", color="#064E3B")
+    ax.text(10.45, 5.82, "Voxel discretization makes XYZ grad noisy;\nstop_grad(X_hat) + supervise X_GT - X_hat\nteaches model to pull lagged points back.", ha="center", va="center", fontsize=8.2, color="#475569", linespacing=1.28)
+
+    _rbox(ax, 12.45, 5.30, 3.47, 1.48, fc="#FFFFFF", ec="#059669", lw=1.5, r=0.12)
+    _pill(ax, 13.78, 6.56, "SCIENTIFIC CONTROL", "#047857", fs=6.8, w_pad=0.14)
+    ax.text(14.18, 6.24, "Matched 1-Chunk FT Check", ha="center", va="center", fontsize=9.1, fontweight="bold", color="#064E3B")
+    ax.text(14.18, 5.66, "518k vs 521k params, identical DROID steps.\nGRU outperforms control on 96.9% chains\n(-0.42 [-0.62, -0.25] cm WS Chamfer).", ha="center", va="center", fontsize=8.0, color="#475569", linespacing=1.28)
+
+    # ---- PANEL C (Bottom Full Width): Goal-Conditioned Diffusion & Set-Difference Physical Reranking ----
+    _rbox(ax, 0.35, 0.35, 15.80, 4.35, fc="#EEF2FF", ec="#4F46E5", lw=1.8, r=0.18)
+    _num_circle(ax, 0.72, 4.38, "3", "#4F46E5")
+    ax.text(1.02, 4.38, "Panel C — Goal-Conditioned Diffusion Policy & Set-Difference Closed-Loop MPC (Stage D)", ha="left", va="center", fontsize=10.8, fontweight="bold", color="#312E81")
+
+    # Four intuitive boxes + lessons learned callout inside Panel C
+    _rbox(ax, 0.58, 1.65, 3.55, 2.38, fc="#FFFFFF", ec="#6366F1", lw=1.4, r=0.12)
+    ax.text(2.35, 3.74, "1. Set-Difference Goal Extraction", ha="center", va="center", fontsize=9.6, fontweight="bold", color="#312E81")
+    ax.text(2.35, 2.75, "Compare initial P_0 vs goal P_goal\nwithout ground-truth tracking:\n\n- M_src: objects present in P_0, gone\n  in P_goal (where to grasp first!)\n- M_tgt: newly occupied goal region\n  (where object must end up)", ha="center", va="center", fontsize=8.3, color="#475569", linespacing=1.28)
+
+    _rbox(ax, 4.48, 1.65, 3.60, 2.38, fc="#FFFFFF", ec="#6366F1", lw=1.4, r=0.12)
+    ax.text(6.28, 3.74, "2. Multimodal Diffusion Proposals", ha="center", va="center", fontsize=9.6, fontweight="bold", color="#312E81")
+    ax.text(6.28, 2.75, "1D-UNet Diffusion (DDIM 16 steps):\n\n- Fuses 6-frame past proprioception\n- Cross-attends to 64 scene tokens +\n  64 (M_src, M_tgt) change tokens\n- Generates K=16 on-manifold paths\n  (k=0 is Direct Diffusion baseline)", ha="center", va="center", fontsize=8.3, color="#475569", linespacing=1.28)
+
+    _rbox(ax, 8.43, 1.65, 3.60, 2.38, fc="#FFFFFF", ec="#4F46E5", lw=1.4, r=0.12)
+    ax.text(10.23, 3.74, "3. Physical Goal Cost Scoring", ha="center", va="center", fontsize=9.6, fontweight="bold", color="#312E81")
+    ax.text(10.23, 2.75, "Unrolls K=16 paths in 3-chunk WM\nand ranks physical consequences:\n\n- M_tgt coverage & mid-chunk progress\n- Confidence-weighted mover alignment\n- Pre-contact affordance (visit M_src)\n- Static table stability & smoothness", ha="center", va="center", fontsize=8.3, color="#475569", linespacing=1.28)
+
+    _rbox(ax, 12.38, 1.65, 3.55, 2.38, fc="#E0E7FF", ec="#4338CA", lw=1.5, r=0.12)
+    ax.text(14.15, 3.74, "4. Closed-Loop Receding MPC*", ha="center", va="center", fontsize=9.6, fontweight="bold", color="#1E1B4B")
+    ax.text(14.15, 2.75, "Re-observes camera at t=10, 20\nwhile keeping own executed joints\n(no oracle joint reset):\n\n- Open-Loop Gap Closure: 43.0%\n- Closed-Loop Gap Closure: 55.5%\n- Success <15 cm: 43.8% (2x Direct)", ha="center", va="center", fontsize=8.3, color="#312E81", linespacing=1.28)
+
+    _arrow(ax, (4.13, 2.84), (4.48, 2.84), "#4F46E5", lw=1.6)
+    _arrow(ax, (8.08, 2.84), (8.43, 2.84), "#4F46E5", lw=1.6)
+    _arrow(ax, (12.03, 2.84), (12.38, 2.84), "#4338CA", lw=1.6)
+
+    # Bottom takeaway strip wrapped cleanly across two lines inside the box!
+    _rbox(ax, 0.58, 0.52, 15.35, 0.94, fc="#FFFFFF", ec="#A5B4FC", lw=1.3, r=0.10)
+    ax.text(
+        8.25, 0.99,
+        "Key Design Takeaways:  (i) 30-step foresight (rho=0.261, 37.5% Top-3 recall) strongly beats 10-step short-horizon (rho=0.045, 9.4% recall).\n"
+        "(ii) On-manifold Best-of-16 (43.0% gap closure) beats off-manifold CEM (25.9%) by avoiding surrogate exploitation;  (iii) Dense 1.5 cm GRU beats K=32 Object-Slot skinning.",
+        ha="center", va="center", fontsize=8.6, fontweight="bold", color="#312E81", linespacing=1.45,
     )
-    draw_box(
-        ax,
-        8.65,
-        2.55,
-        3.45,
-        1.70,
-        "1D-UNet Diffusion Policy",
-        "Obs: Pooled DINOv3 + $\\mathcal{P}_0$ + $(\\mathbf{q}_0, g_0)$\nDDIM samples $K = 16$ trajectories\n$\\hat{\\mathbf{A}}^{(k)}_{0:30} \\in \\mathbb{R}^{31 \\times 8}$ (7 joints + grip)",
-        facecolor="#FFFFFF",
-        edgecolor="#4338CA",
-    )
-    draw_box(
-        ax,
-        12.50,
-        2.55,
-        3.50,
-        1.70,
-        "FK + 3-Chunk WM Scoring",
-        "TorchRobotSampler $\\to \\mathcal{R}^{(k)}_{0:30}$\n3-Chunk Rollout $\\to \\hat{\\mathcal{P}}^{(k)}_{30}$\nScore $\\mathcal{J}_k = \\mathrm{Chamfer} / L_2(\\hat{\\mathcal{P}}^{(k)}_{30}, \\mathcal{G}_{30})$",
-        facecolor="#E0E7FF",
-        edgecolor="#4338CA",
-    )
-    draw_box(
-        ax,
-        8.65,
-        0.70,
-        7.35,
-        1.50,
-        "Downstream Planning Comparison on Unseen Official Test Episodes",
-        "Compare Pass@1 (Policy Only) vs. Single-Chunk Myopic ($H=10$) vs. Vanilla 3-Chunk AR ($H=30$)\nvs. Single-Chunk FT AR vs. Ours (Recurrent 3-Chunk AR) on Top-1 Joint/EE Error & Spearman $\\rho$",
-        facecolor="#FFFFFF",
-        edgecolor="#3730A3",
-    )
-    draw_arrow(ax, (12.10, 3.40), (12.50, 3.40), color="#4338CA")
 
     OUT_DETAIL.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUT_DETAIL, bbox_inches="tight", pad_inches=0.14)
+    fig.savefig(OUT_DETAIL, bbox_inches="tight", pad_inches=0.12)
     plt.close(fig)
 
 
-if __name__ == "__main__":
+def main() -> int:
     build_comparison_figure()
     build_detail_figure()
-    print(f"Saved {OUT_COMP}")
-    print(f"Saved {OUT_DETAIL}")
+    print(f"Generated mainstream architecture diagrams: {OUT_COMP} and {OUT_DETAIL}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

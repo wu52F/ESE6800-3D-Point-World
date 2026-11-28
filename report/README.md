@@ -1,5 +1,5 @@
 # Technical report
 
-Keep report source, figures, and bibliography here. See the [overview notebook](../docs/overview.ipynb#phase5) and [Stage D notebook](../notebooks/04_stageD_distillation_and_eval.ipynb) for the deliverable checklist and visualization guidelines.
+Keep report source, figures, and bibliography here. See the [overview notebook](../docs/overview.ipynb#artifacts) and [Stage D notebook](../notebooks/04_stageD_diffusion_policy_reranking.ipynb) for the promoted results, configurations, and visualization assets.
 
-Reference promoted [figures](../results/figures/) and [tables](../results/tables/) with traceable configurations and run IDs. LaTeX build intermediates are ignored; source, bibliography, and final PDFs remain eligible for Git. Large demonstration videos belong under `outputs/phase5/visualization/`.
+Reference promoted [figures](../results/figures/) and [tables](../results/tables/) with traceable configurations and run IDs. Local LaTeX staging under `report/latex_report/` and build intermediates are git-ignored; source templates, curated figures, and PDFs can be compiled locally.

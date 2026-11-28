@@ -662,8 +662,8 @@ def _plot_stageD_figures(eval_out: dict, fig1: Path, fig2: Path) -> None:
     fig.savefig(fig1, bbox_inches="tight", pad_inches=0.14)
     plt.close(fig)
 
-    # Figure 2: Best-of-K Scaling Curve + Per-Lab Unseen Breakdown
-    fig, axes = plt.subplots(1, 2, figsize=(14.4, 5.2), dpi=300)
+    # Figure 2: Best-of-K Scaling Curve + Per-Lab Unseen Breakdown (Vertical 2x1, Large Fonts)
+    fig, axes = plt.subplots(2, 1, figsize=(6.8, 8.6), dpi=300)
     ax = axes[0]
     ks = [int(k) for k in sorted(prim["scaling_k_curves"]["ours_contact_memory_30step_rerank"].keys(), key=int)]
     curve_specs = [
@@ -679,16 +679,17 @@ def _plot_stageD_figures(eval_out: dict, fig1: Path, fig2: Path) -> None:
     for sk, lab, col, ls, mk in curve_specs:
         ys = [prim["scaling_k_curves"][sk][str(k)] for k in ks]
         all_y.extend(ys)
-        lw = 2.6 if sk.startswith("ours_") else 1.8
-        ax.plot(ks, ys, linestyle=ls, marker=mk, color=col, linewidth=lw, markersize=6.2, label=lab)
+        lw = 2.8 if sk.startswith("ours_") else 2.0
+        ax.plot(ks, ys, linestyle=ls, marker=mk, color=col, linewidth=lw, markersize=6.8, label=lab)
     ax.set_xscale("log", base=2)
     ax.set_xticks(ks)
-    ax.set_xticklabels([f"K={k}" for k in ks])
-    ax.set_ylim(min(all_y) * 0.90, max(all_y) * 1.12)
-    ax.set_xlabel("Candidate Trajectory Budget K (World-Model Search)")
-    ax.set_ylabel("Top-1 30-Step EE Trajectory $L_2$ Error (cm)")
-    ax.set_title("A. Test-Time Compute Scaling Curve (Leak-Free Search)", fontweight="bold", pad=10)
-    ax.legend(loc="lower left", fontsize=7.6, frameon=True)
+    ax.set_xticklabels([f"K={k}" for k in ks], fontsize=12.0)
+    ax.set_ylim(11.4, max(all_y) * 1.11)
+    ax.set_xlabel("Candidate Trajectory Budget K", fontsize=13.0)
+    ax.set_ylabel("Top-1 30-Step EE $L_2$ (cm)", fontsize=13.0)
+    ax.set_title("A. Test-Time Compute Scaling Curve (K = 1 to 16)", fontsize=14.2, fontweight="bold", pad=10)
+    ax.tick_params(axis="y", labelsize=12.0)
+    ax.legend(loc="lower left", fontsize=8.8, ncol=2, frameon=True, framealpha=0.94)
     ax.grid(True, linestyle="--", alpha=0.35)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
@@ -707,16 +708,17 @@ def _plot_stageD_figures(eval_out: dict, fig1: Path, fig2: Path) -> None:
     ax2.bar(xl + 0.5 * wl, c_v, width=wl, color="#0284C7", label="Ours CEM (8+8=16)")
     ax2.bar(xl + 1.5 * wl, m_v, width=wl, color="#059669", label="Closed-Loop MPC*")
     ax2.set_xticks(xl)
-    ax2.set_xticklabels(labs, rotation=20, ha="right", fontsize=8.6)
-    ax2.set_ylim(0.0, max(b_v + s_v + c_v + m_v) * 1.28)
-    ax2.set_ylabel("Top-1 30-Step EE Trajectory $L_2$ Error (cm)")
-    ax2.set_title("B. Per-Lab Generalization Across 8 Held-Out Labs", fontweight="bold", pad=10)
-    ax2.legend(loc="upper right", fontsize=7.8, frameon=True, ncol=2)
+    ax2.set_xticklabels(labs, rotation=22, ha="right", fontsize=11.8)
+    ax2.set_ylim(0.0, max(b_v + s_v + c_v + m_v) * 1.34)
+    ax2.set_ylabel("Top-1 30-Step EE $L_2$ (cm)", fontsize=13.0)
+    ax2.set_title("B. Per-Lab Generalization Across 8 Held-Out Labs", fontsize=14.2, fontweight="bold", pad=10)
+    ax2.tick_params(axis="y", labelsize=12.0)
+    ax2.legend(loc="upper right", fontsize=10.8, frameon=True, ncol=2)
     ax2.grid(True, axis="y", linestyle="--", alpha=0.35)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
 
-    fig.tight_layout()
+    fig.tight_layout(h_pad=1.6)
     fig.savefig(fig2, bbox_inches="tight", pad_inches=0.14)
     plt.close(fig)
 

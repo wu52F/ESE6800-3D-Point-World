@@ -470,14 +470,14 @@ def _plot_figures(eval_out: dict, fig1: Path, fig2: Path) -> None:
         "oracle_fresh_camera_upper_bound",
     }
 
-    fig, axes = plt.subplots(2, 2, figsize=(14.2, 9.6), dpi=220)
+    fig, axes = plt.subplots(4, 1, figsize=(6.8, 12.6), dpi=300, sharex=True)
     panels = [
-        (axes[0, 0], "true_mover_l2_cm", "True Object Mover $L_2$ (cm)", "A. Fixed-Cohort True Object Movers ($\\Delta_{40} > 5$ cm)"),
-        (axes[0, 1], "workspace_chamfer_cm", "0.25 m Workspace Chamfer (cm)", "B. Correspondence-Free Workspace Chamfer (10–40 Steps)"),
-        (axes[1, 0], "static_drift_l2_cm", "Static Background Drift $L_2$ (cm)", "C. Static Background Stability ($\\Delta_H \\leq 1.5$ cm)"),
-        (axes[1, 1], "stitched_mover_l2_cm", "Stitched Mover $L_2$ (cm)", "D. Stage-A-Matched Stitched Mover $L_2$ (1.5 cm match)"),
+        (axes[0], "true_mover_l2_cm", "Mover $L_2$ (cm)", "A. True Object Movers ($\\Delta_{40} > 5$ cm)"),
+        (axes[1], "workspace_chamfer_cm", "WS Chamfer (cm)", "B. Workspace 3D Chamfer (0.25 m Corridor)"),
+        (axes[2], "static_drift_l2_cm", "Static Drift (cm)", "C. Static Background Stability ($\\Delta_H \\leq 1.5$ cm)"),
+        (axes[3], "stitched_mover_l2_cm", "Stitched $L_2$ (cm)", "D. Stage-A-Matched Stitched Mover (1.5 cm)"),
     ]
-    for ax, mk, ylabel, title in panels:
+    for p_idx, (ax, mk, ylabel, title) in enumerate(panels):
         end_pts = []
         for mode, label, color, ls, marker in styles:
             means = [summary[mode][h][mk]["mean"] for h in hs]
@@ -485,13 +485,13 @@ def _plot_figures(eval_out: dict, fig1: Path, fig2: Path) -> None:
             his = [summary[mode][hs[i]][mk]["ci_high"] - means[i] for i in range(4)]
             ax.errorbar(
                 horizons, means, yerr=[los, his], label=label, color=color,
-                linestyle=ls, marker=marker, markersize=6.0, linewidth=2.1, capsize=3.0, alpha=0.95,
+                linestyle=ls, marker=marker, markersize=6.5, linewidth=2.2, capsize=3.2, alpha=0.95,
             )
             if mode in annotate_modes:
                 end_pts.append((means[-1], color, mode))
 
         end_pts.sort(key=lambda x: x[0])
-        min_gap = max(0.28, (max(p[0] for p in end_pts) - min(p[0] for p in end_pts)) * 0.11)
+        min_gap = max(0.32, (max(p[0] for p in end_pts) - min(p[0] for p in end_pts)) * 0.14)
         placed_y = []
         for val, color, _ in end_pts:
             y_pos = val
@@ -500,21 +500,24 @@ def _plot_figures(eval_out: dict, fig1: Path, fig2: Path) -> None:
                     y_pos = py + min_gap
             placed_y.append(y_pos)
             ax.annotate(
-                f"{val:.2f}", xy=(horizons[-1], val), xytext=(horizons[-1] + 1.0, y_pos),
-                fontsize=8.2, fontweight="bold", color=color, va="center", ha="left",
-                arrowprops=dict(arrowstyle="-", color=color, lw=0.7, alpha=0.55) if abs(y_pos - val) > 0.05 else None,
+                f"{val:.2f}", xy=(horizons[-1], val), xytext=(horizons[-1] + 0.9, y_pos),
+                fontsize=11.5, fontweight="bold", color=color, va="center", ha="left",
+                arrowprops=dict(arrowstyle="-", color=color, lw=0.8, alpha=0.55) if abs(y_pos - val) > 0.05 else None,
             )
-        ax.set_xlim(7.5, 46.2)
+        ax.set_xlim(8.5, 45.8)
         ax.set_xticks(horizons)
-        ax.set_xticklabels([f"{h}\n({h//10}c)" for h in horizons])
-        ax.set_ylabel(ylabel)
-        ax.set_title(title, fontweight="bold", pad=8)
+        ax.set_xticklabels([f"{h} ({h//10}c)" for h in horizons], fontsize=12.5)
+        ax.tick_params(axis="both", labelsize=12.5)
+        ax.set_ylabel(ylabel, fontsize=13.0)
+        ax.set_title(title, fontsize=14.0, fontweight="bold", pad=8)
         ax.grid(True, linestyle="--", alpha=0.35)
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
-    axes[0, 0].legend(loc="upper left", fontsize=7.6, frameon=True, framealpha=0.92)
+    axes[3].set_xlabel("Horizon Steps (Chunks)", fontsize=13.0)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol=2, fontsize=11.0, frameon=True, framealpha=0.95, bbox_to_anchor=(0.5, 0.995))
     fig1.parent.mkdir(parents=True, exist_ok=True)
-    fig.tight_layout()
+    fig.subplots_adjust(left=0.12, right=0.96, top=0.875, bottom=0.055, hspace=0.32)
     fig.savefig(fig1, bbox_inches="tight", pad_inches=0.14)
     plt.close(fig)
 
