@@ -53,6 +53,7 @@ wandb/
 /report/**/*.out
 /report/**/*.synctex.gz
 /report/**/*.toc
+/report/**/*.pdf
 
 # Editor and operating-system files.
 .DS_Store

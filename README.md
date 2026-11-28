@@ -1,8 +1,8 @@
 # Long-Horizon 3D World Modeling & Policy Reranking with PointWorld
 
-Research repository investigating **multi-chunk autoregressive 3D point-flow rollout (`20–40` steps)** and **test-time `Best-of-K` Diffusion Policy reranking** on top of pretrained [**PointWorld**](https://github.com/NVlabs/PointWorld).
+Research repository investigating **multi-chunk autoregressive 3D point-flow rollout (`10–40` steps)**, **3D articulated robot simulator comparisons**, and **goal-conditioned `Best-of-K` Diffusion Policy planning** on top of pretrained [**PointWorld**](https://github.com/NVlabs/PointWorld).
 
-**Start with the [project overview notebook](docs/overview.ipynb).** It presents the system comparison and module topology diagrams, explains the root causes of open-loop autoregressive rollout drift in quasi-static manipulation, details the de-confounded scientific controls, and links to stage-by-stage workbooks under [`notebooks/`](notebooks/). All notebook display cells rely solely on the Python standard library to inspect saved records under [`configs/`](configs/) and [`results/`](results/).
+**Start with the [project overview notebook](docs/overview.ipynb).** It presents the system comparison and module topology diagrams, explains the root causes of open-loop autoregressive rollout drift in quasi-static manipulation, details the de-confounded scientific controls, links to stage-by-stage workbooks under [`notebooks/`](notebooks/), and showcases [3D simulator videos & interactive HTML](results/visuals/interactive_3d_simulator.html). All notebook display cells rely solely on the Python standard library to inspect saved records under [`configs/`](configs/) and [`results/`](results/).
 
 ## Project Structure
 

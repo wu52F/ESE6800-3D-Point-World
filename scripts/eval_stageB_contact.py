@@ -57,13 +57,13 @@ MODES = [
 
 MODE_DISPLAY = {
     "zero_motion": "Zero-Motion Baseline",
-    "truncated_hold_10": "Truncated Hold (@10)",
+    "truncated_hold_10": "Stop-at-Step-10 Hold",
     "kinematic_advection_only": "Kinematic Advection Only (Stage A)",
     "svd_normals_only": "SVD Normals Only (Zero-Shot)",
-    "naive_newton_velocity_v10": "Naive Velocity Conditioning (v_10)",
+    "naive_newton_velocity_v10": "Constant-Velocity Baseline (v_10)",
     "contact_history_only": "Contact History Only (No SVD)",
     "svd_normals_plus_contact_history": "SVD Normals + Contact History (Ours B)",
-    "oracle_fresh_camera_upper_bound": "Oracle Fresh-Camera (Upper Ref)",
+    "oracle_fresh_camera_upper_bound": "1-Chunk Fresh-Camera Reset Ref*",
 }
 
 
@@ -370,10 +370,10 @@ def _plot_figures(eval_out: dict, out_fig1: Path, out_fig2: Path) -> None:
     curve_styles = [
         ("zero_motion", "Zero-Motion ($\\hat{X}_H = X_0$)", "#94A3B8", "--", "s"),
         ("kinematic_advection_only", "Kinematic AR Only (Stage A)", "#DC2626", "-", "o"),
-        ("naive_newton_velocity_v10", "Naive Velocity ($v_{10}$)", "#EA580C", "-.", "D"),
+        ("naive_newton_velocity_v10", "Constant Velocity ($v_{10}$)", "#EA580C", "-.", "D"),
         ("contact_history_only", "Contact History (No SVD)", "#0284C7", "--", "^"),
         ("svd_normals_plus_contact_history", "SVD Normals + Contact History (Ours B)", "#2563EB", "-", "P"),
-        ("oracle_fresh_camera_upper_bound", "Oracle Fresh Camera (Upper Ref)", "#0F766E", ":", "*"),
+        ("oracle_fresh_camera_upper_bound", "1-Chunk Fresh-Camera Reset Ref*", "#0F766E", ":", "*"),
     ]
 
     fig, axes = plt.subplots(2, 2, figsize=(13.8, 9.4), dpi=220)
@@ -437,10 +437,10 @@ def _plot_figures(eval_out: dict, out_fig1: Path, out_fig2: Path) -> None:
     comp_modes = [
         ("kinematic_advection_only", "Kinematic\nOnly"),
         ("svd_normals_only", "SVD Normals\nOnly"),
-        ("naive_newton_velocity_v10", "Naive Vel\n(v_10)"),
+        ("naive_newton_velocity_v10", "Const Vel\n(v_10)"),
         ("contact_history_only", "Contact Hist\n(No SVD)"),
         ("svd_normals_plus_contact_history", "SVD + Contact\n(Ours B)"),
-        ("oracle_fresh_camera_upper_bound", "Oracle Fresh\nCamera*"),
+        ("oracle_fresh_camera_upper_bound", "1-Chunk Fresh\nCam Reset*"),
     ]
     x = np.arange(len(comp_modes))
     w = 0.34
@@ -472,7 +472,7 @@ def _plot_figures(eval_out: dict, out_fig1: Path, out_fig2: Path) -> None:
     l_vel = [lb[l]["vel_ws30"] for l in labs]
     l_ours = [lb[l]["ours_ws30"] for l in labs]
     ax2.bar(xl - wl, l_kin, width=wl, color="#DC2626", label="Zero-Shot Kinematic AR")
-    ax2.bar(xl, l_vel, width=wl, color="#EA580C", label="Naive Velocity (v_10)")
+    ax2.bar(xl, l_vel, width=wl, color="#EA580C", label="Constant Velocity (v_10)")
     ax2.bar(xl + wl, l_ours, width=wl, color="#2563EB", label="SVD + Contact History (Ours B)")
     ax2.set_xticks(xl)
     ax2.set_xticklabels(labs, rotation=20, ha="right", fontsize=8.6)

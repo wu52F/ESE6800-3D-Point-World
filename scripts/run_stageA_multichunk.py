@@ -168,11 +168,11 @@ def _aggregate_chain_results(
 def _build_horizon_table(summary: dict, horizons: list[int]) -> list[list[str]]:
     labels = [
         ("zero_motion", "Zero-Motion Baseline"),
-        ("truncated_hold_10", "Truncated Hold (@10)"),
+        ("truncated_hold_10", "Stop-at-Step-10 Hold"),
         ("zero_shot_stale_raw_features", "Zero-Shot Stale Features AR"),
         ("zero_shot_kinematic_advection", "Zero-Shot Kinematic Advection AR"),
-        ("semi_oracle_gt_coord_advection", "Semi-Oracle GT-Coord + Advected DINO"),
-        ("oracle_fresh_camera_upper_bound", "Oracle Fresh-Camera (Upper Ref)"),
+        ("semi_oracle_gt_coord_advection", "GT-Coords + t=0 DINO Diagnostic*"),
+        ("oracle_fresh_camera_upper_bound", "1-Chunk Fresh-Camera Reset Ref*"),
     ]
     rows = []
     for key, label in labels:
@@ -200,10 +200,10 @@ def _plot_figures(diag: dict, out_fig1: Path, out_fig2: Path) -> None:
     fig, axes = plt.subplots(1, 2, figsize=(13.6, 5.2), dpi=220)
     styles = [
         ("zero_motion", "Zero-Motion ($\\hat{X}_H = X_0$)", "#94A3B8", "--", "s"),
-        ("truncated_hold_10", "Truncated Single-Chunk (Hold $\\hat{X}_{10}$)", "#F59E0B", "-.", "^"),
+        ("truncated_hold_10", "Stop-at-Step-10 Hold ($\\hat{X}_{10}$)", "#F59E0B", "-.", "^"),
         ("zero_shot_stale_raw_features", "Zero-Shot Stale-Feature AR", "#EA580C", "-", "D"),
         ("zero_shot_kinematic_advection", "Zero-Shot Kinematic Advection AR", "#DC2626", "-", "o"),
-        ("oracle_fresh_camera_upper_bound", "Oracle Fresh Camera per Chunk (Upper Ref)", "#0F766E", ":", "*"),
+        ("oracle_fresh_camera_upper_bound", "1-Chunk Fresh-Camera Reset Ref*", "#0F766E", ":", "*"),
     ]
 
     for ax, metric_key, ylabel, title in [
@@ -282,8 +282,8 @@ def _plot_figures(diag: dict, out_fig1: Path, out_fig2: Path) -> None:
     semi_vals = [summary["semi_oracle_gt_coord_advection"][h]["workspace_chamfer_cm"]["mean"] for h in hs_24]
     kin_vals = [summary["zero_shot_kinematic_advection"][h]["workspace_chamfer_cm"]["mean"] for h in hs_24]
 
-    b1 = ax2.bar(x - w, ora_vals, width=w, color="#0F766E", label="Oracle Fresh RGB-D (Reset $e=0$)")
-    b2 = ax2.bar(x, semi_vals, width=w, color="#0284C7", label="Semi-Oracle (GT Coords + $t=0$ DINO)")
+    b1 = ax2.bar(x - w, ora_vals, width=w, color="#0F766E", label="1-Chunk Fresh-Camera Reset Ref*")
+    b2 = ax2.bar(x, semi_vals, width=w, color="#0284C7", label="GT-Coords + $t=0$ DINO Diagnostic*")
     b3 = ax2.bar(x + w, kin_vals, width=w, color="#DC2626", label="Open-Loop Zero-Shot Kinematic AR")
     for bars in (b1, b2, b3):
         for bar in bars:

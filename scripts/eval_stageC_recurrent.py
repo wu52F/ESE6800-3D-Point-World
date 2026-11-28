@@ -73,15 +73,15 @@ ALL_MODES = [
 
 MODE_LABELS = {
     "zero_motion": "Zero-Motion Baseline",
-    "truncated_hold_10": "Truncated Hold (@10)",
+    "truncated_hold_10": "Stop-at-Step-10 Hold",
     "pretrained_zero_shot_ar": "Stage A: Pretrained Zero-Shot AR",
     "stageB_svd_contact_frozen": "Stage B: Frozen PTv3 + SVD + Contact",
     "single_chunk_ft_zero_shot_ar": "Control: Single-Chunk FT + Zero-Shot AR",
     "stageC_no_slot_xattn": "Stage C-v2 Ablation: w/o Slot SE(3) & XAttn",
     "stageC_object_slot_se3": "Stage C-v2 Variant: Object-Slot SE(3) + XAttn",
     "stageC_v1_pointwise_gru": "Ours Stage C-v1: Point-Wise GRU (Champion)",
-    "pretrained_fresh_cam_cum_ref": "FreshCam Cumulative Ref* (4 Fresh Cams)",
-    "oracle_fresh_camera_upper_bound": "Oracle Fresh-Camera 1-Chunk Reset*",
+    "pretrained_fresh_cam_cum_ref": "4-Chunk Fresh-Camera Rollout Ref*",
+    "oracle_fresh_camera_upper_bound": "1-Chunk Fresh-Camera Reset Ref*",
 }
 
 METRIC_KEYS = [
@@ -457,8 +457,8 @@ def _plot_figures(eval_out: dict, fig1: Path, fig2: Path) -> None:
         ("single_chunk_ft_zero_shot_ar", "Control: Single-Chunk FT AR", "#7C3AED", "--", "D"),
         ("stageC_object_slot_se3", "Stage C-v2: Object-Slot SE(3)", "#0284C7", ":", "v"),
         ("stageC_v1_pointwise_gru", "Ours C-v1: Point-Wise GRU (Champion)", "#1D4ED8", "-", "P"),
-        ("pretrained_fresh_cam_cum_ref", "FreshCam Cumulative Ref*", "#059669", "-.", "X"),
-        ("oracle_fresh_camera_upper_bound", "Oracle Fresh Camera Reset*", "#0F766E", ":", "*"),
+        ("pretrained_fresh_cam_cum_ref", "4-Chunk Fresh-Camera Rollout Ref*", "#059669", "-.", "X"),
+        ("oracle_fresh_camera_upper_bound", "1-Chunk Fresh-Camera Reset Ref*", "#0F766E", ":", "*"),
     ]
     annotate_modes = {
         "pretrained_zero_shot_ar",
@@ -527,8 +527,8 @@ def _plot_figures(eval_out: dict, fig1: Path, fig2: Path) -> None:
         ("stageC_no_slot_xattn", "C-v2 Abl.\nNo Slot"),
         ("stageC_object_slot_se3", "C-v2 Var.\nSlot SE(3)"),
         ("stageC_v1_pointwise_gru", "Ours C-v1\nChampion"),
-        ("pretrained_fresh_cam_cum_ref", "FreshCam\nCum Ref*"),
-        ("oracle_fresh_camera_upper_bound", "Oracle\nReset*"),
+        ("pretrained_fresh_cam_cum_ref", "4-Chunk\nFreshCam*"),
+        ("oracle_fresh_camera_upper_bound", "1-Chunk\nReset Ref*"),
     ]
     x = np.arange(len(bar_modes))
     w = 0.35

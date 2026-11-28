@@ -2,27 +2,33 @@
   "stage": "stageD_diffusion_policy_reranking",
   "seed": 42,
   "action_supplier": {
-    "architecture": "conditional_1d_unet_diffusion_policy",
+    "baseline_architecture": "single_frame_conditional_1d_unet",
+    "architecture": "spatial_goal_history_cross_attn_1d_unet",
     "observation_conditioning": [
       "external_dinov3_spatial_pool",
       "scene_point_cloud_summary",
-      "initial_joint_positions_7d",
-      "initial_gripper_state_1d"
+      "proprioceptive_history_6frame",
+      "spatial_scene_tokens_64",
+      "leakfree_goal_change_tokens_64"
     ],
     "action_dim": 8,
     "horizon_steps": 30,
     "train_diffusion_steps": 100,
     "ddim_inference_steps": 16,
     "num_candidates_K": 16,
-    "epochs": 40,
-    "lr": 0.0003
+    "epochs": 50,
+    "lr": 0.0004
   },
   "rerankers_compared": [
-    "diffusion_policy_pass_at_1",
-    "single_chunk_myopic_h10",
-    "pretrained_zero_shot_3chunk_ar_h30",
-    "single_chunk_ft_3chunk_ar_h30",
-    "ours_recurrent_contact_3chunk_ar_h30"
+    "single_frame_direct_policy",
+    "spatial_goal_direct_policy",
+    "short_horizon_10step_rerank",
+    "original_pointworld_30step_rerank",
+    "finetuned_1chunk_30step_rerank",
+    "ours_contact_memory_30step_rerank",
+    "ours_contact_memory_cem_16",
+    "closed_loop_camera_replan_mpc",
+    "candidate_pool_best_of_16_ref"
   ],
   "evaluation_metrics": [
     "top1_ee_trajectory_l2_cm",
@@ -30,6 +36,7 @@
     "candidate_spearman_rho",
     "top3_recall_rate"
   ],
+  "baseline_policy_checkpoint_out": "checkpoints/stageD/single_frame_uncond_policy.pt",
   "policy_checkpoint_out": "checkpoints/stageD/droid_unet_diffusion_policy.pt",
   "output_summary": "results/stageD/policy_reranking_eval.json"
 }
